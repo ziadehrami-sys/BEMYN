@@ -1458,8 +1458,18 @@ html[dir='rtl'] .names-track {
 .name-card:hover {
   transform: translateY(-6px);
 }
+.name-card > img {
+  transform: scale(1.32);
+  transform-origin: 45.5% 62%;
+}
+.name-card figcaption {
+  position: relative;
+  z-index: 1;
+  background: inherit;
+}
 .name-card img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;
@@ -1580,13 +1590,18 @@ html[dir='rtl'] .texture-card span {
 }
 .range-img img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;
   transition: transform 0.7s ease;
 }
+.range-img img {
+  transform: scale(1.32);
+  transform-origin: 45.5% 62%;
+}
 .range-card:hover .range-img img {
-  transform: scale(1.05);
+  transform: scale(1.4);
 }
 .range-card h3,
 .range-card p,
@@ -1629,6 +1644,7 @@ html[dir='rtl'] .texture-card span {
 }
 .lifestyle-img img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;
