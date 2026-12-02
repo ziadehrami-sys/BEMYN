@@ -678,5 +678,105 @@
   "footer.help": {
     "en": "Help",
     "ar": "مساعدة"
+  },
+  "home.names_title": {
+    "en": "Made for Kunuz. And Reem. And Maria.",
+    "ar": "معمول لكنوز. ولريم. ولماريا."
+  },
+  "home.names_body": {
+    "en": "Every bottle carries one name and one Hair ID. These are examples of what yours could look like.",
+    "ar": "كل علبة عليها اسم واحد وهويّة شعر وحدة. هدول أمثلة على شكل علبتك."
+  },
+  "home.range_title": {
+    "en": "The whole ritual, in your formula",
+    "ar": "الروتين كامل، بتركيبتك"
+  },
+  "home.range_body": {
+    "en": "Start with shampoo and conditioner. Add the steps your Hair ID asks for.",
+    "ar": "ابدئي بالشامبو والبلسم، وزيدي الخطوات اللي بتطلبها هويّة شعرك."
+  },
+  "home.leavein_title": {
+    "en": "Leave-in",
+    "ar": "ليف إن"
+  },
+  "home.leavein_body": {
+    "en": "A light cream spray for detangling and definition between washes.",
+    "ar": "سبراي كريمي خفيف لفك التشابك وتحديد الشعر بين الغسلات."
+  },
+  "home.mask_title": {
+    "en": "Hair mask",
+    "ar": "ماسك الشعر"
+  },
+  "home.mask_body": {
+    "en": "A weekly treatment weighted to your porosity and damage.",
+    "ar": "علاج أسبوعي موزون حسب المسامية والتلف."
+  },
+  "home.serum_title": {
+    "en": "Scalp serum",
+    "ar": "سيروم الفروة"
+  },
+  "home.serum_body": {
+    "en": "Light drops for the scalp your Hair ID describes.",
+    "ar": "قطرات خفيفة للفروة اللي بتوصفها هويّة شعرك."
+  },
+  "home.identities_title": {
+    "en": "Every texture has an identity",
+    "ar": "كل شعر إله هويّة"
+  },
+  "home.identities_body": {
+    "en": "Straight, wavy, curly or covered: your formula starts from yours.",
+    "ar": "ناعم، مموّج، كيرلي أو مغطّى: تركيبتك بتبلّش من شعرك إنتِ."
+  },
+  "home.tex_straight": {
+    "en": "Straight",
+    "ar": "ناعم"
+  },
+  "home.tex_wavy": {
+    "en": "Wavy",
+    "ar": "مموّج"
+  },
+  "home.tex_curly": {
+    "en": "Curly",
+    "ar": "كيرلي"
+  },
+  "home.tex_covered": {
+    "en": "Covered",
+    "ar": "مغطّى"
+  },
+  "home.lifestyle_title": {
+    "en": "Hair that feels like yours",
+    "ar": "شعر بيشبهك"
+  },
+  "home.lifestyle_1_img": {
+    "en": "",
+    "ar": ""
+  },
+  "home.lifestyle_2_img": {
+    "en": "",
+    "ar": ""
+  },
+  "home.lifestyle_3_img": {
+    "en": "",
+    "ar": ""
+  },
+  "home.lifestyle_4_img": {
+    "en": "",
+    "ar": ""
+  },
+  "home.lifestyle_1_caption": {
+    "en": "",
+    "ar": ""
+  },
+  "home.lifestyle_2_caption": {
+    "en": "",
+    "ar": ""
+  },
+  "home.lifestyle_3_caption": {
+    "en": "",
+    "ar": ""
+  },
+  "home.lifestyle_4_caption": {
+    "en": "",
+    "ar": ""
   }
 }
