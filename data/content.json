@@ -1,0 +1,184 @@
+{
+  "brand.tagline": { "en": "Mine. Not yours.", "ar": "إلي. مش إلك." },
+  "nav.how": { "en": "How it works", "ar": "كيف بتشتغل" },
+  "nav.science": { "en": "The science", "ar": "العلم ورا الفكرة" },
+  "nav.faq": { "en": "FAQ", "ar": "أسئلة شائعة" },
+  "nav.start": { "en": "Find your Hair ID", "ar": "اكتشفي هويّة شعرك" },
+  "nav.switch": { "en": "عربي", "ar": "English" },
+
+  "home.eyebrow": { "en": "Personalised haircare", "ar": "عناية شعر مخصّصة إلك" },
+  "home.title": { "en": "Your hair is not a type. It is an identity.", "ar": "شعرك مش نوع. شعرك هويّة." },
+  "home.subtitle": {
+    "en": "You do not have bad hair. You have been given the wrong product your entire life. Tell us about your hair, show us, and we build a shampoo and conditioner around it.",
+    "ar": "شعرك مش سيّئ. كل عمرك كنتِ بتستخدمي المنتج الغلط. احكيلنا عن شعرك وورجينا إياه، وإحنا منركّب شامبو وبلسم مبنيين عليه."
+  },
+  "home.cta": { "en": "Find your Hair ID", "ar": "اكتشفي هويّة شعرك" },
+  "home.cta_note": { "en": "About 3 minutes. Speak, show or answer — your choice.", "ar": "حوالي ٣ دقائق. احكي، صوّري أو جاوبي — على راحتك." },
+
+  "home.how_title": { "en": "How it works", "ar": "كيف بتشتغل" },
+  "home.how_1_title": { "en": "You tell us", "ar": "بتحكيلنا" },
+  "home.how_1_body": { "en": "Record a short voice note about your hair in your own words, in Arabic or English.", "ar": "سجّلي فويس قصير عن شعرك بكلامك، بالعربي أو الإنجليزي." },
+  "home.how_2_title": { "en": "You show us", "ar": "بتورجينا" },
+  "home.how_2_body": { "en": "Three guided photos let us read texture, ends and visible damage.", "ar": "ثلاث صور موجّهة بتخلّينا نقرأ شكل الشعر والأطراف والتلف الظاهر." },
+  "home.how_3_title": { "en": "We ask only what we still need", "ar": "منسألك بس اللي لسا ناقصنا" },
+  "home.how_3_body": { "en": "Every question is chosen to settle what your voice and photos could not.", "ar": "كل سؤال بنختاره عشان يحسم اللي ما قدر الصوت والصور يحسموه." },
+  "home.how_4_title": { "en": "We formulate yours", "ar": "منركّب تركيبتك" },
+  "home.how_4_body": { "en": "Your Hair ID decides your formula, printed with your name on the bottle.", "ar": "هويّة شعرك بتحدد تركيبتك، ومنطبع اسمك عالعلبة." },
+
+  "home.id_title": { "en": "Read a Hair ID", "ar": "كيف تقرئي هويّة الشعر" },
+  "home.id_example": { "en": "O1 C2 P1 D1", "ar": "O1 C2 P1 D1" },
+  "home.id_1": { "en": "Scalp: Oily, Balanced or Dry. The 1 means your hair is covered, which changes how your scalp breathes.", "ar": "الفروة: دهنية O أو متوازنة B أو جافة D. الرقم 1 معناه إن شعرك مغطّى، وهاد بيغيّر تنفّس الفروة." },
+  "home.id_2": { "en": "Texture and strand: Straight, Wavy or Curly, with strand thickness 1 fine, 2 medium, 3 thick.", "ar": "الشكل والشعرة: ناعم S أو مموّج W أو كيرلي C، والسماكة 1 رفيعة، 2 متوسطة، 3 سميكة." },
+  "home.id_3": { "en": "Porosity: how your hair takes in and holds water. 1 low to medium, 2 medium to high.", "ar": "المسامية: كيف شعرك بيشرب المي وبيحتفظ فيها. 1 منخفضة لمتوسطة، 2 متوسطة لعالية." },
+  "home.id_4": { "en": "Damage: from colour, heat and treatments. 0 none, 1 low to medium, 2 medium to severe.", "ar": "التلف: من الصبغة والحرارة والعلاجات. 0 بدون، 1 خفيف لمتوسط، 2 متوسط لشديد." },
+
+  "home.pillars_title": { "en": "Why it works for you", "ar": "ليش بتزبط معك" },
+  "home.pillar_1_title": { "en": "One size fits none", "ar": "مقاس واحد ما بيناسب حدا" },
+  "home.pillar_1_body": { "en": "Shelf formulas are built for an average woman who does not exist. Yours is built around your answers.", "ar": "منتجات الرفوف معمولة لامرأة متوسطة مش موجودة. تركيبتك مبنية على أجوبتك." },
+  "home.pillar_2_title": { "en": "A reason for every letter", "ar": "سبب ورا كل حرف" },
+  "home.pillar_2_body": { "en": "We show you what we heard, what we saw and what you told us behind each part of your Hair ID.", "ar": "منورجيكِ شو سمعنا وشو شفنا وشو حكيتيلنا ورا كل جزء من هويّة شعرك." },
+  "home.pillar_3_title": { "en": "It changes when you do", "ar": "بتتغيّر لما إنتِ تتغيّري" },
+  "home.pillar_3_body": { "en": "Seasons, hormones and new colour change your hair. Retake your Hair ID and your formula follows.", "ar": "الفصول والهرمونات والصبغة الجديدة بتغيّر شعرك. أعيدي هويّة شعرك وتركيبتك بتلحقك." },
+
+  "home.final_title": { "en": "Not the average. Yours.", "ar": "مش المتوسط. إلك إنتِ." },
+
+  "footer.made": { "en": "Formulated and made in Jordan.", "ar": "مركّب ومصنوع بالأردن." },
+  "footer.privacy": { "en": "Privacy", "ar": "الخصوصية" },
+  "footer.contact": { "en": "Contact", "ar": "تواصلي معنا" },
+
+  "journey.title": { "en": "Your Hair ID", "ar": "هويّة شعرك" },
+  "journey.intro": {
+    "en": "We will listen, look, and then ask only what we still need. You can switch to questions only at any point.",
+    "ar": "رح نسمعك، نشوف، وبعدين نسألك بس اللي ناقصنا. بتقدري تحوّلي لأسئلة بس بأي وقت."
+  },
+  "journey.consent_analysis": {
+    "en": "I agree that my voice note, photos and answers are analysed to create my Hair ID. They stay private and are deleted after 90 days.",
+    "ar": "بوافق إنه الفويس والصور والأجوبة تنحلّل عشان تطلع هويّة شعري. بتضل خاصة وبتنحذف بعد ٩٠ يوم."
+  },
+  "journey.consent_training": {
+    "en": "Optional: you may keep my photos, without my name or face, to improve bemyn's hair analysis.",
+    "ar": "اختياري: بتقدروا تحتفظوا بصوري، بدون اسمي أو وجهي، لتحسين تحليل bemyn للشعر."
+  },
+  "journey.start_ai": { "en": "Start with my voice", "ar": "ابدئي بصوتي" },
+  "journey.start_quiz": { "en": "I'd rather answer questions", "ar": "بفضّل أجاوب أسئلة" },
+
+  "journey.voice_title": { "en": "Tell us about your hair", "ar": "احكيلنا عن شعرك" },
+  "journey.voice_hint": { "en": "30 to 90 seconds is perfect. Speak naturally — Arabic, English or both.", "ar": "من ٣٠ لـ ٩٠ ثانية ممتاز. احكي على طبيعتك — عربي، إنجليزي أو الاثنين." },
+  "journey.voice_prompts": {
+    "en": "How your scalp feels the day after washing|Whether your hair dries straight, wavy or curly on its own|Colour, bleach, keratin or heat you use|Whether you wear hijab|What frustrates you most about your hair",
+    "ar": "كيف بتكون فروتك تاني يوم بعد الغسيل|شعرك لما ينشف لحاله: ناعم، مموّج أو كيرلي|صبغة، سحب لون، كيراتين أو حرارة بتستخدميها|إذا بتلبسي حجاب|شو أكثر إشي مزعجك بشعرك"
+  },
+  "journey.record": { "en": "Record", "ar": "سجّلي" },
+  "journey.stop": { "en": "Stop", "ar": "وقّفي" },
+  "journey.rerecord": { "en": "Record again", "ar": "سجّلي من جديد" },
+  "journey.type_instead": { "en": "Type instead", "ar": "اكتبي بدل الصوت" },
+  "journey.type_placeholder": { "en": "Describe your hair in a few lines…", "ar": "اوصفي شعرك ببضع أسطر…" },
+  "journey.skip": { "en": "Skip", "ar": "تخطّي" },
+  "journey.continue": { "en": "Continue", "ar": "كمّلي" },
+  "journey.back": { "en": "Back", "ar": "رجوع" },
+  "journey.mic_denied": { "en": "We could not reach your microphone. You can type instead.", "ar": "ما قدرنا نوصل للمايك. بتقدري تكتبي بدلها." },
+
+  "journey.photos_title": { "en": "Show us your hair", "ar": "ورجينا شعرك" },
+  "journey.photos_hint": { "en": "Natural light, hair down and dry. Photos are private and only used for your analysis.", "ar": "ضو طبيعي، الشعر منزّل وناشف. الصور خاصة وبتنستخدم لتحليلك بس." },
+  "journey.photo_add": { "en": "Take or upload", "ar": "صوّري أو ارفعي" },
+  "journey.photo_retake": { "en": "Retake", "ar": "أعيدي" },
+  "journey.photo_dark": { "en": "A little dark — try near a window.", "ar": "شوي عتمة — جرّبي جنب الشباك." },
+  "journey.photo_blurry": { "en": "Looks blurry — hold steady and tap to focus.", "ar": "مغبّشة — ثبّتي الموبايل واضغطي عالشاشة للتركيز." },
+  "journey.photo_ok": { "en": "Looks good", "ar": "ممتازة" },
+
+  "journey.analyzing": { "en": "Reading your hair…", "ar": "عم نقرأ شعرك…" },
+  "journey.analyzing_note": { "en": "Listening to your note and looking at your photos. This takes a few seconds.", "ar": "عم نسمع الفويس ونطّلع عالصور. بتاخد كم ثانية." },
+
+  "journey.q_title": { "en": "A few things we still need", "ar": "كم إشي لسا ناقصنا" },
+  "journey.q_why": { "en": "Why we ask", "ar": "ليش منسأل" },
+  "journey.q_microtest": { "en": "Quick at-home test", "ar": "اختبار سريع بالبيت" },
+  "journey.best_estimate": { "en": "Continue with our best estimate", "ar": "كمّلي بأفضل تقدير" },
+  "journey.confidence": { "en": "How sure we are", "ar": "قديش إحنا متأكدين" },
+
+  "journey.personalize_title": { "en": "Make it yours", "ar": "خلّيها إلك" },
+  "journey.name_label": { "en": "Name for your bottle", "ar": "الاسم اللي بينطبع عالعلبة" },
+  "journey.age_label": { "en": "Age", "ar": "العمر" },
+  "journey.goals_label": { "en": "Your hair goals (up to 5)", "ar": "أهدافك لشعرك (لحد ٥)" },
+  "journey.scent_label": { "en": "Scent", "ar": "الريحة" },
+  "journey.hormones_label": { "en": "Optional: any recent hormonal changes?", "ar": "اختياري: في تغيّرات هرمونية مؤخراً؟" },
+  "journey.hormones_note": { "en": "Only our formulation team can see this.", "ar": "بيشوفها فريق التركيب بس." },
+
+  "journey.verify_title": { "en": "Your Hair ID is ready", "ar": "هويّة شعرك جاهزة" },
+  "journey.verify_body": { "en": "Enter your mobile number to see it. We will send a code to confirm it is you.", "ar": "دخّلي رقم موبايلك عشان تشوفيها. رح نبعتلك كود للتأكيد." },
+  "journey.phone_label": { "en": "Mobile number", "ar": "رقم الموبايل" },
+  "journey.send_code": { "en": "Send code", "ar": "ابعتي الكود" },
+  "journey.code_label": { "en": "6-digit code", "ar": "الكود (٦ أرقام)" },
+  "journey.verify": { "en": "Show my Hair ID", "ar": "ورجيني هويّة شعري" },
+  "journey.marketing_consent": { "en": "Send me hair tips and offers on WhatsApp or SMS.", "ar": "ابعتولي نصائح وعروض عالواتساب أو SMS." },
+  "journey.demo_code": { "en": "Demo mode — your code is", "ar": "وضع تجريبي — الكود هو" },
+
+  "result.title": { "en": "This is your hair's identity", "ar": "هاي هويّة شعرك" },
+  "result.why": { "en": "Why we read it this way", "ar": "ليش قرأناها هيك" },
+  "result.formula": { "en": "Your formula", "ar": "تركيبتك" },
+  "result.buy": { "en": "Get my formula", "ar": "اطلبي تركيبتك" },
+  "result.share": { "en": "Download my Hair ID card", "ar": "نزّلي بطاقة هويّة شعري" },
+  "result.referral": { "en": "Share your code. Friends get a discount on their first formula.", "ar": "شاركي كودك. صاحباتك بياخدوا خصم على أول تركيبة." },
+  "result.retake": { "en": "Hair changed? Retake your Hair ID", "ar": "شعرك تغيّر؟ أعيدي هويّة شعرك" },
+  "result.review_note": { "en": "A few parts were harder to read. Our team will double-check your formula before it is made.", "ar": "كم جزء كان أصعب بالقراءة. فريقنا رح يراجع تركيبتك قبل ما تنعمل." },
+
+  "checkout.title": { "en": "Your order", "ar": "طلبك" },
+  "checkout.one_time": { "en": "One-time", "ar": "مرة وحدة" },
+  "checkout.subscription": { "en": "Subscribe and save", "ar": "اشتركي ووفّري" },
+  "checkout.every": { "en": "Delivered every", "ar": "بيوصلك كل" },
+  "checkout.weeks": { "en": "weeks", "ar": "أسابيع" },
+  "checkout.name": { "en": "Full name", "ar": "الاسم الكامل" },
+  "checkout.phone": { "en": "Mobile", "ar": "الموبايل" },
+  "checkout.city": { "en": "City", "ar": "المدينة" },
+  "checkout.area": { "en": "Area", "ar": "المنطقة" },
+  "checkout.address": { "en": "Street and building", "ar": "الشارع والبناية" },
+  "checkout.notes": { "en": "Delivery notes", "ar": "ملاحظات التوصيل" },
+  "checkout.referral": { "en": "Referral code", "ar": "كود الإحالة" },
+  "checkout.payment": { "en": "Payment", "ar": "الدفع" },
+  "checkout.cod": { "en": "Cash on delivery", "ar": "الدفع عند الاستلام" },
+  "checkout.card": { "en": "Card", "ar": "بطاقة" },
+  "checkout.subtotal": { "en": "Subtotal", "ar": "المجموع" },
+  "checkout.discount": { "en": "Discount", "ar": "الخصم" },
+  "checkout.delivery": { "en": "Delivery", "ar": "التوصيل" },
+  "checkout.total": { "en": "Total", "ar": "الإجمالي" },
+  "checkout.place": { "en": "Place order", "ar": "أكّدي الطلب" },
+  "checkout.thanks_title": { "en": "Your formula is on its way to being made", "ar": "تركيبتك بلّشت تنعمل" },
+  "checkout.thanks_body": { "en": "We will call or message you to confirm delivery.", "ar": "رح نتواصل معك لتأكيد التوصيل." },
+
+  "science.title": { "en": "How we read your hair", "ar": "كيف منقرأ شعرك" },
+  "science.intro": {
+    "en": "Every letter of your Hair ID comes with evidence and a confidence score. We combine what you say, what we see and what you answer, and we only stop asking when we are confident or when no question would make us more confident.",
+    "ar": "كل حرف بهويّة شعرك إله دليل ونسبة ثقة. منجمع اللي بتحكيه واللي منشوفه واللي بتجاوبيه، وما منوقف أسئلة إلا لما نكون متأكدين أو لما ما يضل سؤال بيزيد تأكّدنا."
+  },
+  "science.limits_title": { "en": "What a photo can and cannot tell", "ar": "شو الصورة بتقدر تحكي وشو لا" },
+  "science.limits_body": {
+    "en": "A good photo shows curl pattern, frizz, split ends and colour damage well. It shows scalp oil only partly, because it depends on when you last washed. A phone camera cannot measure the width of a single strand or how porous it is, so for those we use short at-home tests and questions.",
+    "ar": "الصورة المنيحة بتبيّن شكل التموّج والنفشة وتقصّف الأطراف وتلف الصبغة. بتبيّن دهون الفروة جزئياً، لأنها بتعتمد إمتى آخر مرة غسلتي. كاميرا الموبايل ما بتقدر تقيس عرض الشعرة الوحدة ولا مساميتها، فلهدول منستخدم اختبارات بيتية قصيرة وأسئلة."
+  },
+  "science.sources_title": { "en": "Where each signal comes from", "ar": "من وين بيجي كل مؤشّر" },
+  "science.refs_title": { "en": "References", "ar": "المراجع" },
+
+  "faq.title": { "en": "Questions, answered", "ar": "أسئلة وأجوبتها" },
+  "faq.q1": { "en": "What is a Hair ID?", "ar": "شو هي هويّة الشعر؟" },
+  "faq.a1": { "en": "A four-part code that describes your scalp, texture and strand thickness, porosity and damage, plus whether your hair is covered. It decides your formula.", "ar": "كود من أربع أجزاء بيوصف الفروة، الشكل وسماكة الشعرة، المسامية والتلف، وإذا شعرك مغطّى. هو اللي بيحدد تركيبتك." },
+  "faq.q2": { "en": "Do I have to record my voice or send photos?", "ar": "لازم أسجّل صوتي أو أبعت صور؟" },
+  "faq.a2": { "en": "No. They make the journey shorter, but you can answer questions instead at any point.", "ar": "لا. هم بيقصّروا الرحلة، بس بتقدري تجاوبي أسئلة بدلهم بأي وقت." },
+  "faq.q3": { "en": "Who sees my photos?", "ar": "مين بيشوف صوري؟" },
+  "faq.a3": { "en": "Our analysis and a small formulation team. Every view is logged. Photos are deleted after 90 days unless you chose to let us keep them, without your name, to improve the analysis.", "ar": "التحليل وفريق تركيب صغير. كل مشاهدة بتنسجّل. الصور بتنحذف بعد ٩٠ يوم إلا إذا وافقتِ نحتفظ فيها بدون اسمك لتحسين التحليل." },
+  "faq.q4": { "en": "What if my hair changes?", "ar": "إذا شعري تغيّر؟" },
+  "faq.a4": { "en": "Retake your Hair ID any time. Your next delivery follows your new formula.", "ar": "أعيدي هويّة شعرك بأي وقت، والتوصيلة الجاية بتمشي على تركيبتك الجديدة." },
+  "faq.q5": { "en": "Where do you deliver?", "ar": "وين بتوصّلوا؟" },
+  "faq.a5": { "en": "Across Jordan for now. Saudi Arabia, the GCC and Iraq are next.", "ar": "لكل الأردن حالياً. السعودية والخليج والعراق جايين." },
+  "faq.q6": { "en": "Can I pause or cancel my subscription?", "ar": "بقدر أوقف أو ألغي الاشتراك؟" },
+  "faq.a6": { "en": "Yes. Message us before your next delivery date and we will pause or cancel it.", "ar": "أكيد. ابعتيلنا قبل موعد التوصيلة الجاية ومنوقّفها أو منلغيها." },
+
+  "privacy.title": { "en": "Privacy", "ar": "الخصوصية" },
+  "privacy.body": {
+    "en": "We collect your voice note, photos, answers, name and phone number only to create your Hair ID and make your formula.\n\nVoice notes and photos are private. They are analysed by our systems and seen only by a small formulation team, and every view is logged. They are deleted automatically after 90 days, unless you chose to let us keep your photos, without your name, to improve our analysis. You can withdraw that choice at any time.\n\nHealth-related answers, such as hormonal changes, are optional and visible only to our formulation team.\n\nWe never sell your data. To see, correct or delete your data, contact us.",
+    "ar": "منجمع الفويس والصور والأجوبة والاسم ورقم الموبايل بس عشان نطلّع هويّة شعرك ونركّب تركيبتك.\n\nالفويس والصور خاصة. أنظمتنا بتحللها وبيشوفها فريق تركيب صغير بس، وكل مشاهدة بتنسجّل. بتنحذف تلقائياً بعد ٩٠ يوم، إلا إذا وافقتِ نحتفظ بصورك بدون اسمك لتحسين التحليل، وبتقدري تسحبي موافقتك بأي وقت.\n\nالأجوبة الصحية، مثل التغيّرات الهرمونية، اختيارية وبيشوفها فريق التركيب بس.\n\nما منبيع بياناتك أبداً. لتشوفي بياناتك أو تعدّليها أو تحذفيها، تواصلي معنا."
+  },
+
+  "seo.org_description": {
+    "en": "bemyn makes personalised shampoo and conditioner in Jordan, formulated from your Hair ID: scalp, texture, strand thickness, porosity, damage and hijab.",
+    "ar": "bemyn بتعمل شامبو وبلسم مخصّصين بالأردن، مركّبين حسب هويّة شعرك: الفروة، الشكل، سماكة الشعرة، المسامية، التلف والحجاب."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "bemyn-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "bemyn — personalised haircare. Hair ID journey (voice + photos + adaptive questions), store, and admin CMS.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 3000 -H 0.0.0.0",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:seed": "node scripts/seed.mjs",
+    "setup": "npm run db:migrate && npm run db:seed",
+    "typecheck": "tsc --noEmit",
+    "test:engine": "tsx scripts/test-engine.ts"
+  },
+  "dependencies": {
+    "next": "^15.3.3",
+    "pg": "^8.13.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

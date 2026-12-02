@@ -1,0 +1,125 @@
+import { z } from 'zod';
+import { one, q } from '@/lib/db';
+import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
+import { bad, clientInfo, json } from '@/lib/http';
+import { normalizePhone } from '@/lib/otp';
+import { enabledProviders, PROVIDERS } from '@/lib/payments';
+import { rateLimit } from '@/lib/ratelimit';
+import { getSettings } from '@/lib/settings';
+
+const Body = z.object({
+  sessionId: z.string().uuid(),
+  skus: z.array(z.string().max(40)).min(1).max(6),
+  type: z.enum(['one_time', 'subscription']),
+  provider: z.string().max(30),
+  referralCode: z.string().max(20).optional().default(''),
+  shipping: z.object({
+    name: z.string().trim().min(2).max(80),
+    phone: z.string().min(6).max(25),
+    city: z.string().min(2).max(40),
+    area: z.string().trim().min(2).max(80),
+    address: z.string().trim().min(4).max(200),
+    notes: z.string().max(300).optional().default(''),
+  }),
+});
+
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
+
+export async function POST(req: Request) {
+  const { ip } = await clientInfo();
+  if (!rateLimit(`order:${ip}`, 10, 60 * 60_000)) return bad('Too many orders, try again later.', 429);
+  const parsed = Body.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return bad('Please check your delivery details.');
+  const b = parsed.data;
+
+  const s = await ownedSession(b.sessionId);
+  if (!s || !s.customer_id) return bad('Session not found', 404);
+  const settings = await getSettings();
+  if (!settings.cities.includes(b.shipping.city)) return bad('We do not deliver to that city yet.');
+  const phone = normalizePhone(b.shipping.phone);
+  if (!phone) return bad('Invalid phone number.');
+  const providers = enabledProviders(settings.payment_providers);
+  const provider = providers.find((p) => p.id === b.provider);
+  if (!provider) return bad('Payment method not available.');
+
+  // Prices always come from the database, never from the browser.
+  const products = await q<{ sku: string; name_en: string; name_ar: string; price_jod: string }>(
+    'SELECT sku, name_en, name_ar, price_jod FROM products WHERE active AND sku = ANY($1::text[])',
+    [b.skus],
+  );
+  if (products.length === 0) return bad('No products selected.');
+  const items = products.map((p) => ({
+    sku: p.sku,
+    name: s.locale === 'ar' ? p.name_ar : p.name_en,
+    qty: 1,
+    unit_price: Number(p.price_jod),
+  }));
+  const subtotal = r3(items.reduce((sum, it) => sum + it.unit_price * it.qty, 0));
+
+  let discountPct = 0;
+  if (b.type === 'subscription') discountPct += settings.subscription_discount_pct;
+  let referral: string | null = null;
+  const code = b.referralCode.trim().toUpperCase();
+  if (code) {
+    const ref = await one<{ id: string }>('SELECT id FROM customers WHERE referral_code = $1', [code]);
+    const firstOrder = await one<{ n: number }>('SELECT count(*)::int AS n FROM orders WHERE customer_id = $1', [s.customer_id]);
+    if (ref && ref.id !== s.customer_id && firstOrder && firstOrder.n === 0) {
+      discountPct += settings.referral_discount_pct;
+      referral = code;
+    }
+  }
+  const discount = r3((subtotal * Math.min(discountPct, 50)) / 100);
+  const free = settings.free_delivery_over_jod > 0 && subtotal - discount >= settings.free_delivery_over_jod;
+  const deliveryFee = free ? 0 : settings.delivery_fee_jod;
+  const total = r3(subtotal - discount + deliveryFee);
+
+  const order = await one<{ id: string; order_number: string }>(
+    `INSERT INTO orders (customer_id, session_id, hair_id, items, subtotal, discount, delivery_fee, total, type,
+                         interval_weeks, next_delivery_at, payment_provider, payment_status, shipping, referral_code)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
+             CASE WHEN $9 = 'subscription' THEN (now() + ($10::int || ' weeks')::interval)::date ELSE NULL END,
+             $11,'pending',$12,$13)
+     RETURNING id, order_number`,
+    [
+      s.customer_id,
+      s.id,
+      effectiveHairId(s),
+      JSON.stringify(items),
+      subtotal,
+      discount,
+      deliveryFee,
+      total,
+      b.type,
+      b.type === 'subscription' ? settings.subscription_interval_weeks : null,
+      provider.id,
+      JSON.stringify({ ...b.shipping, phone }),
+      referral,
+    ],
+  );
+  if (b.shipping.name) {
+    await q(`UPDATE customers SET name = COALESCE(name, $2), city = $3, stage = $4, referred_by = COALESCE(referred_by, $5), updated_at = now() WHERE id = $1`, [
+      s.customer_id,
+      b.shipping.name,
+      b.shipping.city,
+      b.type === 'subscription' ? 'subscriber' : 'customer',
+      referral,
+    ]);
+  }
+
+  try {
+    const start = await PROVIDERS[provider.id].start({
+      id: order!.id,
+      order_number: Number(order!.order_number),
+      total,
+      currency: 'JOD',
+      locale: s.locale,
+      items,
+    });
+    await q('UPDATE orders SET payment_status = $2, provider_ref = $3 WHERE id = $1', [order!.id, start.status, start.providerRef ?? null]);
+    return json({ ok: true, orderId: order!.id, redirect: start.redirectUrl ?? `/${s.locale}/order/${order!.id}` });
+  } catch (e) {
+    console.error('[orders] payment start failed', e);
+    await q(`UPDATE orders SET payment_status = 'failed' WHERE id = $1`, [order!.id]);
+    return bad('Payment could not be started. Please try another method.', 502);
+  }
+}
