@@ -5,7 +5,7 @@ import { saveProduct } from '../../actions';
 
 const KINDS = ['shampoo', 'conditioner', 'mask', 'leave_in', 'serum', 'scrub', 'other'];
 
-type P = { sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; size_ml: number | null; price_jod: string; active: boolean };
+type P = { sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; size_ml: number | null; price_jod: string; image_url: string | null; active: boolean };
 
 function ProductForm({ p }: { p?: P }) {
   return (
@@ -18,6 +18,7 @@ function ProductForm({ p }: { p?: P }) {
       <label className="field"><span>Description (Arabic)</span><textarea name="description_ar" defaultValue={p?.description_ar ?? ''} dir="rtl" /></label>
       <label className="field"><span>Size (ml)</span><input type="number" name="size_ml" defaultValue={p?.size_ml ?? ''} /></label>
       <label className="field"><span>Price (JOD)</span><input type="number" step="0.001" name="price_jod" defaultValue={p ? Number(p.price_jod) : 24} required /></label>
+      <label className="field full"><span>Image (a /images/… path or a Media library URL)</span><input type="text" name="image_url" defaultValue={p?.image_url ?? ''} placeholder="/images/bottle-shampoo.webp" /></label>
       <label className="check"><input type="checkbox" name="active" defaultChecked={p?.active ?? true} /> Active</label>
       <div><button className="btn small">Save product</button></div>
     </form>
@@ -42,7 +43,11 @@ export default async function Products({ searchParams }: { searchParams: Promise
         <tbody>
           {rows.map((p) => (
             <tr key={p.sku}>
-              <td className="mono">{p.sku}</td>
+              <td className="mono">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {p.image_url && <img src={p.image_url} alt="" className="product-thumb" style={{ display: 'block', marginBottom: 6 }} />}
+                {p.sku}
+              </td>
               <td>{p.kind}</td>
               <td>
                 <details>

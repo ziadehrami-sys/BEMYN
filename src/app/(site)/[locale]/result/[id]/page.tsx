@@ -50,8 +50,8 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
   const L = ar ? 'ar' : 'en';
 
   const [products, customer] = await Promise.all([
-    q<{ sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; price_jod: string }>(
-      'SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod FROM products WHERE sku = ANY($1::text[]) AND active',
+    q<{ sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; price_jod: string; image_url: string | null }>(
+      'SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod, image_url FROM products WHERE sku = ANY($1::text[]) AND active',
       [s.recommended_skus],
     ),
     one<{ referral_code: string | null }>('SELECT referral_code FROM customers WHERE id = $1', [s.customer_id]),
@@ -112,6 +112,8 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
         <div className="card">
           {products.map((p) => (
             <div className="product" key={p.sku}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {p.image_url && <img src={p.image_url} alt="" className="product-thumb" />}
               <div>
                 <strong>{ar ? p.name_ar : p.name_en}</strong>
                 <div className="muted small">

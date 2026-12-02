@@ -222,8 +222,8 @@ export async function restoreFromAudit(fd: FormData) {
   } else if (entry!.entity === 'product') {
     await requireAdmin('products.write');
     await q(
-      `UPDATE products SET kind=$2, name_en=$3, name_ar=$4, description_en=$5, description_ar=$6, size_ml=$7, price_jod=$8, active=$9, updated_at=now() WHERE sku=$1`,
-      [entry!.entity_id, bf.kind, bf.name_en, bf.name_ar, bf.description_en, bf.description_ar, bf.size_ml, bf.price_jod, bf.active],
+      `UPDATE products SET kind=$2, name_en=$3, name_ar=$4, description_en=$5, description_ar=$6, size_ml=$7, price_jod=$8, active=$9, image_url=$10, updated_at=now() WHERE sku=$1`,
+      [entry!.entity_id, bf.kind, bf.name_en, bf.name_ar, bf.description_en, bf.description_ar, bf.size_ml, bf.price_jod, bf.active, bf.image_url ?? null],
     );
   } else {
     back(returnTo, 'Restore is available for questions, products and content');
@@ -285,15 +285,17 @@ export async function saveProduct(fd: FormData) {
     description_ar: s(fd, 'description_ar') || null,
     size_ml: n(fd, 'size_ml') || null,
     price_jod: Math.max(0, n(fd, 'price_jod')),
+    image_url: s(fd, 'image_url') || null,
     active: b(fd, 'active'),
   };
+  if (data.image_url && !/^\/(images|api\/media)\//.test(data.image_url)) back('/admin/products', 'Image must be a /images/... path or a media-library URL');
   if (!data.name_en || !data.name_ar) back('/admin/products', 'Name is required in English and Arabic');
-  const before = await one('SELECT kind, name_en, name_ar, description_en, description_ar, size_ml, price_jod, active FROM products WHERE sku = $1', [sku]);
+  const before = await one('SELECT kind, name_en, name_ar, description_en, description_ar, size_ml, price_jod, image_url, active FROM products WHERE sku = $1', [sku]);
   await q(
-    `INSERT INTO products (sku, kind, name_en, name_ar, description_en, description_ar, size_ml, price_jod, active)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
-     ON CONFLICT (sku) DO UPDATE SET kind=$2, name_en=$3, name_ar=$4, description_en=$5, description_ar=$6, size_ml=$7, price_jod=$8, active=$9, updated_at=now()`,
-    [sku, data.kind, data.name_en, data.name_ar, data.description_en, data.description_ar, data.size_ml, data.price_jod, data.active],
+    `INSERT INTO products (sku, kind, name_en, name_ar, description_en, description_ar, size_ml, price_jod, active, image_url)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+     ON CONFLICT (sku) DO UPDATE SET kind=$2, name_en=$3, name_ar=$4, description_en=$5, description_ar=$6, size_ml=$7, price_jod=$8, active=$9, image_url=$10, updated_at=now()`,
+    [sku, data.kind, data.name_en, data.name_ar, data.description_en, data.description_ar, data.size_ml, data.price_jod, data.active, data.image_url],
   );
   await audit({ admin, action: before ? 'product.update' : 'product.create', entity: 'product', entityId: sku, before, after: data });
   revalidatePath('/admin/products');

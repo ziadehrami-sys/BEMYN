@@ -6,7 +6,7 @@ interface Props {
   sessionId: string;
   locale: 'en' | 'ar';
   t: Record<string, string>;
-  products: { sku: string; name: string; price: number }[];
+  products: { sku: string; name: string; price: number; image?: string | null }[];
   providers: { id: string; label: string }[];
   cities: string[];
   deliveryFee: number;
@@ -68,6 +68,8 @@ export default function Checkout(p: Props) {
                 checked={skus.includes(x.sku)}
                 onChange={() => setSkus((s) => (s.includes(x.sku) ? s.filter((y) => y !== x.sku) : [...s, x.sku]))}
               />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {x.image && <img src={x.image} alt="" className="product-thumb" />}
               <span>{x.name}</span>
               <span className="price">{fmt(x.price)}</span>
             </label>

@@ -48,9 +48,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="admin">
       <aside>
-        <Link href="/admin" className="wordmark">
-          <span className="be">be</span>
-          <span className="myn">myn</span>
+        <Link href="/admin" className="wordmark" style={{ padding: '0 10px 18px' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-milk.png" alt="bemyn" height={30} width={72} />
         </Link>
         <nav>
           {NAV.map((g) => {

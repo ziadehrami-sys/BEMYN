@@ -76,9 +76,9 @@ for (const t of ['S', 'W', 'C']) {
 let pCount = 0;
 for (const p of products) {
   const r = await db.query(
-    `INSERT INTO products (sku, kind, name_en, name_ar, size_ml, price_jod) VALUES ($1,$2,$3,$4,$5,24)
+    `INSERT INTO products (sku, kind, name_en, name_ar, size_ml, price_jod, image_url) VALUES ($1,$2,$3,$4,$5,24,$6)
      ON CONFLICT (sku) DO NOTHING`,
-    [p.sku, p.kind, p.name_en, p.name_ar, p.size_ml],
+    [p.sku, p.kind, p.name_en, p.name_ar, p.size_ml, p.kind === 'shampoo' ? '/images/bottle-shampoo.webp' : '/images/box-rose.webp'],
   );
   pCount += r.rowCount;
 }

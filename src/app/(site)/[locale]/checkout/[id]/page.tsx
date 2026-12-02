@@ -17,8 +17,8 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   const [t, settings, products, customer] = await Promise.all([
     getContent(locale),
     getSettings(),
-    q<{ sku: string; name_en: string; name_ar: string; price_jod: string }>(
-      'SELECT sku, name_en, name_ar, price_jod FROM products WHERE active AND sku = ANY($1::text[]) ORDER BY kind DESC',
+    q<{ sku: string; name_en: string; name_ar: string; price_jod: string; image_url: string | null }>(
+      'SELECT sku, name_en, name_ar, price_jod, image_url FROM products WHERE active AND sku = ANY($1::text[]) ORDER BY kind DESC',
       [s.recommended_skus],
     ),
     one<{ name: string | null; phone: string | null }>('SELECT name, phone FROM customers WHERE id = $1', [s.customer_id]),
@@ -39,7 +39,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
           sessionId={s.id}
           locale={locale}
           t={tt}
-          products={products.map((p) => ({ sku: p.sku, name: ar ? p.name_ar : p.name_en, price: Number(p.price_jod) }))}
+          products={products.map((p) => ({ sku: p.sku, name: ar ? p.name_ar : p.name_en, price: Number(p.price_jod), image: p.image_url }))}
           providers={providers}
           cities={settings.cities}
           deliveryFee={settings.delivery_fee_jod}
