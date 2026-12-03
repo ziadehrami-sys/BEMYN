@@ -1050,5 +1050,61 @@
   "checkout.one_time_note": {
     "en": "A single delivery",
     "ar": "توصيلة وحدة"
+  },
+  "science.photo_alt": {
+    "en": "Close-up of bemyn product textures",
+    "ar": "صورة قريبة لقوام منتجات bemyn"
+  },
+  "science.method_eyebrow": {
+    "en": "The method",
+    "ar": "الطريقة"
+  },
+  "science.method_title": {
+    "en": "From a first guess to 95%",
+    "ar": "من أول تخمين لـ 95%"
+  },
+  "science.method_body": {
+    "en": "Each part of your code starts as an open question. Your voice note, photos and answers move the odds, and each kind of signal counts for as much as it can reliably tell us about that part.",
+    "ar": "كل جزء من كودك بيبلّش كسؤال مفتوح. صوتك وصورك وأجوبتك بتحرّك الاحتمالات، وكل نوع إشارة إله وزن حسب قدّيش بيقدر يحكيلنا بدقّة عن هاد الجزء."
+  },
+  "science.step1_title": {
+    "en": "Start even",
+    "ar": "بداية متساوية"
+  },
+  "science.step1_body": {
+    "en": "Every option for every part begins equally likely. Nothing is assumed from how you look.",
+    "ar": "كل خيار لكل جزء بيبلّش بنفس الاحتمال. ما منفترض إشي من شكلك."
+  },
+  "science.step2_title": {
+    "en": "Weigh each signal",
+    "ar": "وزن كل إشارة"
+  },
+  "science.step2_body": {
+    "en": "A photo counts strongly for curl pattern and weakly for porosity. A voice note counts strongly for whether your hair is covered.",
+    "ar": "الصورة إلها وزن كبير بشكل الشعر وقليل بالمسامية. والصوت إله وزن كبير بإذا شعرك مغطّى."
+  },
+  "science.step3_title": {
+    "en": "Stop at 95%",
+    "ar": "نوقّف عند 95%"
+  },
+  "science.step3_body": {
+    "en": "We keep asking about a part only until one option reaches 95% confidence, then move on.",
+    "ar": "منضل نسأل عن الجزء لحد ما خيار واحد يوصل 95% ثقة، وبعدها بننتقل للجزء الثاني."
+  },
+  "science.limits_eyebrow": {
+    "en": "Honest limits",
+    "ar": "حدود واضحة"
+  },
+  "faq.help_body": {
+    "en": "Still wondering about something? Write to us and a person will answer.",
+    "ar": "لسا في إشي مش واضح؟ ابعتيلنا وبيرد عليكِ شخص حقيقي."
+  },
+  "faq.q7": {
+    "en": "Where is bemyn made?",
+    "ar": "وين بينعمل bemyn؟"
+  },
+  "faq.a7": {
+    "en": "Formulated in the UK. Made in Jordan under licence from Amka UK.",
+    "ar": "مركّب في المملكة المتحدة. مصنوع في الأردن بترخيص من Amka UK."
   }
 }

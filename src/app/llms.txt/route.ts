@@ -15,7 +15,7 @@ export async function GET() {
 
 > ${t['seo.org_description']}
 
-bemyn is a personalised haircare brand from Jordan. Each customer gets a Hair ID — a short code such as "O1 C2 P1 D1" — that decides the shampoo and conditioner made for her. The Hair ID is built from a voice note, guided photos and a few adaptive questions; every part of it carries evidence and a confidence score.
+bemyn is a personalised haircare brand. Formulated in the UK, made in Jordan under licence from Amka UK. Each customer gets a Hair ID — a short code such as "O1 C2 P1 D1" — that decides the shampoo and conditioner made for her. The Hair ID is built from a voice note, guided photos and a few adaptive questions; every part of it carries evidence and a confidence score.
 
 ## How to read a Hair ID
 Format: [scalp][1 if hair is covered] [texture][strand thickness] P[porosity] D[damage]
@@ -28,6 +28,7 @@ ${codes}
 - [Privacy](${base}/en/privacy)
 
 ## Facts
+- Range: shampoo and conditioner made to each Hair ID, plus hair mask, leave-in, hijabi spray and growth tonic.
 - Market: Jordan first; Saudi Arabia, the GCC and Iraq next.
 - Languages: English and Arabic.
 - Delivery: across Jordan, cash on delivery available.
