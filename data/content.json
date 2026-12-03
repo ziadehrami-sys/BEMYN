@@ -954,5 +954,101 @@
   "journey.ready_fill": {
     "en": "Your bottle is full.",
     "ar": "علبتك تعبّت."
+  },
+  "result.eyebrow": {
+    "en": "Your Hair Identity",
+    "ar": "هويّة شعرك"
+  },
+  "result.lede": {
+    "en": "Six readings, one code. It is printed on every bottle we make for you.",
+    "ar": "ست قراءات وكود واحد، بينطبع على كل قنينة بنعملها إلك."
+  },
+  "result.why_eyebrow": {
+    "en": "The evidence",
+    "ar": "الأدلة"
+  },
+  "result.why_body": {
+    "en": "Every part of your code comes from something you told us, showed us or answered. Here is what tipped each one.",
+    "ar": "كل جزء من كودك جاي من إشي حكيتيه أو ورجيتينا إياه أو جاوبتيه. هون شو اللي حسم كل جزء."
+  },
+  "result.confidence": {
+    "en": "confidence",
+    "ar": "ثقة"
+  },
+  "result.no_evidence": {
+    "en": "Settled from your answers as a whole.",
+    "ar": "انحسم من مجموع أجوبتك."
+  },
+  "result.formula_eyebrow": {
+    "en": "Made to your code",
+    "ar": "معمولة على كودك"
+  },
+  "result.formula_body": {
+    "en": "Shampoo and conditioner formulated for your Hair Identity, with your name on every bottle.",
+    "ar": "شامبو وبلسم بتركيبة على هويّة شعرك، واسمك على كل قنينة."
+  },
+  "result.for": {
+    "en": "Made for",
+    "ar": "معمولة لـ"
+  },
+  "result.share_eyebrow": {
+    "en": "Mine, not yours",
+    "ar": "إلي، مش إلك"
+  },
+  "result.share_title": {
+    "en": "Share your Hair ID",
+    "ar": "شاركي هويّة شعرك"
+  },
+  "result.copy": {
+    "en": "Copy code",
+    "ar": "انسخي الكود"
+  },
+  "checkout.eyebrow": {
+    "en": "Checkout",
+    "ar": "إتمام الطلب"
+  },
+  "checkout.items": {
+    "en": "Your bottles",
+    "ar": "قنانيك"
+  },
+  "checkout.plan": {
+    "en": "How often",
+    "ar": "كل قدّيش"
+  },
+  "checkout.details": {
+    "en": "Delivery details",
+    "ar": "تفاصيل التوصيل"
+  },
+  "checkout.free": {
+    "en": "Free",
+    "ar": "مجاني"
+  },
+  "checkout.confirm_note": {
+    "en": "We call or message you to confirm before anything is made.",
+    "ar": "بنتصل فيكِ أو بنبعتلك رسالة للتأكيد قبل ما نبلّش."
+  },
+  "order.next_title": {
+    "en": "What happens next",
+    "ar": "شو بيصير بعدين"
+  },
+  "order.step1": {
+    "en": "We call or message you to confirm your order and address.",
+    "ar": "بنتواصل معك لنأكد الطلب والعنوان."
+  },
+  "order.step2": {
+    "en": "Your formula is made and labelled with your name and Hair ID.",
+    "ar": "بتنعمل تركيبتك وبينحط عليها اسمك وهويّة شعرك."
+  },
+  "order.step3": {
+    "en": "We deliver it to your door.",
+    "ar": "بنوصّلها لباب بيتك."
+  },
+  "order.back": {
+    "en": "Back to bemyn",
+    "ar": "رجوع لـ bemyn"
+  },
+  "checkout.one_time_note": {
+    "en": "A single delivery",
+    "ar": "توصيلة وحدة"
   }
 }

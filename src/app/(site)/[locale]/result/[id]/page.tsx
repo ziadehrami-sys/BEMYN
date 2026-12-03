@@ -1,24 +1,37 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ShareCard from '@/components/site/ShareCard';
+import { bottleSvg } from '@/lib/bottle-svg';
 import { getContent } from '@/lib/content';
 import { one, q } from '@/lib/db';
 import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
 import { parseHairId } from '@/lib/engine/engine';
-import { CLASS_LABELS, DIM_CLASSES, DIM_LABELS, DIMS, Dim, Evidence } from '@/lib/engine/types';
+import { CLASS_LABELS, DIM_CLASSES, DIM_LABELS, Dim, Evidence } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
 
 export const metadata = { robots: { index: false, follow: false } };
 
 const SOURCE_LABEL: Record<string, { en: string; ar: string }> = {
   voice: { en: 'What you said', ar: 'اللي حكيتيه' },
-  text: { en: 'What you wrote', ar: 'اللي كتبتيه' },
+  text: { en: 'What you said', ar: 'اللي حكيتيه' },
   keywords: { en: 'What you said', ar: 'اللي حكيتيه' },
   photo: { en: 'What we saw', ar: 'اللي شفناه' },
   perfectcorp: { en: 'Hair-type model', ar: 'نموذج نوع الشعر' },
   answer: { en: 'What you answered', ar: 'جوابك' },
   microtest: { en: 'Your at-home test', ar: 'اختبارك بالبيت' },
 };
+
+const STAGES: { key: 'root' | 'strand' | 'story'; dims: Dim[] }[] = [
+  { key: 'root', dims: ['scalp', 'hijab'] },
+  { key: 'strand', dims: ['texture', 'thickness', 'porosity'] },
+  { key: 'story', dims: ['damage'] },
+];
+
+// Answer notes are stored as: You answered "<answer>" to "<question>" (or the Arabic form).
+function splitNote(note: string): { answer: string; question: string } | null {
+  const m = /^You answered "(.+)" to "(.+)"$/.exec(note) ?? /^جوابك "(.+)" على سؤال "(.+)"$/.exec(note);
+  return m ? { answer: m[1], question: m[2] } : null;
+}
 
 function tokenFor(dim: Dim, parts: Record<Dim, string>): string {
   switch (dim) {
@@ -51,7 +64,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
 
   const [products, customer] = await Promise.all([
     q<{ sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; price_jod: string; image_url: string | null }>(
-      'SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod, image_url FROM products WHERE sku = ANY($1::text[]) AND active',
+      'SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod, image_url FROM products WHERE sku = ANY($1::text[]) AND active ORDER BY kind DESC',
       [s.recommended_skus],
     ),
     one<{ referral_code: string | null }>('SELECT referral_code FROM customers WHERE id = $1', [s.customer_id]),
@@ -69,74 +82,174 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
       .slice(0, 3);
   };
   const name = typeof s.profile?.name === 'string' ? s.profile.name : '';
+  const tokens = hairId.split(' ');
+  const tokenLabels = [DIM_LABELS.scalp[L], DIM_LABELS.texture[L], DIM_LABELS.porosity[L], DIM_LABELS.damage[L]];
+  const code = tokens.join(' · ');
+  const total = products.reduce((sum, p) => sum + Number(p.price_jod), 0);
 
   return (
-    <section className="section" style={{ paddingTop: 48 }}>
-      <div className="container narrow">
-        <span className="eyebrow">{name ? `${name} · ` : ''}Hair ID</span>
-        <h1 style={{ fontSize: '2.2rem' }}>{t['result.title']}</h1>
-        <div className="idcode" style={{ margin: '22px 0 30px' }}>
-          {hairId}
+    <div className="atelier r-page">
+      <section className="r-hero">
+        <div className="r-bottles" aria-hidden="true">
+          <div dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name, code, product: 'CONDITIONER', id: 'rc' }) }} />
+          <div dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name, code, product: 'SHAMPOO', id: 'rs' }) }} />
         </div>
-
-        {s.needs_review && <div className="alert">{t['result.review_note']}</div>}
-
-        <h2 style={{ fontSize: '1.6rem', marginTop: 30 }}>{t['result.why']}</h2>
-        <ul className="evidence">
-          {DIMS.map((d) => {
-            const ev = support(d);
-            const conf = s.confidence?.[d];
-            return (
-              <li key={d}>
-                <span className="tok">{tokenFor(d, parts)}</span>
-                <div>
-                  <strong>
-                    {DIM_LABELS[d][L]}: {CLASS_LABELS[d][parts[d]][L]}
-                  </strong>
-                  {typeof conf === 'number' && <span className="muted small"> · {Math.round(conf * 100)}%</span>}
-                  <ul className="src">
-                    {ev.map((e) => (
-                      <li key={e.id}>
-                        <em>{SOURCE_LABEL[e.source]?.[L] ?? e.source}:</em> {ar ? e.note_ar ?? e.note_en : e.note_en}
-                        {e.quote && (e.source === 'voice' || e.source === 'text' || e.source === 'keywords') ? ` — “${e.quote}”` : ''}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <div className="r-hero-copy">
+          <span className="a-eyebrow">
+            {name ? `${name} · ` : ''}
+            {t['result.eyebrow']}
+          </span>
+          <h1>{t['result.title']}</h1>
+          <p className="r-lede">{t['result.lede']}</p>
+          <ol className="r-code" dir="ltr">
+            {tokens.map((tok, i) => (
+              <li key={i}>
+                <b>{tok}</b>
+                <span dir={ar ? 'rtl' : 'ltr'}>{tokenLabels[i]}</span>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ol>
+          {s.needs_review && <p className="r-note">{t['result.review_note']}</p>}
+          <div className="r-actions">
+            <Link className="a-btn" href={`/${locale}/checkout/${s.id}`}>
+              {t['result.buy']} <span aria-hidden="true">↗</span>
+            </Link>
+            <a className="r-link" href="#why">
+              {t['result.why']}
+            </a>
+          </div>
+        </div>
+      </section>
 
-        <h2 style={{ fontSize: '1.6rem', marginTop: 44 }}>{t['result.formula']}</h2>
-        <div className="card">
-          {products.map((p) => (
-            <div className="product" key={p.sku}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {p.image_url && <img src={p.image_url} alt="" className="product-thumb" />}
-              <div>
-                <strong>{ar ? p.name_ar : p.name_en}</strong>
-                <div className="muted small">
-                  {p.sku} · {name ? `${ar ? 'باسم' : 'For'} ${name}` : ''}
-                </div>
+      <section className="r-why" id="why">
+        <div className="r-wrap">
+          <span className="a-eyebrow">{t['result.why_eyebrow']}</span>
+          <h2>{t['result.why']}</h2>
+          <p className="r-lede">{t['result.why_body']}</p>
+          {STAGES.map((st, si) => (
+            <div className="r-stage" key={st.key}>
+              <div className="r-stage-head">
+                <span>0{si + 1}</span>
+                <h3>{t[`at.${st.key}_title`]}</h3>
               </div>
-              <span className="price">{Number(p.price_jod).toFixed(2)} JOD</span>
+              <div className="r-dims">
+                {st.dims.map((d) => {
+                  const ev = support(d);
+                  const conf = s.confidence?.[d];
+                  return (
+                    <article className="r-dim" key={d}>
+                      <header>
+                        <span className="r-tok" dir="ltr">
+                          {tokenFor(d, parts)}
+                        </span>
+                        <div>
+                          <span className="r-dim-label">{DIM_LABELS[d][L]}</span>
+                          <strong>{CLASS_LABELS[d][parts[d]][L]}</strong>
+                        </div>
+                      </header>
+                      {typeof conf === 'number' && (
+                        <div className="r-conf">
+                          <i>
+                            <b style={{ transform: `scaleX(${Math.min(1, conf).toFixed(3)})` }} />
+                          </i>
+                          <span>
+                            {Math.round(conf * 100)}% {t['result.confidence']}
+                          </span>
+                        </div>
+                      )}
+                      {ev.length > 0 ? (
+                        <ul>
+                          {ev.map((e) => {
+                            const note = (ar ? e.note_ar ?? e.note_en : e.note_en) ?? '';
+                            const qa = splitNote(note);
+                            return (
+                              <li key={e.id}>
+                                <em>{SOURCE_LABEL[e.source]?.[L] ?? e.source}</em>
+                                {qa ? (
+                                  <>
+                                    <b>{ar ? `«${qa.answer}»` : `“${qa.answer}”`}</b>
+                                    <small>{qa.question}</small>
+                                  </>
+                                ) : (
+                                  <>
+                                    {note}
+                                    {e.quote && (e.source === 'voice' || e.source === 'text' || e.source === 'keywords') ? (ar ? ` — «${e.quote}»` : ` — “${e.quote}”`) : ''}
+                                  </>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      ) : (
+                        <p className="r-mute">{t['result.no_evidence']}</p>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           ))}
-          <Link className="btn block" style={{ marginTop: 20 }} href={`/${locale}/checkout/${s.id}`}>
-            {t['result.buy']}
-          </Link>
         </div>
+      </section>
 
-        <div className="card soft" style={{ marginTop: 28 }}>
-          <p style={{ marginBottom: 14 }}>{t['result.referral']}</p>
-          <ShareCard sessionId={s.id} label={t['result.share']} code={customer?.referral_code ?? null} />
+      <section className="r-formula">
+        <div className="r-wrap">
+          <span className="a-eyebrow">{t['result.formula_eyebrow']}</span>
+          <h2>{t['result.formula']}</h2>
+          <p className="r-lede">{t['result.formula_body']}</p>
+          <div className="r-products">
+            {products.map((p) => (
+              <article className="r-product" key={p.sku}>
+                <div
+                  className="r-product-bottle"
+                  aria-hidden="true"
+                  dangerouslySetInnerHTML={{
+                    __html: bottleSvg({ level: 1, name, code, product: p.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO', id: `p-${p.sku}` }),
+                  }}
+                />
+                <div className="r-product-copy">
+                  <span className="r-mute r-small" dir="ltr">
+                    {p.sku}
+                  </span>
+                  <h3>{ar ? p.name_ar : p.name_en}</h3>
+                  {(ar ? p.description_ar : p.description_en) && <p>{ar ? p.description_ar : p.description_en}</p>}
+                  {name && (
+                    <p className="r-made">
+                      {t['result.for']} <b>{name}</b>
+                    </p>
+                  )}
+                  <span className="r-price" dir="ltr">{Number(p.price_jod).toFixed(2)} JOD</span>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="r-buy">
+            <div>
+              <span className="r-mute">{t['checkout.subtotal']}</span>
+              <b dir="ltr">{total.toFixed(2)} JOD</b>
+            </div>
+            <Link className="a-btn" href={`/${locale}/checkout/${s.id}`}>
+              {t['result.buy']} <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <p className="r-origin">{t['at.origin']}</p>
         </div>
+      </section>
 
-        <p className="center" style={{ marginTop: 30 }}>
-          <Link href={`/${locale}/hair-id`}>{t['result.retake']}</Link>
-        </p>
-      </div>
-    </section>
+      <section className="r-share">
+        <div className="r-wrap">
+          <div>
+            <span className="a-eyebrow">{t['result.share_eyebrow']}</span>
+            <h2>{t['result.share_title']}</h2>
+            <p>{t['result.referral']}</p>
+          </div>
+          <ShareCard sessionId={s.id} label={t['result.share']} code={customer?.referral_code ?? null} copyLabel={t['result.copy']} />
+        </div>
+      </section>
+
+      <p className="r-retake">
+        <Link href={`/${locale}/hair-id`}>{t['result.retake']}</Link>
+      </p>
+    </div>
   );
 }

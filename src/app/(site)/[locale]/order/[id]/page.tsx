@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
+import { bottleSvg } from '@/lib/bottle-svg';
 import { getContent } from '@/lib/content';
 import { one } from '@/lib/db';
 import { SESSION_COOKIE } from '@/lib/diagnosis';
@@ -17,37 +18,75 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
     order_number: string;
     session_id: string;
     total: string;
+    discount: string;
+    delivery_fee: string;
     status: string;
     payment_status: string;
     type: string;
+    hair_id: string | null;
+    bottle_name: string | null;
     items: { name: string; unit_price: number }[];
-  }>('SELECT order_number, session_id, total, status, payment_status, type, items FROM orders WHERE id = $1', [id]);
+  }>(
+    `SELECT o.order_number, o.session_id, o.total, o.discount, o.delivery_fee, o.status, o.payment_status, o.type, o.items,
+            COALESCE(o.hair_id, s.final_hair_id, s.hair_id) AS hair_id, s.profile->>'name' AS bottle_name
+       FROM orders o LEFT JOIN diagnosis_sessions s ON s.id = o.session_id
+      WHERE o.id = $1`,
+    [id],
+  );
   if (!order || jar.get(SESSION_COOKIE)?.value !== order.session_id) notFound();
   const t = await getContent(locale);
+  const code = order.hair_id ? order.hair_id.split(' ').join(' · ') : '';
+  const steps = [t['order.step1'], t['order.step2'], t['order.step3']];
   return (
-    <section className="section center">
-      <div className="container narrow">
-        <span className="eyebrow">#{order.order_number}</span>
-        <h1 style={{ fontSize: '2.3rem' }}>{t['checkout.thanks_title']}</h1>
-        <p className="muted">{t['checkout.thanks_body']}</p>
-        <div className="card" style={{ textAlign: 'start', marginTop: 24 }}>
-          {order.items.map((it, i) => (
-            <div className="product" key={i}>
-              <span>{it.name}</span>
-              <span className="price">{Number(it.unit_price).toFixed(2)} JOD</span>
+    <div className="atelier o-page">
+      <section className="o-hero">
+        <div
+          className="o-bottle"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name: order.bottle_name ?? '', code, id: 'ob' }) }}
+        />
+        <div className="o-copy">
+          <span className="a-eyebrow" dir="ltr">
+            #{order.order_number}
+          </span>
+          <h1>{t['checkout.thanks_title']}</h1>
+          <p className="r-lede">{t['checkout.thanks_body']}</p>
+          <dl className="c-totals o-lines">
+            {order.items.map((it, i) => (
+              <div key={i}>
+                <dt>{it.name}</dt>
+                <dd dir="ltr">{Number(it.unit_price).toFixed(2)} JOD</dd>
+              </div>
+            ))}
+            {Number(order.discount) > 0 && (
+              <div>
+                <dt>{t['checkout.discount']}</dt>
+                <dd dir="ltr">−{Number(order.discount).toFixed(2)} JOD</dd>
+              </div>
+            )}
+            <div>
+              <dt>{t['checkout.delivery']}</dt>
+              <dd dir="ltr">{Number(order.delivery_fee) > 0 ? `${Number(order.delivery_fee).toFixed(2)} JOD` : t['checkout.free']}</dd>
             </div>
-          ))}
-          <div className="totals">
-            <div className="grand">
-              <span>{t['checkout.total']}</span>
-              <span>{Number(order.total).toFixed(2)} JOD</span>
+            <div className="c-grand">
+              <dt>{t['checkout.total']}</dt>
+              <dd dir="ltr">{Number(order.total).toFixed(2)} JOD</dd>
             </div>
-          </div>
+          </dl>
+          <h2>{t['order.next_title']}</h2>
+          <ol className="o-steps">
+            {steps.map((s, i) => (
+              <li key={i}>
+                <span>0{i + 1}</span>
+                {s}
+              </li>
+            ))}
+          </ol>
+          <Link className="a-btn a-btn--ghost" href={`/${locale}`}>
+            {t['order.back']}
+          </Link>
         </div>
-        <p style={{ marginTop: 24 }}>
-          <Link href={`/${locale}`}>bemyn</Link>
-        </p>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 
-export default function ShareCard({ sessionId, label, code }: { sessionId: string; label: string; code: string | null }) {
+export default function ShareCard({ sessionId, label, code, copyLabel }: { sessionId: string; label: string; code: string | null; copyLabel?: string }) {
   const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   async function download() {
     setBusy(true);
@@ -21,9 +22,8 @@ export default function ShareCard({ sessionId, label, code }: { sessionId: strin
       canvas.height = 1350;
       canvas.getContext('2d')!.drawImage(img, 0, 0);
       URL.revokeObjectURL(url);
-      const png = canvas.toDataURL('image/png');
       const a = document.createElement('a');
-      a.href = png;
+      a.href = canvas.toDataURL('image/png');
       a.download = 'bemyn-hair-id.png';
       a.click();
     } finally {
@@ -32,19 +32,23 @@ export default function ShareCard({ sessionId, label, code }: { sessionId: strin
   }
 
   async function copy() {
-    if (code) await navigator.clipboard?.writeText(code).catch(() => undefined);
+    if (!code) return;
+    await navigator.clipboard?.writeText(code).catch(() => undefined);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   }
 
   return (
-    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-      <button className="btn ghost" onClick={download} disabled={busy}>
-        {label}
-      </button>
+    <div className="r-share-actions">
       {code && (
-        <button className="chip" onClick={copy} title="Copy" dir="ltr">
-          {code}
+        <button type="button" className="r-refcode" onClick={copy} aria-label={copyLabel ?? 'Copy'}>
+          <span dir="ltr">{code}</span>
+          <small>{copied ? '✓' : copyLabel ?? 'Copy'}</small>
         </button>
       )}
+      <button type="button" className="a-btn a-btn--light" onClick={download} disabled={busy}>
+        {label} <span aria-hidden="true">↓</span>
+      </button>
     </div>
   );
 }
