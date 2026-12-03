@@ -144,7 +144,16 @@ export function expectedGain(q: Question, dim: Dim, post: Dist): number {
 export interface SelectOptions {
   threshold: number; // e.g. 0.95
   minGainBits?: number; // stop if no question is worth asking
+  /** Ask in this order (e.g. Root → Strand → Story); a later stage starts when the earlier one is settled or exhausted. */
+  stages?: Dim[][];
 }
+
+/** The journey's three stages. */
+export const STAGES: { id: 'root' | 'strand' | 'story'; dims: Dim[] }[] = [
+  { id: 'root', dims: ['scalp', 'hijab'] },
+  { id: 'strand', dims: ['texture', 'thickness', 'porosity'] },
+  { id: 'story', dims: ['damage'] },
+];
 
 export interface Selection {
   question: Question;
@@ -167,6 +176,14 @@ export function selectNextQuestion(
   if (conflicted.length) {
     const pick = pickBest(questions, answered, state, conflicted, opts.minGainBits ?? 0.02, true);
     if (pick) return pick;
+  }
+  if (opts.stages) {
+    for (const stage of opts.stages) {
+      const dims = open.filter((d) => stage.includes(d));
+      if (!dims.length) continue;
+      const pick = pickBest(questions, answered, state, dims, opts.minGainBits ?? 0.02, false);
+      if (pick) return pick;
+    }
   }
   return pickBest(questions, answered, state, open, opts.minGainBits ?? 0.02, false);
 }

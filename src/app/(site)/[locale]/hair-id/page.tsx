@@ -2,7 +2,7 @@ import Journey from '@/components/site/Journey';
 import { getContent } from '@/lib/content';
 import { DIM_LABELS, DIMS, Dim } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
-import { AGE_GROUPS, Choice, GOALS, HORMONES, SCENTS } from '@/lib/personalize';
+import { Choice, GOALS, HORMONES, SCENTS } from '@/lib/personalize';
 import { pageMetadata } from '@/lib/seo';
 import { getSettings } from '@/lib/settings';
 
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HairIdPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   const [all, settings] = await Promise.all([getContent(locale), getSettings()]);
-  const t = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith('journey.')));
+  const t = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith('journey.') || /^at\.(root|strand|story)_title$/.test(k)));
   const ar = locale === 'ar';
   const choices = (list: Choice[]) => list.map((c) => ({ id: c.id, label: ar ? c.ar : c.en }));
   return (
@@ -29,7 +29,6 @@ export default async function HairIdPage({ params }: { params: Promise<{ locale:
         guide: ar ? s.guide_ar : s.guide_en,
       }))}
       dimLabels={Object.fromEntries(DIMS.map((d) => [d, DIM_LABELS[d][ar ? 'ar' : 'en']])) as Record<Dim, string>}
-      ages={choices(AGE_GROUPS)}
       goals={choices(GOALS)}
       scents={choices(SCENTS)}
       hormones={choices(HORMONES)}

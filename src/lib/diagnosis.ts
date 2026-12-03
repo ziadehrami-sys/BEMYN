@@ -9,6 +9,7 @@ import {
   hairIdFromBest,
   isComplete,
   selectNextQuestion,
+  STAGES,
 } from './engine/engine';
 import { AnswerRecord, DIMS, Dim, EngineState, Evidence, Question } from './engine/types';
 import { resolveSkus } from './mapping';
@@ -86,6 +87,7 @@ export interface Progress {
   answered: number;
   canBestEstimate: boolean;
   hairId: string;
+  best: Record<Dim, string>;
 }
 
 export async function progressFor(s: SessionRow): Promise<Progress> {
@@ -94,7 +96,7 @@ export async function progressFor(s: SessionRow): Promise<Progress> {
   const questions = await loadQuestions();
   const sel = isComplete(state, settings.confidence_threshold)
     ? null
-    : selectNextQuestion(questions, s.answers, state, { threshold: settings.confidence_threshold });
+    : selectNextQuestion(questions, s.answers, state, { threshold: settings.confidence_threshold, stages: STAGES.map((x) => x.dims) });
   const cap = settings.soft_cap_questions;
   return {
     done: !sel,
@@ -103,6 +105,7 @@ export async function progressFor(s: SessionRow): Promise<Progress> {
     answered: s.answers.length,
     canBestEstimate: cap > 0 && s.answers.length >= cap,
     hairId: hairIdFromBest(state.best),
+    best: state.best,
   };
 }
 

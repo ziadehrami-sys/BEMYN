@@ -2,6 +2,7 @@ import type { Viewport } from 'next';
 import { Caladea, Readex_Pro, Source_Sans_3 } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '../../globals.css';
+import '../../atelier.css';
 import { Footer, Header, JsonLd } from '@/components/site/Chrome';
 import { getContent } from '@/lib/content';
 import { dir, isLocale, Locale, siteUrl } from '@/lib/i18n';
@@ -53,7 +54,7 @@ export default async function SiteLayout({
           }}
         />
         <Header locale={locale} t={t} />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={locale} t={t} contact={contact} />
       </body>
     </html>

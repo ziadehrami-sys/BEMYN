@@ -14,5 +14,5 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const allowed = p.done || (body.bestEstimate && settings.soft_cap_questions > 0 && p.answered >= settings.soft_cap_questions);
   if (!allowed) return bad('A few more answers are needed.', 409);
   const done = await finalizeDiagnosis(s);
-  return json({ ok: true, status: done.status });
+  return json({ ok: true, status: done.status, hairId: done.hair_id });
 }

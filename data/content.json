@@ -16,8 +16,8 @@
     "ar": "أسئلة شائعة"
   },
   "nav.start": {
-    "en": "Find your Hair ID",
-    "ar": "اكتشفي هويّة شعرك"
+    "en": "Find your formula",
+    "ar": "اكتشفي تركيبتك"
   },
   "nav.switch": {
     "en": "عربي",
@@ -136,8 +136,8 @@
     "ar": "مش المتوسط. إلك إنتِ."
   },
   "footer.made": {
-    "en": "Formulated and made in Jordan.",
-    "ar": "مركّب ومصنوع بالأردن."
+    "en": "Formulated in the UK. Made in Jordan under licence from Amka UK.",
+    "ar": "مركّب في المملكة المتحدة. مصنوع في الأردن بترخيص من Amka UK."
   },
   "footer.privacy": {
     "en": "Privacy",
@@ -148,12 +148,12 @@
     "ar": "تواصلي معنا"
   },
   "journey.title": {
-    "en": "Your Hair ID",
+    "en": "Your Hair Identity",
     "ar": "هويّة شعرك"
   },
   "journey.intro": {
-    "en": "We will listen, look, and then ask only what we still need. You can switch to questions only at any point.",
-    "ar": "رح نسمعك، نشوف، وبعدين نسألك بس اللي ناقصنا. بتقدري تحوّلي لأسئلة بس بأي وقت."
+    "en": "Three stages: Root, Strand and Story. Speak, show, then tap. Your bottle fills as we learn your hair.",
+    "ar": "ثلاث مراحل: الجذر، الشعرة، والحكاية. احكي، صوّري، وبعدين اختاري. علبتك بتتعبّى كل ما نعرف شعرك أكثر."
   },
   "journey.consent_analysis": {
     "en": "I agree that my voice note, photos and answers are analysed to create my Hair ID. They stay private and are deleted after 90 days.",
@@ -164,44 +164,36 @@
     "ar": "اختياري: بتقدروا تحتفظوا بصوري، بدون اسمي أو وجهي، لتحسين تحليل bemyn للشعر."
   },
   "journey.start_ai": {
-    "en": "Start with my voice",
+    "en": "Begin with my voice",
     "ar": "ابدئي بصوتي"
   },
   "journey.start_quiz": {
-    "en": "I'd rather answer questions",
-    "ar": "بفضّل أجاوب أسئلة"
+    "en": "Tap through questions only",
+    "ar": "أسئلة اختيار بس"
   },
   "journey.voice_title": {
     "en": "Tell us about your hair",
     "ar": "احكيلنا عن شعرك"
   },
   "journey.voice_hint": {
-    "en": "30 to 90 seconds is perfect. Speak naturally — Arabic, English or both.",
-    "ar": "من ٣٠ لـ ٩٠ ثانية ممتاز. احكي على طبيعتك — عربي، إنجليزي أو الاثنين."
+    "en": "30 to 90 seconds is perfect. Arabic, English or both.",
+    "ar": "من ٣٠ لـ ٩٠ ثانية ممتاز. عربي، إنجليزي أو الاثنين."
   },
   "journey.voice_prompts": {
     "en": "How your scalp feels the day after washing|Whether your hair dries straight, wavy or curly on its own|Colour, bleach, keratin or heat you use|Whether you wear hijab|What frustrates you most about your hair",
     "ar": "كيف بتكون فروتك تاني يوم بعد الغسيل|شعرك لما ينشف لحاله: ناعم، مموّج أو كيرلي|صبغة، سحب لون، كيراتين أو حرارة بتستخدميها|إذا بتلبسي حجاب|شو أكثر إشي مزعجك بشعرك"
   },
   "journey.record": {
-    "en": "Record",
-    "ar": "سجّلي"
+    "en": "Tap to speak",
+    "ar": "اضغطي واحكي"
   },
   "journey.stop": {
-    "en": "Stop",
-    "ar": "وقّفي"
+    "en": "Tap to finish",
+    "ar": "اضغطي لتخلصي"
   },
   "journey.rerecord": {
     "en": "Record again",
     "ar": "سجّلي من جديد"
-  },
-  "journey.type_instead": {
-    "en": "Type instead",
-    "ar": "اكتبي بدل الصوت"
-  },
-  "journey.type_placeholder": {
-    "en": "Describe your hair in a few lines…",
-    "ar": "اوصفي شعرك ببضع أسطر…"
   },
   "journey.skip": {
     "en": "Skip",
@@ -540,8 +532,8 @@
     "ar": "منجمع الفويس والصور والأجوبة والاسم ورقم الموبايل بس عشان نطلّع هويّة شعرك ونركّب تركيبتك.\n\nالفويس والصور خاصة. أنظمتنا بتحللها وبيشوفها فريق تركيب صغير بس، وكل مشاهدة بتنسجّل. بتنحذف تلقائياً بعد ٩٠ يوم، إلا إذا وافقتِ نحتفظ بصورك بدون اسمك لتحسين التحليل، وبتقدري تسحبي موافقتك بأي وقت.\n\nالأجوبة الصحية، مثل التغيّرات الهرمونية، اختيارية وبيشوفها فريق التركيب بس.\n\nما منبيع بياناتك أبداً. لتشوفي بياناتك أو تعدّليها أو تحذفيها، تواصلي معنا."
   },
   "seo.org_description": {
-    "en": "bemyn makes personalised shampoo and conditioner in Jordan, formulated from your Hair ID: scalp, texture, strand thickness, porosity, damage and hijab.",
-    "ar": "bemyn بتعمل شامبو وبلسم مخصّصين بالأردن، مركّبين حسب هويّة شعرك: الفروة، الشكل، سماكة الشعرة، المسامية، التلف والحجاب."
+    "en": "bemyn makes personalised haircare formulated in the UK and made in Jordan under licence from Amka UK, built from your Hair ID: scalp, texture, strand thickness, porosity, damage and hijab.",
+    "ar": "bemyn بتعمل عناية شخصية بالشعر، مركّبة في المملكة المتحدة ومصنوعة في الأردن بترخيص من Amka UK، حسب هويّة شعرك: الفروة، الشكل، سماكة الشعرة، المسامية، التلف والحجاب."
   },
   "announce.text": {
     "en": "Made to order in Jordan · Cash on delivery across the kingdom",
@@ -556,8 +548,8 @@
     "ar": "الإكسسوارات"
   },
   "home.hero_points": {
-    "en": "324 Hair Identities, and one of them is yours|Your voice, three photos and only the questions we still need|Your name and Hair ID on every bottle|Formulated and made in Jordan",
-    "ar": "٣٢٤ هويّة شعر، وحدة منهم إلك|صوتك، ثلاث صور، وبس الأسئلة اللي لسا ناقصتنا|اسمك وهويّة شعرك على كل علبة|مركّب ومصنوع بالأردن"
+    "en": "324 Hair Identities, and one of them is yours|Your voice, three photos and only the questions we still need|Your name and Hair ID on every bottle|Formulated in the UK, made in Jordan",
+    "ar": "٣٢٤ هويّة شعر، وحدة منهم إلك|صوتك، ثلاث صور، وبس الأسئلة اللي لسا ناقصتنا|اسمك وهويّة شعرك على كل علبة|مركّب في المملكة المتحدة، مصنوع في الأردن"
   },
   "home.ticker": {
     "en": "Your name|Your Hair ID|Your scalp|Your texture|Care for covered hair|Made to order|Retake any time",
@@ -590,30 +582,6 @@
   "home.from_price": {
     "en": "From 24 JOD",
     "ar": "من ٢٤ دينار"
-  },
-  "home.access_title": {
-    "en": "The bemyn ritual",
-    "ar": "طقوس bemyn"
-  },
-  "home.access_body": {
-    "en": "The pieces that keep your routine yours.",
-    "ar": "القطع اللي بتخلّي روتينك إلك."
-  },
-  "home.access_pouch": {
-    "en": "Travel pouch with your name",
-    "ar": "حقيبة سفر باسمك"
-  },
-  "home.access_bonnet": {
-    "en": "Satin bonnet",
-    "ar": "طاقية ساتان"
-  },
-  "home.access_brush": {
-    "en": "Scalp massager",
-    "ar": "فرشاة تدليك الفروة"
-  },
-  "home.access_bottle": {
-    "en": "Water-filter bottle",
-    "ar": "علبة فلتر مي"
   },
   "home.unbox_title": {
     "en": "Your name, printed. Your box, sealed.",
@@ -687,96 +655,304 @@
     "en": "Every bottle carries one name and one Hair ID. These are examples of what yours could look like.",
     "ar": "كل علبة عليها اسم واحد وهويّة شعر وحدة. هدول أمثلة على شكل علبتك."
   },
-  "home.range_title": {
-    "en": "The whole ritual, in your formula",
-    "ar": "الروتين كامل، بتركيبتك"
+  "nav.method": {
+    "en": "How it works",
+    "ar": "كيف بتشتغل"
   },
-  "home.range_body": {
-    "en": "Start with shampoo and conditioner. Add the steps your Hair ID asks for.",
-    "ar": "ابدئي بالشامبو والبلسم، وزيدي الخطوات اللي بتطلبها هويّة شعرك."
+  "nav.identity": {
+    "en": "Hair Identity",
+    "ar": "هويّة الشعر"
   },
-  "home.leavein_title": {
-    "en": "Leave-in",
-    "ar": "ليف إن"
+  "nav.range": {
+    "en": "The range",
+    "ar": "المنتجات"
   },
-  "home.leavein_body": {
-    "en": "A light cream spray for detangling and definition between washes.",
-    "ar": "سبراي كريمي خفيف لفك التشابك وتحديد الشعر بين الغسلات."
+  "nav.story": {
+    "en": "Our story",
+    "ar": "حكايتنا"
   },
-  "home.mask_title": {
+  "nav.menu": {
+    "en": "Menu",
+    "ar": "القائمة"
+  },
+  "at.hero_eyebrow": {
+    "en": "Personal haircare · Made for you",
+    "ar": "عناية شخصية بالشعر · معمولة إلك"
+  },
+  "at.hero_title1": {
+    "en": "Not the average.",
+    "ar": "مش المتوسط."
+  },
+  "at.hero_title2": {
+    "en": "Yours.",
+    "ar": "إلك."
+  },
+  "at.hero_body": {
+    "en": "Haircare built around your hair, your climate and your life. Not someone else's.",
+    "ar": "عناية بالشعر مبنية على شعرك وجوّك وحياتك، مش على حدا ثاني."
+  },
+  "at.hero_cta": {
+    "en": "Discover your Hair Identity",
+    "ar": "اكتشفي هويّة شعرك"
+  },
+  "at.hero_note": {
+    "en": "About three minutes. Speak, show, then tap.",
+    "ar": "حوالي ثلاث دقائق. احكي، صوّري، وبعدين اختاري."
+  },
+  "at.hero_caption": {
+    "en": "01 / The personal atelier",
+    "ar": "01 / الأتيليه الشخصي"
+  },
+  "at.belief_eyebrow": {
+    "en": "The belief",
+    "ar": "قناعتنا"
+  },
+  "at.belief_title1": {
+    "en": "Looking for good hair?",
+    "ar": "بتدوري على شعر حلو؟"
+  },
+  "at.belief_title2": {
+    "en": "You have it.",
+    "ar": "هو عندك."
+  },
+  "at.belief_body": {
+    "en": "You have just been using someone else's shampoo. Your hair is not a problem to be corrected. It is something to understand.",
+    "ar": "كنتِ بس بتستخدمي شامبو حدا ثاني. شعرك مش مشكلة لازم تنصلّح، شعرك إشي لازم ينفهم."
+  },
+  "at.belief_link": {
+    "en": "Meet a different approach",
+    "ar": "تعرّفي على طريقة مختلفة"
+  },
+  "at.id_eyebrow": {
+    "en": "Your hair / Your identity",
+    "ar": "شعرك / هويّتك"
+  },
+  "at.id_title": {
+    "en": "Every detail means something.",
+    "ar": "كل تفصيل إله معنى."
+  },
+  "at.id_body": {
+    "en": "Your scalp, your strands, your everyday routine. Each tells us something about the care your hair needs.",
+    "ar": "فروتك، شعرتك، وروتينك اليومي. كل واحد فيهم بيحكيلنا إشي عن العناية اللي بيحتاجها شعرك."
+  },
+  "at.root_title": {
+    "en": "Root",
+    "ar": "الجذر"
+  },
+  "at.root_body": {
+    "en": "Your scalp, and whether your hair is covered",
+    "ar": "فروتك، وإذا شعرك مغطّى"
+  },
+  "at.strand_title": {
+    "en": "Strand",
+    "ar": "الشعرة"
+  },
+  "at.strand_body": {
+    "en": "Texture, thickness and how your hair holds water",
+    "ar": "الشكل والسماكة وكيف شعرك بيحتفظ بالمي"
+  },
+  "at.story_title": {
+    "en": "Story",
+    "ar": "الحكاية"
+  },
+  "at.story_body": {
+    "en": "Colour, heat and the routine you live with",
+    "ar": "الصبغة والحرارة والروتين اللي بتعيشيه"
+  },
+  "at.method_eyebrow": {
+    "en": "Be / understand · Myn / own",
+    "ar": "be / افهمي · myn / امتلكي"
+  },
+  "at.method_title1": {
+    "en": "Made for you.",
+    "ar": "معمول إلك."
+  },
+  "at.method_title2": {
+    "en": "Built around your answers.",
+    "ar": "مبني على أجوبتك."
+  },
+  "at.step1_title": {
+    "en": "Speak.",
+    "ar": "احكي."
+  },
+  "at.step1_body": {
+    "en": "Tell us about your hair in a short voice note, in Arabic or English.",
+    "ar": "احكيلنا عن شعرك بفويس قصير، بالعربي أو الإنجليزي."
+  },
+  "at.step2_title": {
+    "en": "Show.",
+    "ar": "صوّري."
+  },
+  "at.step2_body": {
+    "en": "Three guided photos help us read texture, ends and visible damage.",
+    "ar": "ثلاث صور موجّهة بتساعدنا نقرأ الشكل والأطراف والتلف الظاهر."
+  },
+  "at.step3_title": {
+    "en": "Tap.",
+    "ar": "اختاري."
+  },
+  "at.step3_body": {
+    "en": "A few questions settle what we still need. Your bottle fills as you answer.",
+    "ar": "كم سؤال بيحسموا اللي لسا ناقصنا، وعلبتك بتتعبّى مع كل جواب."
+  },
+  "at.fitting_eyebrow": {
+    "en": "The fitting",
+    "ar": "القياس"
+  },
+  "at.fitting_title": {
+    "en": "Watch your bottle fill.",
+    "ar": "شوفي علبتك وهي تتعبّى."
+  },
+  "at.fitting_body": {
+    "en": "Every answer adds to it: Root, then Strand, then Story. When it is full, your name and your Hair Identity are on the label.",
+    "ar": "كل جواب بيزيد فيها: الجذر، بعدين الشعرة، بعدين الحكاية. لما تتعبّى، بيصير اسمك وهويّة شعرك على الملصق."
+  },
+  "at.range_eyebrow": {
+    "en": "The range",
+    "ar": "المنتجات"
+  },
+  "at.range_title": {
+    "en": "Your routine. Not a shelf full of guesses.",
+    "ar": "روتينك، مش رف مليان تخمينات."
+  },
+  "at.range_body": {
+    "en": "Shampoo and conditioner are the starting point. Your Hair Identity guides what comes next.",
+    "ar": "الشامبو والبلسم هم البداية، وهويّة شعرك بتحدد شو بعدهم."
+  },
+  "at.p_shampoo": {
+    "en": "Shampoo",
+    "ar": "شامبو"
+  },
+  "at.p_shampoo_d": {
+    "en": "Balanced to your scalp and to covered hair.",
+    "ar": "موزون حسب فروتك وحسب إذا شعرك مغطّى."
+  },
+  "at.p_conditioner": {
+    "en": "Conditioner",
+    "ar": "بلسم"
+  },
+  "at.p_conditioner_d": {
+    "en": "Weighted to your texture, thickness and porosity.",
+    "ar": "وزنه حسب شكل شعرك وسماكته ومساميته."
+  },
+  "at.p_mask": {
     "en": "Hair mask",
     "ar": "ماسك الشعر"
   },
-  "home.mask_body": {
-    "en": "A weekly treatment weighted to your porosity and damage.",
-    "ar": "علاج أسبوعي موزون حسب المسامية والتلف."
+  "at.p_mask_d": {
+    "en": "A weekly treatment for your lengths.",
+    "ar": "علاج أسبوعي لأطوال شعرك."
   },
-  "home.serum_title": {
-    "en": "Scalp serum",
-    "ar": "سيروم الفروة"
+  "at.p_leavein": {
+    "en": "Leave-in",
+    "ar": "ليف إن"
   },
-  "home.serum_body": {
-    "en": "Light drops for the scalp your Hair ID describes.",
-    "ar": "قطرات خفيفة للفروة اللي بتوصفها هويّة شعرك."
+  "at.p_leavein_d": {
+    "en": "A light spray for between washes.",
+    "ar": "سبراي خفيف بين الغسلات."
   },
-  "home.identities_title": {
-    "en": "Every texture has an identity",
-    "ar": "كل شعر إله هويّة"
+  "at.p_hijabi": {
+    "en": "Hijabi spray",
+    "ar": "سبراي المحجبات"
   },
-  "home.identities_body": {
-    "en": "Straight, wavy, curly or covered: your formula starts from yours.",
-    "ar": "ناعم، مموّج، كيرلي أو مغطّى: تركيبتك بتبلّش من شعرك إنتِ."
+  "at.p_hijabi_d": {
+    "en": "A light mist for hair that spends the day covered.",
+    "ar": "رذاذ خفيف للشعر اللي بيقضي يومه مغطّى."
   },
-  "home.tex_straight": {
-    "en": "Straight",
-    "ar": "ناعم"
+  "at.p_tonic": {
+    "en": "Growth tonic",
+    "ar": "تونك النمو"
   },
-  "home.tex_wavy": {
-    "en": "Wavy",
-    "ar": "مموّج"
+  "at.p_tonic_d": {
+    "en": "A light scalp tonic, part of your routine.",
+    "ar": "تونك خفيف للفروة، جزء من روتينك."
   },
-  "home.tex_curly": {
-    "en": "Curly",
-    "ar": "كيرلي"
+  "at.from_price": {
+    "en": "From 24 JOD",
+    "ar": "من ٢٤ دينار"
   },
-  "home.tex_covered": {
-    "en": "Covered",
-    "ar": "مغطّى"
+  "at.ritual_eyebrow": {
+    "en": "The ritual",
+    "ar": "الطقس"
   },
-  "home.lifestyle_title": {
-    "en": "Hair that feels like yours",
-    "ar": "شعر بيشبهك"
+  "at.ritual_title": {
+    "en": "A few minutes that are only yours.",
+    "ar": "كم دقيقة إلك إنتِ بس."
   },
-  "home.lifestyle_1_img": {
-    "en": "",
-    "ar": ""
+  "at.ritual_body": {
+    "en": "The same care, made to your Hair Identity, from the first wash to the last spray.",
+    "ar": "نفس العناية، معمولة حسب هويّة شعرك، من أول غسلة لآخر رشّة."
   },
-  "home.lifestyle_2_img": {
-    "en": "",
-    "ar": ""
+  "at.covered_eyebrow": {
+    "en": "Covered hair",
+    "ar": "الشعر المغطّى"
   },
-  "home.lifestyle_3_img": {
-    "en": "",
-    "ar": ""
+  "at.covered_title": {
+    "en": "Covered hair has its own identity.",
+    "ar": "الشعر المغطّى إله هويّته."
   },
-  "home.lifestyle_4_img": {
-    "en": "",
-    "ar": ""
+  "at.covered_body": {
+    "en": "Less air and more warmth at the root, every day. Your Hair Identity records it, and your formula answers it.",
+    "ar": "هوا أقل ودفا أكثر عند الجذور كل يوم. هويّة شعرك بتسجّل هالإشي، وتركيبتك بترد عليه."
   },
-  "home.lifestyle_1_caption": {
-    "en": "",
-    "ar": ""
+  "at.closing_eyebrow": {
+    "en": "A more personal kind of care",
+    "ar": "عناية شخصية أكثر"
   },
-  "home.lifestyle_2_caption": {
-    "en": "",
-    "ar": ""
+  "at.closing_title": {
+    "en": "Mine Not Yours.",
+    "ar": "إلي. مش إلك."
   },
-  "home.lifestyle_3_caption": {
-    "en": "",
-    "ar": ""
+  "at.origin": {
+    "en": "Formulated in the UK. Made in Jordan under licence from Amka UK.",
+    "ar": "مركّب في المملكة المتحدة. مصنوع في الأردن بترخيص من Amka UK."
   },
-  "home.lifestyle_4_caption": {
-    "en": "",
-    "ar": ""
+  "at.campaign_note": {
+    "en": "Campaign imagery.",
+    "ar": "صور حملة إعلانية."
+  },
+  "journey.fitting": {
+    "en": "The fitting",
+    "ar": "القياس"
+  },
+  "journey.listening": {
+    "en": "Listening to your note…",
+    "ar": "عم نسمع الفويس…"
+  },
+  "journey.heard": {
+    "en": "What we heard",
+    "ar": "اللي سمعناه"
+  },
+  "journey.heard_none": {
+    "en": "Thank you. A few taps will settle the rest.",
+    "ar": "شكراً إلك. كم اختيار بيكمّلوا الباقي."
+  },
+  "journey.mic_unavailable": {
+    "en": "We could not reach your microphone, so we will ask a few more questions instead.",
+    "ar": "ما قدرنا نوصل للمايك، فرح نسألك كم سؤال زيادة بدل الصوت."
+  },
+  "journey.stage": {
+    "en": "Stage",
+    "ar": "المرحلة"
+  },
+  "journey.of": {
+    "en": "of",
+    "ar": "من"
+  },
+  "journey.full": {
+    "en": "full",
+    "ar": "معبّاية"
+  },
+  "journey.name_hint": {
+    "en": "This is printed on your bottle.",
+    "ar": "هاد الاسم بينطبع على علبتك."
+  },
+  "journey.story_title": {
+    "en": "Your story",
+    "ar": "حكايتك"
+  },
+  "journey.ready_fill": {
+    "en": "Your bottle is full.",
+    "ar": "علبتك تعبّت."
   }
 }
