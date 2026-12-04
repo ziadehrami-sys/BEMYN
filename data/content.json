@@ -336,8 +336,8 @@
     "ar": "ليش قرأناها هيك"
   },
   "result.formula": {
-    "en": "Your match",
-    "ar": "تركيبتك المختارة"
+    "en": "Your formula",
+    "ar": "تركيبتك"
   },
   "result.buy": {
     "en": "Get my formula",
@@ -356,8 +356,8 @@
     "ar": "شعرك تغيّر؟ أعيدي هويّة شعرك"
   },
   "result.review_note": {
-    "en": "A few parts were harder to read. Our team will double-check your match before your order is prepared.",
-    "ar": "كم جزء كان أصعب بالقراءة. فريقنا رح يراجع اختيارك قبل ما نجهّز طلبك."
+    "en": "A few parts were harder to read. Our team will double-check your formula before it is made.",
+    "ar": "كم جزء كان أصعب بالقراءة. فريقنا رح يراجع تركيبتك قبل ما تنعمل."
   },
   "checkout.title": {
     "en": "Your order",
@@ -440,8 +440,8 @@
     "ar": "أكّدي الطلب"
   },
   "checkout.thanks_title": {
-    "en": "Your bottles are being prepared",
-    "ar": "قنانيكِ عم تتجهّز"
+    "en": "Your formula is on its way to being made",
+    "ar": "تركيبتك بلّشت تنعمل"
   },
   "checkout.thanks_body": {
     "en": "We will call or message you to confirm delivery.",
@@ -528,16 +528,16 @@
     "ar": "الخصوصية"
   },
   "privacy.body": {
-    "en": "We collect your voice note, photos, answers, name and phone number only to create your Hair ID and match your products.\n\nVoice notes and photos are private. They are analysed by our systems and seen only by a small formulation team, and every view is logged. They are deleted automatically after 90 days, unless you chose to let us keep your photos, without your name, to improve our analysis. You can withdraw that choice at any time.\n\nHealth-related answers, such as hormonal changes, are optional and visible only to our formulation team.\n\nWe never sell your data. To see, correct or delete your data, contact us.",
-    "ar": "منجمع الفويس والصور والأجوبة والاسم ورقم الموبايل بس عشان نطلّع هويّة شعرك ونختارلك منتجاتك.\n\nالفويس والصور خاصة. أنظمتنا بتحللها وبيشوفها فريق تركيب صغير بس، وكل مشاهدة بتنسجّل. بتنحذف تلقائياً بعد ٩٠ يوم، إلا إذا وافقتِ نحتفظ بصورك بدون اسمك لتحسين التحليل، وبتقدري تسحبي موافقتك بأي وقت.\n\nالأجوبة الصحية، مثل التغيّرات الهرمونية، اختيارية وبيشوفها فريق التركيب بس.\n\nما منبيع بياناتك أبداً. لتشوفي بياناتك أو تعدّليها أو تحذفيها، تواصلي معنا."
+    "en": "We collect your voice note, photos, answers, name and phone number only to create your Hair ID and make your formula.\n\nVoice notes and photos are private. They are analysed by our systems and seen only by a small formulation team, and every view is logged. They are deleted automatically after 90 days, unless you chose to let us keep your photos, without your name, to improve our analysis. You can withdraw that choice at any time.\n\nHealth-related answers, such as hormonal changes, are optional and visible only to our formulation team.\n\nWe never sell your data. To see, correct or delete your data, contact us.",
+    "ar": "منجمع الفويس والصور والأجوبة والاسم ورقم الموبايل بس عشان نطلّع هويّة شعرك ونركّب تركيبتك.\n\nالفويس والصور خاصة. أنظمتنا بتحللها وبيشوفها فريق تركيب صغير بس، وكل مشاهدة بتنسجّل. بتنحذف تلقائياً بعد ٩٠ يوم، إلا إذا وافقتِ نحتفظ بصورك بدون اسمك لتحسين التحليل، وبتقدري تسحبي موافقتك بأي وقت.\n\nالأجوبة الصحية، مثل التغيّرات الهرمونية، اختيارية وبيشوفها فريق التركيب بس.\n\nما منبيع بياناتك أبداً. لتشوفي بياناتك أو تعدّليها أو تحذفيها، تواصلي معنا."
   },
   "seo.org_description": {
     "en": "bemyn makes personalised haircare formulated in the UK and made in Jordan under licence from Amka UK, built from your Hair ID: scalp, texture, strand thickness, porosity, damage and hijab.",
     "ar": "bemyn بتعمل عناية شخصية بالشعر، مركّبة في المملكة المتحدة ومصنوعة في الأردن بترخيص من Amka UK، حسب هويّة شعرك: الفروة، الشكل، سماكة الشعرة، المسامية، التلف والحجاب."
   },
   "announce.text": {
-    "en": "Made in Jordan · Cash on delivery across the kingdom",
-    "ar": "مصنوع بالأردن · الدفع عند الاستلام بكل المملكة"
+    "en": "Made to order in Jordan · Cash on delivery across the kingdom",
+    "ar": "مصنوع حسب الطلب بالأردن · الدفع عند الاستلام بكل المملكة"
   },
   "nav.haircare": {
     "en": "Haircare",
@@ -552,8 +552,8 @@
     "ar": "٣٢٤ هويّة شعر، وحدة منهم إلك|صوتك، ثلاث صور، وبس الأسئلة اللي لسا ناقصتنا|اسمك وهويّة شعرك على كل علبة|مركّب في المملكة المتحدة، مصنوع في الأردن"
   },
   "home.ticker": {
-    "en": "Your name|Your Hair ID|Your scalp|Your texture|Care for covered hair|Labelled for you|Retake any time",
-    "ar": "اسمك|هويّة شعرك|فروتك|شكل شعرك|عناية للشعر المغطّى|عليها اسمك|أعيديها بأي وقت"
+    "en": "Your name|Your Hair ID|Your scalp|Your texture|Care for covered hair|Made to order|Retake any time",
+    "ar": "اسمك|هويّة شعرك|فروتك|شكل شعرك|عناية للشعر المغطّى|مصنوع حسب الطلب|أعيديها بأي وقت"
   },
   "home.shop_title": {
     "en": "Haircare built around one Hair ID",
@@ -676,8 +676,8 @@
     "ar": "القائمة"
   },
   "at.hero_eyebrow": {
-    "en": "Personalised haircare · Matched to you",
-    "ar": "عناية شخصية بالشعر · مختارة إلك"
+    "en": "Personal haircare · Made for you",
+    "ar": "عناية شخصية بالشعر · معمولة إلك"
   },
   "at.hero_title1": {
     "en": "Not the average.",
@@ -764,8 +764,8 @@
     "ar": "be / افهمي · myn / امتلكي"
   },
   "at.method_title1": {
-    "en": "Matched to you.",
-    "ar": "مختارة إلك."
+    "en": "Made for you.",
+    "ar": "معمول إلك."
   },
   "at.method_title2": {
     "en": "Built around your answers.",
@@ -892,8 +892,8 @@
     "ar": "الشعر المغطّى إله هويّته."
   },
   "at.covered_body": {
-    "en": "Less air and more warmth at the root, every day. Your Hair Identity records it, and your match answers it.",
-    "ar": "هوا أقل ودفا أكثر عند الجذور كل يوم. هويّة شعرك بتسجّل هالإشي، والتركيبة اللي بنختارلك بترد عليه."
+    "en": "Less air and more warmth at the root, every day. Your Hair Identity records it, and your formula answers it.",
+    "ar": "هوا أقل ودفا أكثر عند الجذور كل يوم. هويّة شعرك بتسجّل هالإشي، وتركيبتك بترد عليه."
   },
   "at.closing_eyebrow": {
     "en": "A more personal kind of care",
@@ -984,8 +984,8 @@
     "ar": "معمولة على كودك"
   },
   "result.formula_body": {
-    "en": "The shampoo and conditioner in our range that match your Hair Identity, with your name on every bottle.",
-    "ar": "الشامبو والبلسم من مجموعتنا اللي بيناسبوا هويّة شعرك، واسمك على كل قنينة."
+    "en": "Shampoo and conditioner formulated for your Hair Identity, with your name on every bottle.",
+    "ar": "شامبو وبلسم بتركيبة على هويّة شعرك، واسمك على كل قنينة."
   },
   "result.for": {
     "en": "Made for",
@@ -1036,8 +1036,8 @@
     "ar": "بنتواصل معك لنأكد الطلب والعنوان."
   },
   "order.step2": {
-    "en": "Your matched shampoo and conditioner are prepared and labelled with your name and Hair ID.",
-    "ar": "بنجهّز الشامبو والبلسم المختارين إلك، وبنحط عليهم اسمك وهويّة شعرك."
+    "en": "Your formula is made and labelled with your name and Hair ID.",
+    "ar": "بتنعمل تركيبتك وبينحط عليها اسمك وهويّة شعرك."
   },
   "order.step3": {
     "en": "We deliver it to your door.",
@@ -1140,8 +1140,8 @@
     "ar": "ليش bemyn"
   },
   "lab.m_text": {
-    "en": "One bottle for everyone was never going to work. Your scalp, your strands, your scarf, your colour history: together they make an identity no one else has. We read it first. Then we match it.",
-    "ar": "قنينة وحدة للكل عمرها ما كانت رح تزبط. فروتك، شعرتك، حجابك، وتاريخ الصبغة عندك، كلهم مع بعض بيعملوا هويّة ما حدا إلها غيرك. إحنا بنقرأها أول، وبعدين بنختارلك اللي بيناسبها."
+    "en": "One bottle for everyone was never going to work. Your scalp, your strands, your scarf, your colour history: together they make an identity no one else has. We read it first. Then we build your formula around it.",
+    "ar": "قنينة وحدة للكل عمرها ما كانت رح تزبط. فروتك، شعرتك، حجابك، وتاريخ الصبغة عندك، كلهم مع بعض بيعملوا هويّة ما حدا إلها غيرك. إحنا بنقرأها أول، وبعدين بنبني تركيبتك عليها."
   },
   "lab.f1_n": {
     "en": "6",
@@ -1200,28 +1200,28 @@
     "ar": "من القراءة للقنينة"
   },
   "lab.fx_title": {
-    "en": "Watch your match take shape.",
+    "en": "Watch your formula take shape.",
     "ar": "شوفي تركيبتك كيف بتتكوّن."
   },
   "lab.fx_root": {
-    "en": "Your scalp, and whether your hair is covered, choose the shampoo base.",
-    "ar": "فروتك، وإذا شعرك مغطّى، بيحدّدوا قاعدة الشامبو."
+    "en": "Your scalp, and whether your hair is covered, set the base of your shampoo.",
+    "ar": "فروتك، وإذا شعرك مغطّى، بيحدّدوا أساس الشامبو تبعك."
   },
   "lab.fx_strand": {
-    "en": "Texture, thickness and porosity choose the conditioner, and how light it should be.",
-    "ar": "شكل الشعرة وسماكتها ومساميتها بيحدّدوا البلسم، وقدّيش لازم يكون خفيف."
+    "en": "Texture, thickness and porosity shape your conditioner, and how light it should be.",
+    "ar": "شكل شعرتك وسماكتها ومساميتها بيشكّلوا البلسم تبعك، وقدّيش لازم يكون خفيف."
   },
   "lab.fx_story": {
-    "en": "Colour, heat and damage decide whether your shampoo needs the repair version.",
-    "ar": "الصبغة والحرارة والتلف بيقرّروا إذا شامبوكِ بدّه النسخة المرمّمة."
+    "en": "Colour, heat and damage decide how much repair your shampoo carries.",
+    "ar": "الصبغة والحرارة والتلف بيقرّروا قدّيش ترميم بيحمل الشامبو تبعك."
   },
   "lab.fx_done_t": {
-    "en": "Matched.",
-    "ar": "خلصنا."
+    "en": "Yours.",
+    "ar": "إلك."
   },
   "lab.fx_done": {
-    "en": "Chosen from our range for your code, and labelled with your name.",
-    "ar": "مختارة من مجموعتنا على كودك، وعليها اسمك."
+    "en": "Built around your code, made for you, with your name on it.",
+    "ar": "مبنية على كودك، معمولة إلك، وعليها اسمك."
   },
   "lab.n_eyebrow": {
     "en": "Mine, not yours.",
@@ -1248,8 +1248,8 @@
     "ar": "غيّريه"
   },
   "lab.n_note": {
-    "en": "Your name and Hair ID are printed on the label. The formula inside is the one in our range that matches your code.",
-    "ar": "اسمك وهويّة شعرك بينطبعوا على الملصق، والتركيبة جوّا هي اللي بتناسب كودك من مجموعتنا."
+    "en": "Your name and Hair ID on the label. Your formula inside.",
+    "ar": "اسمك وهويّة شعرك على الملصق، وتركيبتك جوّا."
   },
   "lab.s_eyebrow": {
     "en": "The thinking",
@@ -1260,8 +1260,8 @@
     "ar": "شو بتغيّر كل قراءة."
   },
   "lab.s_body": {
-    "en": "Pick a reading to see why it matters, how we read it and where it shows up in your match.",
-    "ar": "اختاري قراءة لتعرفي ليش مهمة، كيف منقرأها، ووين بتبيّن بالتركيبة اللي بنختارلك."
+    "en": "Pick a reading to see why it matters, how we read it and what it changes in your formula.",
+    "ar": "اختاري قراءة لتعرفي ليش مهمة، كيف منقرأها، وشو بتغيّر بتركيبتك."
   },
   "lab.s_why": {
     "en": "Why it matters",
@@ -1292,48 +1292,48 @@
     "ar": "فروتك هي الأرض اللي بيطلع منها شعرك. الفروة الدهنية بدها توازن بدون ما تنشف، والناشفة بدها راحة وترطيب."
   },
   "lab.c_scalp": {
-    "en": "Chooses your shampoo base.",
-    "ar": "بتحدّد قاعدة الشامبو."
+    "en": "Sets the base of your shampoo.",
+    "ar": "بتحدّد أساس الشامبو تبعك."
   },
   "lab.w_hijab": {
     "en": "Hours under a scarf mean warmth and friction at the root, and hair that rarely sees the air.",
     "ar": "ساعات تحت الحجاب يعني دفا واحتكاك عند الجذور، وشعر نادراً بيشوف هوا."
   },
   "lab.c_hijab": {
-    "en": "Moves you to the covered-hair shampoo base.",
-    "ar": "بتنقلك لقاعدة الشامبو الخاصة بالشعر المغطّى."
+    "en": "Builds covered-hair care into your shampoo.",
+    "ar": "بتبني عناية الشعر المغطّى جوّا الشامبو تبعك."
   },
   "lab.w_texture": {
     "en": "Straight, wavy and curly hair hold moisture and handle frizz differently.",
     "ar": "الشعر الناعم والمموّج والكيرلي بيمسكوا الرطوبة وبيتعاملوا مع الهيشان بطرق مختلفة."
   },
   "lab.c_texture": {
-    "en": "Chooses your conditioner.",
-    "ar": "بتحدّد البلسم."
+    "en": "Shapes your conditioner.",
+    "ar": "بتشكّل البلسم تبعك."
   },
   "lab.w_thickness": {
     "en": "Fine strands are easily weighed down; thick strands want more moisture and control.",
     "ar": "الشعرة الرفيعة بتثقل بسرعة، والسميكة بدها ترطيب وتحكّم أكثر."
   },
   "lab.c_thickness": {
-    "en": "Fine strands get the lighter version of your conditioner.",
-    "ar": "الشعر الرفيع بياخد النسخة الأخف من البلسم."
+    "en": "Fine strands get a lighter conditioner, so nothing weighs them down.",
+    "ar": "الشعرة الرفيعة بتاخد بلسم أخف، عشان ما يثقّلها."
   },
   "lab.w_porosity": {
     "en": "Porosity is how well hair takes in and holds water. It decides whether care feels like enough or too much.",
     "ar": "المسامية هي قدّيش الشعر بيشرب المي وبيحتفظ فيها، وهي اللي بتقرّر إذا العناية كافية أو زيادة."
   },
   "lab.c_porosity": {
-    "en": "Chooses between our low and high porosity conditioners.",
-    "ar": "بتختار بين بلسم المسامية المنخفضة وبلسم المسامية العالية."
+    "en": "Tunes your conditioner to how your hair holds water.",
+    "ar": "بتظبط البلسم تبعك على قدّيش شعرك بيمسك المي."
   },
   "lab.w_damage": {
     "en": "Colour, bleach and heat change the structure of the strand and make it more fragile.",
     "ar": "الصبغة والأكسجين والحرارة بيغيّروا بنية الشعرة وبيخلّوها أضعف."
   },
   "lab.c_damage": {
-    "en": "High damage switches your shampoo to the repair version.",
-    "ar": "التلف العالي بيحوّل شامبوكِ للنسخة المرمّمة."
+    "en": "High damage builds repair into your shampoo.",
+    "ar": "التلف العالي بيبني ترميم جوّا الشامبو تبعك."
   },
   "lab.h_eyebrow": {
     "en": "Covered hair",
@@ -1368,12 +1368,12 @@
     "ar": "ست منتجات، اثنين منهم عليهم اسمك."
   },
   "lab.c_body": {
-    "en": "Shampoo and conditioner are matched to your Hair ID and labelled for you. The rest of the ritual is there when you want it.",
-    "ar": "الشامبو والبلسم بيتختاروا على هويّة شعرك وبينكتب عليهم اسمك، وباقي الروتين موجود وقت ما بدّك."
+    "en": "Shampoo and conditioner are formulated for your Hair ID and made with your name on them. The rest of the ritual is there when you want it.",
+    "ar": "الشامبو والبلسم بتركيبة على هويّة شعرك، ومعمولين باسمك. وباقي الروتين موجود وقت ما بدّك."
   },
   "lab.c_named": {
-    "en": "Matched · named",
-    "ar": "مختار · باسمك"
+    "en": "Your formula · your name",
+    "ar": "تركيبتك · باسمك"
   },
   "lab.sticky": {
     "en": "Discover your Hair Identity",
@@ -1452,19 +1452,19 @@
     "ar": "واضح"
   },
   "lab.c_hijab_0": {
-    "en": "Your shampoo base follows your scalp alone.",
-    "ar": "قاعدة الشامبو بتمشي حسب فروتك بس."
+    "en": "Your shampoo is built around your scalp alone.",
+    "ar": "الشامبو تبعك مبني على فروتك بس."
   },
   "lab.c_thickness_other": {
-    "en": "Your conditioner keeps its regular weight.",
-    "ar": "البلسم بيضل بوزنه العادي."
+    "en": "Your conditioner gets the richness your strands can carry.",
+    "ar": "البلسم تبعك بياخد الغنى اللي بتتحمّله شعرتك."
   },
   "lab.c_damage_other": {
-    "en": "Your shampoo stays the everyday version.",
-    "ar": "الشامبو بيضل النسخة اليومية."
+    "en": "Your shampoo stays gentle for everyday washing.",
+    "ar": "الشامبو تبعك بيضل لطيف للغسيل اليومي."
   },
   "journey.match_title": {
-    "en": "What this means for your match",
+    "en": "What this means for your formula",
     "ar": "شو يعني هاد لتركيبتك"
   }
 }
