@@ -1,321 +1,441 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/site/Chrome';
-import Reveal from '@/components/site/Reveal';
+import LabScenes from '@/components/site/LabScenes';
 import { bottleSvg } from '@/lib/bottle-svg';
 import { getContent } from '@/lib/content';
+import { CLASS_LABELS, DIM_LABELS, Dim } from '@/lib/engine/types';
 import { Locale, siteUrl } from '@/lib/i18n';
+import { SIGNAL_SOURCES } from '@/lib/science';
 import { pageMetadata } from '@/lib/seo';
+import { DEFAULT_SKETCH, sketchCode, strandSvg } from '@/lib/strand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
-  return pageMetadata('/', locale);
+  return pageMetadata('', locale);
 }
 
-// Campaign photography: every file exists at 800px and full size (…-l.webp).
+/** Campaign photograph with responsive sources. Wide crops on desktop, portrait crops on phones. */
 function Photo({
   name,
   alt,
-  w,
-  h,
-  sizes,
-  eager = false,
   className,
+  priority = false,
+  sizes = '100vw',
+  mobile,
 }: {
   name: string;
   alt: string;
-  w: number;
-  h: number;
-  sizes: string;
-  eager?: boolean;
   className?: string;
+  priority?: boolean;
+  sizes?: string;
+  mobile?: string;
 }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/campaign/${name}-l.webp`}
-      srcSet={`/campaign/${name}-800.webp 800w, /campaign/${name}-l.webp ${w}w`}
-      sizes={sizes}
-      alt={alt}
-      width={w}
-      height={h}
-      className={className}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      fetchPriority={eager ? 'high' : 'auto'}
-    />
+    <picture className={className}>
+      {mobile && <source media="(max-width: 700px)" srcSet={`/campaign/${mobile}-800.webp`} />}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/campaign/${name}-l.webp`}
+        srcSet={`/campaign/${name}-800.webp 800w, /campaign/${name}-l.webp 1600w`}
+        sizes={sizes}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
+        decoding="async"
+      />
+    </picture>
   );
 }
 
-const NAMES: { src: string; name: string; id: string; kind: 'shampoo' | 'conditioner'; tint: string }[] = [
-  { src: '/images/bottle-shampoo.webp', name: 'Kunuz', id: 'O1 · C2 · P1 · D0', kind: 'shampoo', tint: '#F1E7DE' },
-  { src: '/images/name-reem.webp', name: 'Reem', id: 'B · W2 · P2 · D1', kind: 'conditioner', tint: '#F6E3E6' },
-  { src: '/images/name-maria.webp', name: 'Maria', id: 'D1 · C3 · P2 · D2', kind: 'shampoo', tint: '#EEE8F2' },
-  { src: '/images/name-lana.webp', name: 'Lana', id: 'O · S1 · P1 · D0', kind: 'conditioner', tint: '#F8EADF' },
-  { src: '/images/name-noor.webp', name: 'Noor', id: 'B1 · W1 · P1 · D1', kind: 'shampoo', tint: '#EAF0EA' },
-  { src: '/images/name-dana.webp', name: 'Dana', id: 'O1 · S2 · P2 · D1', kind: 'conditioner', tint: '#F1E7DE' },
+const SLIDES = [
+  { name: 'hero-duo', mobile: 'portrait-hijab' },
+  { name: 'wavy-wide', mobile: 'portrait-waves' },
+  { name: 'macro-2', mobile: 'macro-1' },
+  { name: 'range-lineup', mobile: 'range-lineup' },
 ];
 
-// Product positions on the range photograph (percent of width/height).
-const RANGE: { key: string; x: number; y: number; priced: boolean }[] = [
-  { key: 'shampoo', x: 20, y: 30, priced: true },
-  { key: 'conditioner', x: 37, y: 30, priced: true },
-  { key: 'mask', x: 56, y: 62, priced: false },
-  { key: 'leavein', x: 61, y: 27, priced: false },
-  { key: 'hijabi', x: 73.5, y: 27, priced: false },
-  { key: 'tonic', x: 86, y: 36, priced: false },
+const LAB_DIMS: { dim: Dim; options: string[] }[] = [
+  { dim: 'scalp', options: ['O', 'B', 'D'] },
+  { dim: 'hijab', options: ['1', '0'] },
+  { dim: 'texture', options: ['S', 'W', 'C'] },
+  { dim: 'thickness', options: ['1', '2', '3'] },
+  { dim: 'porosity', options: ['1', '2'] },
+  { dim: 'damage', options: ['0', '1', '2'] },
 ];
+
+// Pin positions (percent) on the collection photograph.
+const PRODUCTS: { key: string; named: boolean; x: number; y: number }[] = [
+  { key: 'shampoo', named: true, x: 20.5, y: 27 },
+  { key: 'conditioner', named: true, x: 37, y: 27 },
+  { key: 'mask', named: false, x: 56, y: 64 },
+  { key: 'leavein', named: false, x: 60.7, y: 22 },
+  { key: 'hijabi', named: false, x: 73.3, y: 22 },
+  { key: 'tonic', named: false, x: 85.7, y: 30 },
+];
+
+const SCIENCE_DIMS: Dim[] = ['scalp', 'hijab', 'texture', 'thickness', 'porosity', 'damage'];
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   const t = await getContent(locale);
-  const base = siteUrl();
-  const cta = `/${locale}/hair-id`;
-  const stages = ['root', 'strand', 'story'] as const;
+  const ar = locale === 'ar';
+  const L = ar ? 'ar' : 'en';
+  const slideLabels = t['lab.slides'].split('|');
+  const code = sketchCode(DEFAULT_SKETCH);
+  const shortLabel = (d: Dim, v: string) => t[`lab.o_${d}_${v}`] ?? CLASS_LABELS[d][v][L];
+  const dimLabel = (d: Dim) => (d === 'hijab' ? t['lab.h_eyebrow'] : DIM_LABELS[d][L]);
+  const words = t['lab.m_text'].split(' ');
+  const ingredients = (t['lab.s_ingredients'] || '').split('\n').filter((x) => x.includes('—'));
 
   return (
-    <div className="atelier">
-      <Reveal />
+    <div className="lab" data-locale={locale}>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'HowTo',
-          name: `${t['at.method_title1']} ${t['at.method_title2']}`,
+          '@type': 'WebSite',
+          name: 'bemyn',
+          url: `${siteUrl()}/${locale}`,
           inLanguage: locale,
-          url: `${base}/${locale}`,
-          step: [1, 2, 3].map((n) => ({ '@type': 'HowToStep', position: n, name: t[`at.step${n}_title`], text: t[`at.step${n}_body`] })),
+          potentialAction: { '@type': 'Action', name: t['at.hero_cta'], target: `${siteUrl()}/${locale}/hair-id` },
         }}
       />
+      <div className="l-curtain" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/logo-milk.png" alt="" width={154} height={64} />
+      </div>
 
-      {/* 1 · Hero */}
-      <section className="a-hero">
-        <div className="a-hero-copy">
-          <span className="a-eyebrow">{t['at.hero_eyebrow']}</span>
-          <h1>
-            {t['at.hero_title1']}
-            <br />
-            <i>{t['at.hero_title2']}</i>
-          </h1>
-          <p className="a-lede">{t['at.hero_body']}</p>
-          <Link className="a-btn" href={cta}>
-            {t['at.hero_cta']} <span aria-hidden>↗</span>
-          </Link>
-          <small className="a-note">{t['at.hero_note']}</small>
-        </div>
-        <figure className="a-hero-art">
-          <Photo name="hero-duo" alt="Two women in a softly lit room, one wearing a plum hijab, with bemyn shampoo and conditioner" w={1600} h={900} sizes="(max-width: 850px) 100vw, 55vw" eager className="a-kenburns" />
-          <figcaption className="a-caption">
-            <span>{t['at.hero_caption']}</span>
-            <em>{t['brand.tagline']}</em>
-          </figcaption>
-        </figure>
-      </section>
-
-      {/* 2 · Belief */}
-      <section className="a-belief" id="story">
-        <span className="a-eyebrow" data-reveal>
-          {t['at.belief_eyebrow']}
-        </span>
-        <h2 data-reveal>
-          {t['at.belief_title1']}
-          <br />
-          <i>{t['at.belief_title2']}</i>
-        </h2>
-        <p data-reveal>{t['at.belief_body']}</p>
-        <a className="a-under" href="#method" data-reveal>
-          {t['at.belief_link']} <span aria-hidden>↘</span>
-        </a>
-      </section>
-
-      {/* 3 · Identity: two portraits around Root, Strand, Story */}
-      <section className="a-duo" id="identity">
-        <figure className="a-portrait">
-          <Photo name="portrait-waves" alt="Woman with long, voluminous waves in warm daylight" w={1122} h={1402} sizes="(max-width: 850px) 50vw, 30vw" className="a-drift" />
-        </figure>
-        <div className="a-identity">
-          <span className="a-eyebrow">{t['at.id_eyebrow']}</span>
-          <h2>{t['at.id_title']}</h2>
-          <p>{t['at.id_body']}</p>
-          <ol className="a-traits">
-            {stages.map((s, i) => (
-              <li key={s} data-reveal>
-                <b>0{i + 1}</b>
-                <span>{t[`at.${s}_title`]}</span>
-                <small>{t[`at.${s}_body`]}</small>
-              </li>
-            ))}
-          </ol>
-          <Link className="a-under" href={cta}>
-            {t['at.hero_cta']} <span aria-hidden>↗</span>
-          </Link>
-        </div>
-        <figure className="a-portrait">
-          <Photo name="portrait-hijab" alt="Woman wearing a fig-plum hijab in soft daylight" w={1122} h={1402} sizes="(max-width: 850px) 50vw, 30vw" className="a-drift" />
-        </figure>
-      </section>
-
-      {/* 4 · Method */}
-      <section className="a-method" id="method">
-        <span className="a-eyebrow">{t['at.method_eyebrow']}</span>
-        <h2>
-          {t['at.method_title1']}
-          <br />
-          <i>{t['at.method_title2']}</i>
-        </h2>
-        <div className="a-steps">
-          {[1, 2, 3].map((n) => (
-            <article key={n} data-reveal style={{ transitionDelay: `${(n - 1) * 90}ms` }}>
-              <span>0{n}</span>
-              <h3>{t[`at.step${n}_title`]}</h3>
-              <p>{t[`at.step${n}_body`]}</p>
-            </article>
+      {/* 1 · Campaign */}
+      <section className="l-hero" aria-labelledby="l-hero-title" data-scene="hero">
+        <div className="l-hero-media">
+          {SLIDES.map((s, i) => (
+            <div className={`l-slide${i === 0 ? ' on' : ''}`} key={s.name} data-slide={i}>
+              <Photo name={s.name} mobile={s.mobile} alt={slideLabels[i] ?? ''} priority={i === 0} />
+            </div>
           ))}
         </div>
-      </section>
-
-      {/* 5 · The fitting: the bottle that fills */}
-      <section className="a-fitting">
-        <div className="a-fitting-bottle" aria-hidden dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 0.7, name: 'Kunuz', code: 'O1 · C2 · P1 · D0', demo: true, id: 'demo' }) }} />
-        <div className="a-fitting-copy" data-reveal>
-          <span className="a-eyebrow">{t['at.fitting_eyebrow']}</span>
-          <h2>{t['at.fitting_title']}</h2>
-          <p>{t['at.fitting_body']}</p>
-          <ul className="a-stagebar" aria-hidden>
-            {stages.map((s) => (
-              <li key={s}>
-                <span>{t[`at.${s}_title`]}</span>
-                <i />
-              </li>
-            ))}
-          </ul>
-          <Link className="a-btn" href={cta}>
-            {t['nav.start']} <span aria-hidden>↗</span>
-          </Link>
+        <div className="l-hero-shade" aria-hidden="true" />
+        <div className="l-hero-copy">
+          <span className="l-eyebrow">{t['lab.hero_eyebrow']}</span>
+          <h1 id="l-hero-title">
+            <span className="l-line">{t['lab.hero_l1']}</span>
+            <span className="l-line l-line--em">{t['lab.hero_l2']}</span>
+          </h1>
+          <p>{t['lab.hero_body']}</p>
+          <div className="l-actions">
+            <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
+              {t['at.hero_cta']} <span aria-hidden="true">↗</span>
+            </Link>
+            <a className="l-link l-link--light" href="#collection">
+              {t['lab.hero_cta2']}
+            </a>
+          </div>
         </div>
-      </section>
-
-      {/* 6 · Range */}
-      <section className="a-range" id="range">
-        <div className="a-range-head" data-reveal>
-          <span className="a-eyebrow">{t['at.range_eyebrow']}</span>
-          <h2>{t['at.range_title']}</h2>
-          <p>{t['at.range_body']}</p>
-        </div>
-        <div className="a-range-grid">
-          <figure className="a-range-photo" data-reveal>
-            <Photo name="range-lineup" alt="The bemyn range: shampoo, conditioner, hair mask, leave-in, hijabi spray and growth tonic" w={1448} h={1086} sizes="(max-width: 850px) 100vw, 60vw" />
-            {RANGE.map((p, i) => (
-              <span key={p.key} className="a-pin" style={{ left: `${p.x}%`, top: `${p.y}%` }}>
-                {i + 1}
-              </span>
-            ))}
-          </figure>
-          <ol className="a-range-list">
-            {RANGE.map((p, i) => (
-              <li key={p.key} data-reveal style={{ transitionDelay: `${i * 60}ms` }}>
-                <span className="a-range-n">{i + 1}</span>
-                <div>
-                  <h3>{t[`at.p_${p.key}`]}</h3>
-                  <p>{t[`at.p_${p.key}_d`]}</p>
-                </div>
-                {p.priced && <span className="a-price">{t['at.from_price']}</span>}
+        <div className="l-hero-foot">
+          <ol className="l-dots" aria-label={t['lab.hero_eyebrow']}>
+            {slideLabels.map((label, i) => (
+              <li key={label}>
+                <button type="button" data-goto={i} aria-label={label} aria-current={i === 0 ? 'true' : undefined}>
+                  <i>
+                    <b />
+                  </i>
+                  <span>{label}</span>
+                </button>
               </li>
             ))}
           </ol>
-        </div>
-        <p className="a-origin">{t['at.origin']}</p>
-      </section>
-
-      {/* 7 · Ritual */}
-      <section className="a-ritual">
-        <figure className="a-ritual-a" data-reveal>
-          <Photo name="leavein-ritual" alt="Woman spraying a bemyn leave-in through her waves" w={1122} h={1402} sizes="(max-width: 850px) 100vw, 34vw" className="a-drift" />
-        </figure>
-        <div className="a-ritual-copy" data-reveal>
-          <span className="a-eyebrow">{t['at.ritual_eyebrow']}</span>
-          <h2>{t['at.ritual_title']}</h2>
-          <p>{t['at.ritual_body']}</p>
-        </div>
-        <figure className="a-ritual-b" data-reveal>
-          <Photo name="macro-2" alt="A hand running through glossy dark waves" w={1536} h={1024} sizes="(max-width: 850px) 100vw, 40vw" />
-        </figure>
-        <figure className="a-ritual-c" data-reveal>
-          <Photo name="leavein-tonic" alt="bemyn leave-in and growth tonic among cream textures and petals" w={1536} h={1024} sizes="(max-width: 850px) 100vw, 40vw" />
-        </figure>
-      </section>
-
-      {/* 8 · Covered hair */}
-      <section className="a-covered">
-        <figure className="a-covered-main" data-reveal>
-          <Photo name="portrait-hijab-sofa" alt="Woman in a plum hijab, relaxed on a cream sofa" w={1122} h={1402} sizes="(max-width: 850px) 100vw, 45vw" className="a-drift" />
-        </figure>
-        <div className="a-covered-copy" data-reveal>
-          <span className="a-eyebrow">{t['at.covered_eyebrow']}</span>
-          <h2>{t['at.covered_title']}</h2>
-          <p>{t['at.covered_body']}</p>
-          <figure className="a-covered-inset">
-            <Photo name="hijabi-spray" alt="Woman in a taupe hijab holding a bemyn hijabi spray" w={1122} h={1402} sizes="(max-width: 850px) 50vw, 20vw" />
-          </figure>
+          <a className="l-scroll" href="#manifesto">
+            {t['lab.scroll']} <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
-      {/* 9 · Named bottles */}
-      <section className="a-names">
-        <div className="a-names-head" data-reveal>
-          <h2>{t['home.names_title']}</h2>
-          <p>{t['home.names_body']}</p>
-        </div>
-        <div className="a-names-rail">
-          <div className="a-names-track">
-            {[...NAMES, ...NAMES].map((b, i) => (
-              <figure className="a-name-card" key={i} style={{ background: b.tint }} aria-hidden={i >= NAMES.length || undefined}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.src} alt={i < NAMES.length ? `${t[`at.p_${b.kind}`]}, ${b.name}` : ''} width={720} height={900} loading="lazy" decoding="async" />
-                <figcaption>
-                  <strong>{b.name}</strong>
-                  <span className="a-code">{b.id}</span>
-                  <small>{t[`at.p_${b.kind}`]}</small>
-                </figcaption>
-              </figure>
+      {/* 2 · Manifesto */}
+      <section className="l-manifesto" id="manifesto" data-scene="manifesto">
+        <div className="l-wrap l-manifesto-grid">
+          <span className="l-eyebrow l-eyebrow--dark">{t['lab.m_eyebrow']}</span>
+          <p className="l-manifesto-text" data-words>
+            {words.map((w, i) => (
+              <span key={i} className="l-w">
+                {w}{' '}
+              </span>
             ))}
+          </p>
+          <dl className="l-facts">
+            {[1, 2, 3].map((n) => (
+              <div key={n} data-reveal>
+                <dt>{t[`lab.f${n}_n`]}</dt>
+                <dd>{t[`lab.f${n}`]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* 3 · Hair Identity Lab */}
+      <section className="l-labsec" id="identity" aria-labelledby="l-lab-title" data-scene="lab">
+        <div className="l-wrap l-lab-grid">
+          <div className="l-lab-copy">
+            <span className="l-eyebrow">{t['lab.lab_eyebrow']}</span>
+            <h2 id="l-lab-title">{t['lab.lab_title']}</h2>
+            <p>{t['lab.lab_body']}</p>
+            <div className="l-controls">
+              {LAB_DIMS.map(({ dim, options }) => (
+                <fieldset key={dim} className="l-control">
+                  <legend>{dimLabel(dim)}</legend>
+                  <div className="l-seg">
+                    {options.map((v) => (
+                      <button
+                        type="button"
+                        key={v}
+                        data-dim={dim}
+                        data-val={v}
+                        aria-pressed={DEFAULT_SKETCH[dim] === v}
+                        className={DEFAULT_SKETCH[dim] === v ? 'on' : ''}
+                      >
+                        {shortLabel(dim, v)}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          </div>
+          <div className="l-lab-visual">
+            <div className="l-strand" data-strand dangerouslySetInnerHTML={{ __html: strandSvg(DEFAULT_SKETCH, 0.6, t['lab.lab_eyebrow']) }} />
+            <div className="l-sketch">
+              <span>{t['lab.lab_code']}</span>
+              <b dir="ltr" data-code>
+                {code}
+              </b>
+              <ul data-readout>
+                {LAB_DIMS.filter((x) => x.dim !== 'hijab').map(({ dim }) => (
+                  <li key={dim} data-read={dim}>
+                    {CLASS_LABELS[dim][DEFAULT_SKETCH[dim]][L]}
+                  </li>
+                ))}
+              </ul>
+              <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
+                {t['lab.lab_cta']} <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 10 · Read a Hair ID */}
-      <section className="a-code-section">
-        <div data-reveal>
-          <span className="a-eyebrow">Hair ID</span>
-          <h2>{t['home.id_title']}</h2>
-          <div className="a-bigcode">O1 · C2 · P1 · D1</div>
-        </div>
-        <div className="a-legend" data-reveal>
-          {(
-            [
-              ['O1', 'home.id_1'],
-              ['C2', 'home.id_2'],
-              ['P1', 'home.id_3'],
-              ['D1', 'home.id_4'],
-            ] as const
-          ).map(([tok, k]) => (
-            <div key={tok}>
-              <b>{tok}</b>
-              <span>{t[k]}</span>
-            </div>
-          ))}
+      {/* 4 · Formula creation (scroll-controlled) */}
+      <section className="l-fx" id="method" aria-labelledby="l-fx-title" data-scene="fx">
+        <div className="l-fx-stage">
+          <div className="l-fx-copy">
+            <span className="l-eyebrow l-eyebrow--dark">{t['lab.fx_eyebrow']}</span>
+            <h2 id="l-fx-title">{t['lab.fx_title']}</h2>
+            <ol className="l-fx-steps">
+              {(['root', 'strand', 'story'] as const).map((s, i) => (
+                <li key={s} data-step={i}>
+                  <span className="l-fx-n">0{i + 1}</span>
+                  <div>
+                    <h3>{t[`at.${s}_title`]}</h3>
+                    <p>{t[`lab.fx_${s}`]}</p>
+                  </div>
+                </li>
+              ))}
+              <li data-step={3} className="l-fx-done">
+                <span className="l-fx-n">✓</span>
+                <div>
+                  <h3>{t['lab.fx_done_t']}</h3>
+                  <p>{t['lab.fx_done']}</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div className="l-fx-bottle">
+            <div className="l-fx-glow" aria-hidden="true" />
+            <div data-fx-bottle dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name: '', code, product: 'SHAMPOO', id: 'fx' }) }} />
+            <span className="l-fx-pct" aria-hidden="true">
+              <b data-fx-pct>100</b>%
+            </span>
+          </div>
         </div>
       </section>
 
-      {/* 11 · Closing */}
-      <section className="a-closing">
-        <Photo name="wavy-wide-2" alt="" w={1600} h={900} sizes="100vw" className="a-closing-bg a-kenburns" />
-        <div className="a-closing-copy" data-reveal>
-          <span className="a-eyebrow">{t['at.closing_eyebrow']}</span>
-          <h2>{t['at.closing_title']}</h2>
-          <Link className="a-btn a-btn--light" href={cta}>
-            {t['at.hero_cta']} <span aria-hidden>↗</span>
+      {/* 5 · Live personalised bottle */}
+      <section className="l-name" aria-labelledby="l-name-title" data-scene="name">
+        <div className="l-wrap l-name-grid">
+          <div className="l-name-bottles" data-tilt>
+            <div data-name-bottle="CONDITIONER" dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name: '', code, product: 'CONDITIONER', id: 'nc' }) }} />
+            <div data-name-bottle="SHAMPOO" dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name: '', code, product: 'SHAMPOO', id: 'ns' }) }} />
+          </div>
+          <div className="l-name-copy">
+            <span className="l-eyebrow l-eyebrow--dark">{t['lab.n_eyebrow']}</span>
+            <h2 id="l-name-title">{t['lab.n_title']}</h2>
+            <label className="l-name-field">
+              <span>{t['lab.n_label']}</span>
+              <input type="text" maxLength={14} autoComplete="given-name" placeholder={t['lab.n_placeholder']} data-name-input />
+            </label>
+            <p className="l-name-code">
+              {t['lab.n_code']} <b dir="ltr" data-code>{code}</b> · <a href="#identity">{t['lab.n_change']}</a>
+            </p>
+            <p className="l-note">{t['lab.n_note']}</p>
+            <Link className="l-btn" href={`/${locale}/hair-id`}>
+              {t['at.hero_cta']} <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6 · Science */}
+      <section className="l-sci" id="story" aria-labelledby="l-sci-title" data-scene="science">
+        <div className="l-wrap">
+          <div className="l-sci-head">
+            <span className="l-eyebrow l-eyebrow--dark">{t['lab.s_eyebrow']}</span>
+            <h2 id="l-sci-title">{t['lab.s_title']}</h2>
+            <p>{t['lab.s_body']}</p>
+          </div>
+          <div className="l-sci-body">
+            <div className="l-sci-tabs" role="tablist" aria-label={t['lab.s_title']}>
+              {SCIENCE_DIMS.map((d, i) => (
+                <button
+                  key={d}
+                  type="button"
+                  role="tab"
+                  id={`sci-tab-${d}`}
+                  aria-controls={`sci-${d}`}
+                  aria-selected={i === 0}
+                  tabIndex={i === 0 ? 0 : -1}
+                  data-tab={d}
+                >
+                  <span>0{i + 1}</span>
+                  {dimLabel(d)}
+                </button>
+              ))}
+            </div>
+            <div className="l-sci-panels">
+              {SCIENCE_DIMS.map((d, i) => (
+                <article key={d} id={`sci-${d}`} role="tabpanel" aria-labelledby={`sci-tab-${d}`} className={`l-sci-panel${i === 0 ? ' on' : ''}`} data-panel={d}>
+                  <h3>{dimLabel(d)}</h3>
+                  <dl>
+                    <div>
+                      <dt>{t['lab.s_why']}</dt>
+                      <dd>{t[`lab.w_${d}`]}</dd>
+                    </div>
+                    <div>
+                      <dt>{t['lab.s_how']}</dt>
+                      <dd>{SIGNAL_SOURCES[d][L]}</dd>
+                    </div>
+                    <div className="l-sci-change">
+                      <dt>{t['lab.s_changes']}</dt>
+                      <dd>{t[`lab.c_${d}`]}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </div>
+          {ingredients.length > 0 && (
+            <div className="l-ingredients">
+              <h3>{t['lab.s_ingredients_title']}</h3>
+              <dl>
+                {ingredients.map((line) => {
+                  const [name, what] = line.split('—').map((x) => x.trim());
+                  return (
+                    <div key={name}>
+                      <dt>{name}</dt>
+                      <dd>{what}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
+          )}
+          <Link className="l-link" href={`/${locale}/science`}>
+            {t['lab.s_more']} <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
+
+      {/* 7 · Covered hair */}
+      <section className="l-hijab" aria-labelledby="l-hijab-title" data-scene="hijab">
+        <Photo name="portrait-hijab-sofa" className="l-hijab-photo" alt={t['lab.h_eyebrow']} sizes="(max-width: 860px) 100vw, 50vw" />
+        <div className="l-hijab-copy">
+          <span className="l-eyebrow">{t['lab.h_eyebrow']}</span>
+          <h2 id="l-hijab-title">{t['lab.h_title']}</h2>
+          <p className="l-hijab-body">{t['lab.h_body']}</p>
+          <ul className="l-hijab-points">
+            {[1, 2].map((n) => (
+              <li key={n} data-reveal>
+                <span>0{n}</span>
+                {t[`lab.h_p${n}`]}
+              </li>
+            ))}
+            <li data-reveal className="l-hijab-product">
+              <Photo name="hijabi-spray" alt={t['at.p_hijabi']} sizes="120px" />
+              <div>
+                <b>{t['at.p_hijabi']}</b>
+                {t['lab.h_p3']}
+              </div>
+            </li>
+          </ul>
+          <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
+            {t['at.hero_cta']} <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 8 · Collection */}
+      <section className="l-coll" id="collection" aria-labelledby="l-coll-title" data-scene="collection">
+        <div className="l-coll-hero">
+          <div className="l-coll-stage">
+            <Photo name="range-lineup" alt={t['lab.c_title']} className="l-coll-photo" />
+            {PRODUCTS.map((p, i) => (
+              <a
+                key={p.key}
+                className="l-pin"
+                href={`#p-${p.key}`}
+                style={{ left: `${p.x}%`, top: `${p.y}%`, transitionDelay: `${400 + i * 90}ms` }}
+                aria-label={t[`at.p_${p.key}`]}
+              >
+                {i + 1}
+              </a>
+            ))}
+          </div>
+          <div className="l-coll-title">
+            <span className="l-eyebrow">{t['lab.c_eyebrow']}</span>
+            <h2 id="l-coll-title">{t['lab.c_title']}</h2>
+            <p>{t['lab.c_body']}</p>
+          </div>
+        </div>
+        <ul className="l-wrap l-products" id="range">
+          {PRODUCTS.map((p, i) => (
+            <li key={p.key} id={`p-${p.key}`} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
+              <span className="l-product-n">0{i + 1}</span>
+              <h3>{t[`at.p_${p.key}`]}</h3>
+              <p>{t[`at.p_${p.key}_d`]}</p>
+              {p.named && <span className="l-badge">{t['lab.c_named']}</span>}
+              {p.named && <span className="l-price">{t['at.from_price']}</span>}
+            </li>
+          ))}
+        </ul>
+        <div className="l-wrap l-coll-foot">
+          <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
+            {t['at.hero_cta']} <span aria-hidden="true">↗</span>
+          </Link>
+          <p>{t['at.origin']}</p>
+        </div>
+      </section>
+
+      <Link className="l-sticky" href={`/${locale}/hair-id`} data-sticky>
+        <span className="l-sticky-dot" aria-hidden="true" />
+        {t['lab.sticky']}
+        <small>{t['lab.sticky_note']}</small>
+        <span aria-hidden="true">↗</span>
+      </Link>
+
+      <LabScenes
+        locale={locale}
+        labels={Object.fromEntries(
+          LAB_DIMS.flatMap(({ dim, options }) => options.map((v) => [`${dim}:${v}`, CLASS_LABELS[dim][v][L]])),
+        )}
+        strandLabel={t['lab.lab_eyebrow']}
+      />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Caladea, Readex_Pro, Source_Sans_3 } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '../../globals.css';
 import '../../atelier.css';
+import '../../lab.css';
 import { Footer, Header, JsonLd } from '@/components/site/Chrome';
 import { getContent } from '@/lib/content';
 import { dir, isLocale, Locale, siteUrl } from '@/lib/i18n';
@@ -15,7 +16,7 @@ const arabic = Readex_Pro({ subsets: ['arabic', 'latin'], variable: '--font-arab
 export const dynamic = 'force-dynamic';
 
 export const viewport: Viewport = {
-  themeColor: '#FEF5EE',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 };

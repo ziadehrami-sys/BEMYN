@@ -1,11 +1,17 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
 
-export function Wordmark({ locale, light = false, height = 40 }: { locale: Locale; light?: boolean; height?: number }) {
+export function Wordmark({ locale, light = false, height = 40, dual = false }: { locale: Locale; light?: boolean; height?: number; dual?: boolean }) {
+  const w = Math.round(height * 2.406);
   return (
     <Link href={`/${locale}`} className="wordmark" aria-label="bemyn">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={light ? '/brand/logo-milk.png' : '/brand/logo-fig.png'} alt="bemyn" height={height} width={Math.round(height * 2.406)} />
+      <img className="wm-main" src={light ? '/brand/logo-milk.png' : '/brand/logo-fig.png'} alt="bemyn" height={height} width={w} />
+      {dual && (
+        // Light version shown while the header sits over the dark homepage hero.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="wm-light" src="/brand/logo-milk.png" alt="" aria-hidden="true" height={height} width={w} />
+      )}
     </Link>
   );
 }
@@ -29,7 +35,7 @@ export function Header({ locale, t }: { locale: Locale; t: Record<string, string
         {locale === 'ar' ? 'انتقلي للمحتوى' : 'Skip to content'}
       </a>
       <header className="a-header">
-        <Wordmark locale={locale} />
+        <Wordmark locale={locale} dual />
         <nav className="a-nav" aria-label="Main">
           <NavLinks locale={locale} t={t} />
         </nav>

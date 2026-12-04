@@ -58,6 +58,10 @@ export interface JourneyOptions {
   scents: { id: string; label: string }[];
   hormones: { id: string; label: string }[];
   logoSrc?: string;
+  /** What a settled reading means for the match, keyed lab.c_* style: scalp, hijab, hijab_0, … */
+  notes?: Record<string, string>;
+  /** Plain labels for each class, keyed "dim:value". */
+  classLabels?: Record<string, string>;
   adapter: JourneyAdapter;
 }
 
@@ -190,13 +194,62 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   <aside class="j-aside" aria-label="${esc(t['journey.fitting'])}">
     <div class="j-bottle" data-bottle></div>
     <div class="j-fill" data-fill></div>
+    <div class="j-code" data-code dir="ltr" aria-label="Hair ID"></div>
     <ol class="j-stages" data-stages></ol>
+    <div class="j-notes" data-notes aria-live="polite"></div>
   </aside>
   <section class="j-main"><div class="j-panel" data-panel aria-live="polite"></div></section>
 </div>`;
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector(sel) as T;
 
+  // Readings settle one by one; each one tells her what it changes in the match.
+  const settled: Dim[] = [];
+  let prevTokens: string[] = [];
+  const noteFor = (d: Dim, v: string) => {
+    const n = o.notes ?? {};
+    if (d === 'hijab') return v === '1' ? n.hijab : n.hijab_0;
+    if (d === 'thickness') return v === '1' ? n.thickness : n.thickness_other;
+    if (d === 'damage') return v === '2' ? n.damage : n.damage_other;
+    return n[d];
+  };
+  function renderInsight() {
+    const pr = S.progress;
+    const fresh: Dim[] = [];
+    if (pr)
+      for (const d of DIMS)
+        if (!settled.includes(d) && (S.hairId || (pr.confidence[d] ?? 0) >= o.threshold)) {
+          settled.push(d);
+          fresh.push(d);
+        }
+    const tokens = code().split(' · ');
+    $('[data-code]').innerHTML = tokens
+      .map((tok, i) => {
+        const set = !tok.includes('·');
+        const pop = set && prevTokens[i] !== tok;
+        return `<span class="${set ? 'set' : ''}${pop ? ' pop' : ''}">${esc(tok)}</span>`;
+      })
+      .join('');
+    prevTokens = tokens;
+    const box = $('[data-notes]');
+    if (!o.notes || !pr || !settled.length) {
+      box.innerHTML = '';
+      return;
+    }
+    const items = [...settled]
+      .reverse()
+      .map((d) => {
+        const v = pr.best[d];
+        const note = noteFor(d, v);
+        if (!note) return '';
+        return `<li class="${fresh.includes(d) ? 'new' : ''}"><b>${esc(o.classLabels?.[`${d}:${v}`] ?? o.dimLabels[d])}</b><span>${esc(note)}</span></li>`;
+      })
+      .filter(Boolean)
+      .slice(0, 3);
+    box.innerHTML = items.length ? `<p>${esc(t['journey.match_title'] ?? '')}</p><ul>${items.join('')}</ul>` : '';
+  }
+
   function renderAside() {
+    renderInsight();
     const lv = level();
     const bottleEl = $('[data-bottle]');
     const existing = bottleEl.querySelector('.bottle-liquid') as SVGGElement | null;

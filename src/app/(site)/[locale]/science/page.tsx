@@ -2,29 +2,18 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/site/Chrome';
 import { RUBRIC, REFERENCES } from '@/lib/ai/rubric';
 import { getContent } from '@/lib/content';
-import { DIM_LABELS, Dim } from '@/lib/engine/types';
+import { DIM_LABELS } from '@/lib/engine/types';
 import { Locale, siteUrl } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
+import { SIGNAL_SOURCES, STAGE_DIMS } from '@/lib/science';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   return pageMetadata('/science', locale);
 }
 
-const SOURCES: Record<Dim, { en: string; ar: string }> = {
-  scalp: { en: 'Voice · photo (partly) · day-after-wash question · tissue blot test', ar: 'الصوت · الصورة (جزئياً) · سؤال تاني يوم بعد الغسيل · اختبار المحرمة' },
-  hijab: { en: 'Voice · one direct question', ar: 'الصوت · سؤال مباشر واحد' },
-  texture: { en: 'Photos · hair-type model · voice · air-dry question · single-strand test', ar: 'الصور · نموذج نوع الشعر · الصوت · سؤال النشفان الطبيعي · اختبار الشعرة' },
-  thickness: { en: 'Finger-roll test · sewing-thread comparison · how rich products feel', ar: 'اختبار فرك الشعرة · مقارنة بخيط الخياطة · تفاعل الشعر مع المنتجات الثقيلة' },
-  porosity: { en: 'Wetting, drying and water-mist questions', ar: 'أسئلة التبلّل والنشفان ورشّ المي' },
-  damage: { en: 'Photos of the ends · voice · colour and heat history', ar: 'صور الأطراف · الصوت · تاريخ الصبغة والحرارة' },
-};
-
-const STAGES: { key: 'root' | 'strand' | 'story'; dims: Dim[] }[] = [
-  { key: 'root', dims: ['scalp', 'hijab'] },
-  { key: 'strand', dims: ['texture', 'thickness', 'porosity'] },
-  { key: 'story', dims: ['damage'] },
-];
+const SOURCES = SIGNAL_SOURCES;
+const STAGES = STAGE_DIMS;
 
 export default async function Science({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;

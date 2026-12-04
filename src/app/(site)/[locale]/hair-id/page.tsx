@@ -1,6 +1,6 @@
 import Journey from '@/components/site/Journey';
 import { getContent } from '@/lib/content';
-import { DIM_LABELS, DIMS, Dim } from '@/lib/engine/types';
+import { CLASS_LABELS, DIM_LABELS, DIMS, Dim } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
 import { Choice, GOALS, HORMONES, SCENTS } from '@/lib/personalize';
 import { pageMetadata } from '@/lib/seo';
@@ -15,6 +15,7 @@ export default async function HairIdPage({ params }: { params: Promise<{ locale:
   const locale = (await params).locale as Locale;
   const [all, settings] = await Promise.all([getContent(locale), getSettings()]);
   const t = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith('journey.') || /^at\.(root|strand|story)_title$/.test(k)));
+  const notes = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith('lab.c_')).map(([k, v]) => [k.slice(6), v]));
   const ar = locale === 'ar';
   const choices = (list: Choice[]) => list.map((c) => ({ id: c.id, label: ar ? c.ar : c.en }));
   return (
@@ -32,6 +33,10 @@ export default async function HairIdPage({ params }: { params: Promise<{ locale:
       goals={choices(GOALS)}
       scents={choices(SCENTS)}
       hormones={choices(HORMONES)}
+      notes={notes}
+      classLabels={Object.fromEntries(
+        DIMS.flatMap((d) => Object.entries(CLASS_LABELS[d]).map(([v, l]) => [`${d}:${v}`, ar ? l.ar : l.en])),
+      )}
     />
   );
 }
