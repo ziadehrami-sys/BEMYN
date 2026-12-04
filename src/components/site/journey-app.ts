@@ -2,7 +2,8 @@
 // static preview both mount. Voice → photos → staged questions (Root, Strand, Story),
 // with a bemyn bottle that fills as confidence grows. No free-text answers.
 
-import { bottleSvg } from '@/lib/bottle-svg';
+import { dnaSvg, dnaTarget, DNA_DEFAULT } from '@/lib/dna';
+import { realBottleHtml, setRealBottle } from '@/lib/real-bottle';
 
 export type Dim = 'scalp' | 'hijab' | 'texture' | 'thickness' | 'porosity' | 'damage';
 const DIMS: Dim[] = ['scalp', 'hijab', 'texture', 'thickness', 'porosity', 'damage'];
@@ -44,7 +45,7 @@ export interface JourneyAdapter {
   next(): Promise<Progress>;
   answer(questionId: string, optionId: string): Promise<Progress>;
   finish(bestEstimate: boolean): Promise<{ hairId?: string }>;
-  profile(p: { name: string; goals: string[]; scent: string; hormones: string[] }): Promise<{ verified: boolean; redirect?: string }>;
+  profile(p: { name: string; age?: string; goals: string[]; scent: string; hormones: string[] }): Promise<{ verified: boolean; redirect?: string }>;
   sendCode(phone: string): Promise<{ skip?: boolean; demoCode?: string }>;
   verify(phone: string, code: string, marketing: boolean): Promise<{ redirect: string }>;
 }
@@ -57,7 +58,10 @@ export interface JourneyOptions {
   goals: { id: string; label: string }[];
   scents: { id: string; label: string }[];
   hormones: { id: string; label: string }[];
+  ages?: { id: string; label: string }[];
   logoSrc?: string;
+  /** Asset folder for the real bottle (default /images/). */
+  bottleBase?: string;
   /** What a settled reading means for the match, keyed lab.c_* style: scalp, hijab, hijab_0, … */
   notes?: Record<string, string>;
   /** Plain labels for each class, keyed "dim:value". */
@@ -65,7 +69,7 @@ export interface JourneyOptions {
   adapter: JourneyAdapter;
 }
 
-type Step = 'consent' | 'voice' | 'photos' | 'analyzing' | 'questions' | 'story' | 'verify';
+type Step = 'hello' | 'choice' | 'voice' | 'photos' | 'analyzing' | 'questions' | 'story' | 'verify';
 interface Photo {
   blob: Blob;
   url: string;
@@ -125,8 +129,12 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   const { t, adapter } = o;
   const ar = o.locale === 'ar';
   const S = {
-    step: 'consent' as Step,
+    step: 'hello' as Step,
     consentA: false,
+    age: '',
+    history: [] as { q: string; a: string }[],
+    lastStage: '' as string,
+    reaction: '',
     consentT: false,
     busy: false,
     error: '',
@@ -173,7 +181,7 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     };
   };
   const level = () => {
-    if (S.step === 'consent') return 0.02;
+    if (S.step === 'hello' || S.step === 'choice') return 0.02 + (S.name.trim() ? 0.04 : 0);
     const p = stagePct();
     return Math.min(1, 0.06 + 0.94 * (p.root * 0.32 + p.strand * 0.42 + p.story * 0.26));
   };
@@ -192,8 +200,9 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   root.classList.add('a-journey');
   root.innerHTML = `<div class="j-shell">
   <aside class="j-aside" aria-label="${esc(t['journey.fitting'])}">
-    <div class="j-bottle" data-bottle></div>
+    <div class="j-bottle" data-bottle>${realBottleHtml({ level: 0.02, name: '', code: '', product: 'SHAMPOO', base: o.bottleBase, ghost: t['journey.name_ghost'] ?? '' }).replace('class="rb"', 'class="rb rb--animate"')}</div>
     <div class="j-fill" data-fill></div>
+    <div class="j-dna" data-jdna aria-hidden="true"></div>
     <div class="j-code" data-code dir="ltr" aria-label="Hair ID"></div>
     <ol class="j-stages" data-stages></ol>
     <div class="j-notes" data-notes aria-live="polite"></div>
@@ -251,17 +260,9 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   function renderAside() {
     renderInsight();
     const lv = level();
-    const bottleEl = $('[data-bottle]');
-    const existing = bottleEl.querySelector('.bottle-liquid') as SVGGElement | null;
-    // Re-render the label, then move the liquid so the CSS transition animates the fill.
-    const prevTop = existing?.style.transform;
-    bottleEl.innerHTML = bottleSvg({ level: lv, name: S.name, code: code(), logoSrc: o.logoSrc, id: 'jb' });
-    const liquid = bottleEl.querySelector('.bottle-liquid') as SVGGElement | null;
-    if (liquid && prevTop) {
-      const target = liquid.style.transform;
-      liquid.style.transform = prevTop;
-      requestAnimationFrame(() => requestAnimationFrame(() => (liquid.style.transform = target)));
-    }
+    setRealBottle($('[data-bottle]'), { level: lv, name: S.name, code: S.progress || S.hairId ? code() : '', ghost: t['journey.name_ghost'] ?? '' });
+    // The Brand Bible DNA lights up rung by rung as the Hair ID develops.
+    $('[data-jdna]').innerHTML = dnaSvg(dnaTarget(DNA_DEFAULT), { lit: lv, phase: 0.4 + lv * 3 });
     $('[data-fill]').innerHTML = `<b>${Math.round(lv * 100)}%</b> <span>${esc(t['journey.full'])}</span>`;
     const p = stagePct();
     const current = S.progress?.question ? STAGE_OF[S.progress.question.dimension] : S.step === 'story' || S.step === 'verify' ? 'story' : null;
@@ -287,14 +288,27 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   function panel(): string {
     const err = S.error ? `<div class="j-alert" role="alert">${esc(S.error)}</div>` : '';
     switch (S.step) {
-      case 'consent':
+      case 'hello':
         return `<span class="a-eyebrow">${esc(t['journey.fitting'])}</span>
-<h1 tabindex="-1">${esc(t['journey.title'])}</h1>
-<p class="j-lede">${esc(t['journey.intro'])}</p>${err}
-<label class="j-check"><input type="checkbox" data-consent="a" ${S.consentA ? 'checked' : ''}><span>${esc(t['journey.consent_analysis'])}</span></label>
-<label class="j-check"><input type="checkbox" data-consent="t" ${S.consentT ? 'checked' : ''}><span class="j-mute">${esc(t['journey.consent_training'])}</span></label>
-<div class="j-actions"><button class="a-btn" data-act="start-ai" ${S.consentA && !S.busy ? '' : 'disabled'}>${esc(t['journey.start_ai'])} <span aria-hidden="true">↗</span></button>
-<button class="a-btn a-btn--ghost" data-act="start-quiz" ${S.consentA && !S.busy ? '' : 'disabled'}>${esc(t['journey.start_quiz'])}</button></div>`;
+<h1 tabindex="-1">${esc(t['journey.hello_title'])}</h1>
+<p class="j-lede">${esc(t['journey.hello_body'])}</p>${err}
+<label class="j-field j-field--big"><span>${esc(t['journey.name_label'])}</span><input type="text" data-field="name" maxlength="18" autocomplete="given-name" value="${esc(S.name)}" placeholder="${esc(t['journey.name_ghost'] ?? '')}"></label>
+<div class="j-actions"><button class="a-btn" data-act="hello" ${S.name.trim() ? '' : 'disabled'}>${esc(t['journey.hello_cta'])} <span aria-hidden="true">↗</span></button></div>
+<p class="j-mute j-small"><a href="/${o.locale}/privacy">${esc(t['journey.hello_privacy'])}</a></p>`;
+      case 'choice':
+        return `<span class="a-eyebrow">${esc(t['journey.fitting'])}</span>
+<h2 tabindex="-1">${esc(t['journey.choice_title'].replace('{name}', S.name.trim()))}</h2>${err}
+<div class="j-choice">
+  <button class="j-card j-card--main" data-act="start-quiz" ${S.busy ? 'disabled' : ''}>
+    <b>${esc(t['journey.choice_quiz'])} <span aria-hidden="true">↗</span></b><span>${esc(t['journey.choice_quiz_note'])}</span>
+  </button>
+  <div class="j-card">
+    <b>${esc(t['journey.choice_ai'])}</b><span>${esc(t['journey.choice_ai_note'])}</span>
+    <label class="j-check"><input type="checkbox" data-consent="a" ${S.consentA ? 'checked' : ''}><span class="j-small">${esc(t['journey.ai_consent'])}</span></label>
+    <label class="j-check"><input type="checkbox" data-consent="t" ${S.consentT ? 'checked' : ''}><span class="j-small j-mute">${esc(t['journey.consent_training'])}</span></label>
+    <button class="a-btn a-btn--ghost" data-act="start-ai" ${S.consentA && !S.busy ? '' : 'disabled'}>${esc(t['journey.ai_go'])}</button>
+  </div>
+</div>`;
       case 'voice': {
         const prompts = t['journey.voice_prompts'].split('|');
         if (S.busy)
@@ -334,7 +348,13 @@ ${p ? `<span class="j-qc ${p.dark || p.blurry ? 'warn' : 'ok'}">${esc(p.dark ? t
         if (!q) return '';
         const stage = STAGE_OF[q.dimension];
         const n = (['root', 'strand', 'story'] as const).indexOf(stage) + 1;
+        const chat = S.history
+          .slice(-2)
+          .map((h) => `<div class="j-msg j-msg--bot">${esc(h.q)}</div><div class="j-msg j-msg--me"><small>${esc(t['journey.you'] ?? '')}</small>${esc(h.a)}</div>`)
+          .join('');
         return `<span class="a-eyebrow">${esc(t['journey.stage'])} 0${n} · ${esc(t[`at.${stage}_title`])}${q.is_microtest ? ` · ${esc(t['journey.q_microtest'])}` : ''}</span>
+${chat ? `<div class="j-chat" aria-hidden="true">${chat}</div>` : ''}
+${S.reaction ? `<p class="j-react">${esc(S.reaction)}</p>` : ''}
 <h2 tabindex="-1" class="j-q">${esc(q.prompt)}</h2>${q.help ? `<p class="j-mute">${esc(q.help)}</p>` : ''}${err}
 <div class="j-options" role="group">${q.options
           .map((op, i) => `<button class="j-option" data-q="${esc(q.id)}" data-o="${esc(op.id)}" ${S.busy ? 'disabled' : ''}><span class="j-opt-n">${String.fromCharCode(65 + i)}</span>${esc(op.label)}</button>`)
@@ -342,8 +362,9 @@ ${p ? `<span class="j-qc ${p.dark || p.blurry ? 'warn' : 'ok'}">${esc(p.dark ? t
 ${S.progress?.canBestEstimate ? `<button class="j-link" data-act="best">${esc(t['journey.best_estimate'])}</button>` : ''}`;
       }
       case 'story':
-        return `<span class="a-eyebrow">${esc(t['journey.stage'])} 03 · ${esc(t['at.story_title'])}</span><h2 tabindex="-1">${esc(t['journey.personalize_title'])}</h2>${err}
+        return `<span class="a-eyebrow">${esc(t['journey.stage'])} 03 · ${esc(t['at.story_title'])}</span><h2 tabindex="-1">${esc((t['journey.story_hello'] ?? t['journey.personalize_title']).replace('{name}', S.name.trim()))}</h2>${err}
 <label class="j-field"><span>${esc(t['journey.name_label'])}</span><input type="text" data-field="name" maxlength="18" autocomplete="given-name" value="${esc(S.name)}"><small>${esc(t['journey.name_hint'])}</small></label>
+${o.ages?.length ? `<p class="j-label">${esc(t['journey.age_label'] ?? '')}</p>${chips(o.ages, S.age, 'age')}` : ''}
 <p class="j-label">${esc(t['journey.goals_label'])}</p>${chips(o.goals, S.goals, 'goal')}
 <p class="j-label">${esc(t['journey.scent_label'])}</p>${chips(o.scents, S.scent, 'scent')}
 <p class="j-label">${esc(t['journey.hormones_label'])}</p>${chips(o.hormones, S.hormones, 'hormone')}<p class="j-mute j-small">${esc(t['journey.hormones_note'])}</p>
@@ -486,20 +507,42 @@ ${
         S.scent = d.scent;
         return render();
       }
+      if (d.age) {
+        S.age = S.age === d.age ? '' : d.age;
+        return render();
+      }
       if (d.hormone) {
         S.hormones = S.hormones.includes(d.hormone) ? S.hormones.filter((x) => x !== d.hormone) : [...S.hormones, d.hormone];
         return render();
       }
       if (d.q && d.o) {
+        const asked = S.progress?.question;
+        const before = asked ? STAGE_OF[asked.dimension] : '';
+        if (asked) S.history.push({ q: asked.prompt, a: asked.options.find((x) => x.id === d.o)?.label ?? '' });
         S.busy = true;
         render();
         S.progress = await adapter.answer(d.q, d.o);
+        const nextQ = S.progress.question;
+        const after = nextQ ? STAGE_OF[nextQ.dimension] : before;
+        const pool = (t['journey.reactions'] ?? '').split('|').filter(Boolean);
+        S.reaction =
+          after !== before && after === 'strand'
+            ? t['journey.to_strand'] ?? ''
+            : after !== before && after === 'story'
+              ? t['journey.to_story'] ?? ''
+              : pool.length
+                ? pool[(S.history.length * 7 + 3) % pool.length].replace('{name}', S.name.trim() || '')
+                : '';
         S.busy = false;
         if (S.progress.done) await finish(false);
         else render(true);
         return;
       }
       switch (d.act) {
+        case 'hello':
+          if (!S.name.trim()) return;
+          go('choice');
+          break;
         case 'start-ai':
         case 'start-quiz':
           S.busy = true;
@@ -545,7 +588,7 @@ ${
         case 'profile': {
           S.busy = true;
           render();
-          const r = await adapter.profile({ name: S.name.trim(), goals: S.goals, scent: S.scent, hormones: S.hormones });
+          const r = await adapter.profile({ name: S.name.trim(), age: S.age || undefined, goals: S.goals, scent: S.scent, hormones: S.hormones });
           S.busy = false;
           if (r.verified && r.redirect) window.location.href = r.redirect;
           else go('verify');
@@ -591,6 +634,8 @@ ${
       renderAside();
       const b = root.querySelector('[data-act="profile"]') as HTMLButtonElement | null;
       if (b) b.disabled = !(S.name.trim() && S.scent);
+      const h = root.querySelector('[data-act="hello"]') as HTMLButtonElement | null;
+      if (h) h.disabled = !S.name.trim();
     } else if (f === 'phone') S.phone = el.value;
     else if (f === 'code') S.code = el.value.replace(/\D/g, '');
   };
@@ -611,6 +656,14 @@ ${
     }
   };
 
+  const onKey = (e: KeyboardEvent) => {
+    const el = e.target as HTMLInputElement;
+    if (e.key === 'Enter' && el.dataset?.field === 'name' && S.step === 'hello' && S.name.trim()) {
+      e.preventDefault();
+      go('choice');
+    }
+  };
+  root.addEventListener('keydown', onKey);
   root.addEventListener('click', onClick);
   root.addEventListener('input', onInput);
   root.addEventListener('change', onChange);
@@ -619,6 +672,7 @@ ${
   return () => {
     disposed = true;
     root.removeEventListener('click', onClick);
+    root.removeEventListener('keydown', onKey);
     root.removeEventListener('input', onInput);
     root.removeEventListener('change', onChange);
     if (timer) clearInterval(timer);

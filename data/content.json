@@ -88,8 +88,8 @@
     "ar": "O1 C2 P1 D1"
   },
   "home.id_1": {
-    "en": "Scalp: Oily, Balanced or Dry. The 1 means your hair is covered, which changes how your scalp breathes.",
-    "ar": "الفروة: دهنية O أو متوازنة B أو جافة D. الرقم 1 معناه إن شعرك مغطّى، وهاد بيغيّر تنفّس الفروة."
+    "en": "Scalp: Oily, Balanced or Dry. The 1 means you wear hijab, which changes how your scalp breathes.",
+    "ar": "الفروة: دهنية O أو متوازنة B أو جافة D. الرقم 1 معناه إنك بتلبسي حجاب، وهاد بيغيّر تنفّس الفروة."
   },
   "home.id_2": {
     "en": "Texture and strand: Straight, Wavy or Curly, with strand thickness 1 fine, 2 medium, 3 thick.",
@@ -276,8 +276,8 @@
     "ar": "الاسم اللي بينطبع عالعلبة"
   },
   "journey.age_label": {
-    "en": "Age",
-    "ar": "العمر"
+    "en": "Your age",
+    "ar": "عمرك"
   },
   "journey.goals_label": {
     "en": "Your hair goals (up to 5)",
@@ -480,8 +480,8 @@
     "ar": "شو هي هويّة الشعر؟"
   },
   "faq.a1": {
-    "en": "A four-part code that describes your scalp, texture and strand thickness, porosity and damage, plus whether your hair is covered. It decides your formula.",
-    "ar": "كود من أربع أجزاء بيوصف الفروة، الشكل وسماكة الشعرة، المسامية والتلف، وإذا شعرك مغطّى. هو اللي بيحدد تركيبتك."
+    "en": "A four-part code that describes your scalp, texture and strand thickness, porosity and damage, plus whether you wear hijab. It decides your formula.",
+    "ar": "كود من أربع أجزاء بيوصف الفروة، الشكل وسماكة الشعرة، المسامية والتلف، وإذا بتلبسي حجاب. هو اللي بيحدد تركيبتك."
   },
   "faq.q2": {
     "en": "Do I have to record my voice or send photos?",
@@ -552,8 +552,8 @@
     "ar": "٣٢٤ هويّة شعر، وحدة منهم إلك|صوتك، ثلاث صور، وبس الأسئلة اللي لسا ناقصتنا|اسمك وهويّة شعرك على كل علبة|مركّب في المملكة المتحدة، مصنوع في الأردن"
   },
   "home.ticker": {
-    "en": "Your name|Your Hair ID|Your scalp|Your texture|Care for covered hair|Made to order|Retake any time",
-    "ar": "اسمك|هويّة شعرك|فروتك|شكل شعرك|عناية للشعر المغطّى|مصنوع حسب الطلب|أعيديها بأي وقت"
+    "en": "Your name|Your Hair ID|Your scalp|Your texture|Care for hijab hair|Made to order|Retake any time",
+    "ar": "اسمك|هويّة شعرك|فروتك|شكل شعرك|عناية لشعر الحجاب|مصنوع حسب الطلب|أعيديها بأي وقت"
   },
   "home.shop_title": {
     "en": "Haircare built around one Hair ID",
@@ -568,8 +568,8 @@
     "ar": "الشامبو"
   },
   "home.shampoo_body": {
-    "en": "Balanced to your scalp, adjusted for covered hair and for damage.",
-    "ar": "موزون حسب فروتك، ومعدّل للشعر المغطّى وللتلف."
+    "en": "Balanced to your scalp, adjusted for hijab and for damage.",
+    "ar": "موزون حسب فروتك، ومعدّل للحجاب وللتلف."
   },
   "home.conditioner_title": {
     "en": "Conditioner",
@@ -740,8 +740,8 @@
     "ar": "الجذر"
   },
   "at.root_body": {
-    "en": "Your scalp, and whether your hair is covered",
-    "ar": "فروتك، وإذا شعرك مغطّى"
+    "en": "Your scalp, and whether you wear hijab",
+    "ar": "فروتك، وإذا بتلبسي حجاب"
   },
   "at.strand_title": {
     "en": "Strand",
@@ -824,8 +824,8 @@
     "ar": "شامبو"
   },
   "at.p_shampoo_d": {
-    "en": "Balanced to your scalp and to covered hair.",
-    "ar": "موزون حسب فروتك وحسب إذا شعرك مغطّى."
+    "en": "Balanced to your scalp, and to life under hijab.",
+    "ar": "موزون حسب فروتك وحسب حياة شعرك تحت الحجاب."
   },
   "at.p_conditioner": {
     "en": "Conditioner",
@@ -884,12 +884,12 @@
     "ar": "نفس العناية، معمولة حسب هويّة شعرك، من أول غسلة لآخر رشّة."
   },
   "at.covered_eyebrow": {
-    "en": "Covered hair",
-    "ar": "الشعر المغطّى"
+    "en": "Hijab",
+    "ar": "الحجاب"
   },
   "at.covered_title": {
-    "en": "Covered hair has its own identity.",
-    "ar": "الشعر المغطّى إله هويّته."
+    "en": "Hair under hijab has its own identity.",
+    "ar": "الشعر تحت الحجاب إله هويّته."
   },
   "at.covered_body": {
     "en": "Less air and more warmth at the root, every day. Your Hair Identity records it, and your formula answers it.",
@@ -1080,8 +1080,8 @@
     "ar": "وزن كل إشارة"
   },
   "science.step2_body": {
-    "en": "A photo counts strongly for curl pattern and weakly for porosity. A voice note counts strongly for whether your hair is covered.",
-    "ar": "الصورة إلها وزن كبير بشكل الشعر وقليل بالمسامية. والصوت إله وزن كبير بإذا شعرك مغطّى."
+    "en": "A photo counts strongly for curl pattern and weakly for porosity. A voice note counts strongly for whether you wear hijab.",
+    "ar": "الصورة إلها وزن كبير بشكل الشعر وقليل بالمسامية. والصوت إله وزن كبير بإذا بتلبسي حجاب."
   },
   "science.step3_title": {
     "en": "Stop at 95%",
@@ -1108,28 +1108,28 @@
     "ar": "مركّب في المملكة المتحدة. مصنوع في الأردن بترخيص من Amka UK."
   },
   "lab.hero_eyebrow": {
-    "en": "bemyn · The Hair Identity Lab",
-    "ar": "bemyn · مختبر هويّة الشعر"
+    "en": "Personal haircare · Made for you",
+    "ar": "عناية شخصية بالشعر · معمولة إلك"
   },
   "lab.hero_l1": {
-    "en": "Your hair is not a type.",
-    "ar": "شعرك مش نوع."
+    "en": "Not the average.",
+    "ar": "مش المعدّل."
   },
   "lab.hero_l2": {
-    "en": "It's an identity.",
-    "ar": "شعرك هويّة."
+    "en": "Yours.",
+    "ar": "إلك."
   },
   "lab.hero_body": {
-    "en": "Six readings, one code, your name on every bottle. Find yours in about three minutes.",
-    "ar": "ست قراءات، كود واحد، واسمك على كل قنينة. اكتشفي هويّتك بحوالي ثلاث دقايق."
+    "en": "Haircare built around your hair, your climate and your life. Not someone else's.",
+    "ar": "عناية بالشعر مبنية على شعرك، وطقسك، وحياتك. مش على حدا غيرك."
   },
   "lab.hero_cta2": {
     "en": "See the collection",
     "ar": "شوفي المجموعة"
   },
   "lab.slides": {
-    "en": "Every texture|Covered hair|Up close|The collection",
-    "ar": "كل أنواع الشعر|الشعر المغطّى|عن قرب|المجموعة"
+    "en": "Every texture|Hijab|Up close|The collection",
+    "ar": "كل أنواع الشعر|الحجاب|عن قرب|المجموعة"
   },
   "lab.scroll": {
     "en": "Scroll",
@@ -1144,48 +1144,48 @@
     "ar": "قنينة وحدة للكل عمرها ما كانت رح تزبط. فروتك، شعرتك، حجابك، وتاريخ الصبغة عندك، كلهم مع بعض بيعملوا هويّة ما حدا إلها غيرك. إحنا بنقرأها أول، وبعدين بنبني تركيبتك عليها."
   },
   "lab.f1_n": {
-    "en": "6",
-    "ar": "6"
-  },
-  "lab.f1": {
-    "en": "readings in every Hair ID",
-    "ar": "قراءات بكل هويّة شعر"
-  },
-  "lab.f2_n": {
     "en": "324",
     "ar": "324"
   },
-  "lab.f2": {
+  "lab.f1": {
     "en": "possible Hair Identities",
     "ar": "هويّة شعر ممكنة"
+  },
+  "lab.f2_n": {
+    "en": "71",
+    "ar": "71"
+  },
+  "lab.f2": {
+    "en": "ingredient molecules in our formulation library that you won’t find on Jordanian shelves",
+    "ar": "مكوّن بمكتبة تركيباتنا ما بتلاقيه على رفوف الأردن"
   },
   "lab.f3_n": {
     "en": "1",
     "ar": "1"
   },
   "lab.f3": {
-    "en": "name on the bottle: yours",
-    "ar": "اسم على القنينة: اسمك"
+    "en": "Only you.",
+    "ar": "إنتِ بس."
   },
   "lab.lab_eyebrow": {
-    "en": "Hair Identity Lab",
-    "ar": "مختبر هويّة الشعر"
+    "en": "Your hair / Your identity",
+    "ar": "شعرك / هويّتك"
   },
   "lab.lab_title": {
-    "en": "Sketch your hair.",
-    "ar": "ارسمي مسودة لشعرك."
+    "en": "Every detail means something.",
+    "ar": "كل تفصيلة إلها معنى."
   },
   "lab.lab_body": {
-    "en": "Choose what sounds like you and watch the strand change. This is a sketch, not a reading: your real Hair ID comes from your voice, photos and answers.",
-    "ar": "اختاري اللي بيشبهك وشوفي كيف الشعرة بتتغيّر. هاي مسودة، مش قراءة: هويّة شعرك الحقيقية بتطلع من صوتك وصورك وأجوبتك."
+    "en": "Answer a few and watch your strand change. Not sure? Say so.",
+    "ar": "جاوبي على كم سؤال وشوفي شعرتك كيف بتتغيّر. مش متأكدة؟ عادي، احكيلنا."
   },
   "lab.lab_code": {
     "en": "Your sketch",
     "ar": "مسودتك"
   },
   "lab.lab_cta": {
-    "en": "Read mine properly",
-    "ar": "اقرأوا شعري صح"
+    "en": "Find my real Hair ID",
+    "ar": "بدي هويّة شعري الحقيقية"
   },
   "lab.yes": {
     "en": "Yes",
@@ -1196,16 +1196,16 @@
     "ar": "لا"
   },
   "lab.fx_eyebrow": {
-    "en": "From reading to bottle",
-    "ar": "من القراءة للقنينة"
+    "en": "The fitting",
+    "ar": "القياس"
   },
   "lab.fx_title": {
-    "en": "Watch your formula take shape.",
-    "ar": "شوفي تركيبتك كيف بتتكوّن."
+    "en": "Watch your bottle fill.",
+    "ar": "شوفي قنينتك وهي تتعبّى."
   },
   "lab.fx_root": {
-    "en": "Your scalp, and whether your hair is covered, set the base of your shampoo.",
-    "ar": "فروتك، وإذا شعرك مغطّى، بيحدّدوا أساس الشامبو تبعك."
+    "en": "Your scalp, and whether you wear hijab, set the base of your shampoo.",
+    "ar": "فروتك، وإذا بتلبسي حجاب، بيحدّدوا أساس الشامبو تبعك."
   },
   "lab.fx_strand": {
     "en": "Texture, thickness and porosity shape your conditioner, and how light it should be.",
@@ -1296,12 +1296,12 @@
     "ar": "بتحدّد أساس الشامبو تبعك."
   },
   "lab.w_hijab": {
-    "en": "Hours under a scarf mean warmth and friction at the root, and hair that rarely sees the air.",
+    "en": "Hours under a hijab mean warmth and friction at the root, and hair that rarely sees the air.",
     "ar": "ساعات تحت الحجاب يعني دفا واحتكاك عند الجذور، وشعر نادراً بيشوف هوا."
   },
   "lab.c_hijab": {
-    "en": "Builds covered-hair care into your shampoo.",
-    "ar": "بتبني عناية الشعر المغطّى جوّا الشامبو تبعك."
+    "en": "Builds hijab care into your shampoo.",
+    "ar": "بتبني عناية الحجاب جوّا الشامبو تبعك."
   },
   "lab.w_texture": {
     "en": "Straight, wavy and curly hair hold moisture and handle frizz differently.",
@@ -1336,16 +1336,16 @@
     "ar": "التلف العالي بيبني ترميم جوّا الشامبو تبعك."
   },
   "lab.h_eyebrow": {
-    "en": "Covered hair",
-    "ar": "الشعر المغطّى"
+    "en": "Hijab",
+    "ar": "الحجاب"
   },
   "lab.h_title": {
-    "en": "Under the scarf, hair lives a different day.",
-    "ar": "تحت الحجاب، الشعر عايش يوم غير."
+    "en": "Hair under hijab has its own identity.",
+    "ar": "الشعر تحت الحجاب إله هويّته."
   },
   "lab.h_body": {
-    "en": "Warmth and friction at the root for hours, little air, and hair that is rarely seen but always felt. Covered hair is part of every Hair ID from the first question, not an afterthought.",
-    "ar": "دفا واحتكاك عند الجذور لساعات، هوا قليل، وشعر ما حدا بيشوفه بس إنتِ بتحسّي فيه طول الوقت. الشعر المغطّى جزء من كل هويّة شعر من أول سؤال، مش إضافة على الهامش."
+    "en": "Less air and more warmth at the root, every day. Your Hair Identity records it, and your formula answers it.",
+    "ar": "هوا أقل ودفا أكثر عند الجذور كل يوم. هويّة شعرك بتسجّل هالإشي، وتركيبتك بترد عليه."
   },
   "lab.h_p1": {
     "en": "Asked, never assumed. We only record it if you tell us.",
@@ -1360,16 +1360,16 @@
     "ar": "رذاذ خفيف للشعر اللي بيقضي يومه مغطّى."
   },
   "lab.c_eyebrow": {
-    "en": "The collection",
-    "ar": "المجموعة"
+    "en": "The range",
+    "ar": "المنتجات"
   },
   "lab.c_title": {
-    "en": "Six products. Two carry your name.",
-    "ar": "ست منتجات، اثنين منهم عليهم اسمك."
+    "en": "Your routine. Not a shelf full of guesses.",
+    "ar": "روتينك، مش رف مليان تخمينات."
   },
   "lab.c_body": {
-    "en": "Shampoo and conditioner are formulated for your Hair ID and made with your name on them. The rest of the ritual is there when you want it.",
-    "ar": "الشامبو والبلسم بتركيبة على هويّة شعرك، ومعمولين باسمك. وباقي الروتين موجود وقت ما بدّك."
+    "en": "Shampoo and conditioner are formulated for your Hair ID and made with your name on them. Your Hair Identity guides what comes next.",
+    "ar": "الشامبو والبلسم بتركيبة على هويّة شعرك ومعمولين باسمك، وهويّة شعرك بتدلّنا على الخطوة الجاية."
   },
   "lab.c_named": {
     "en": "Your formula · your name",
@@ -1388,16 +1388,16 @@
     "ar": "الألوان"
   },
   "lab.o_scalp_O": {
-    "en": "Oily",
+    "en": "Greasy",
     "ar": "دهنية"
   },
   "lab.o_scalp_B": {
-    "en": "Balanced",
-    "ar": "متوازنة"
+    "en": "Fresh",
+    "ar": "مرتاحة"
   },
   "lab.o_scalp_D": {
-    "en": "Dry",
-    "ar": "جافة"
+    "en": "Dry or tight",
+    "ar": "ناشفة"
   },
   "lab.o_hijab_1": {
     "en": "Yes",
@@ -1432,24 +1432,24 @@
     "ar": "سميكة"
   },
   "lab.o_porosity_1": {
-    "en": "Low–medium",
-    "ar": "منخفضة"
+    "en": "Sits on top",
+    "ar": "بتضل فوق"
   },
   "lab.o_porosity_2": {
-    "en": "Medium–high",
-    "ar": "عالية"
+    "en": "Soaks in fast",
+    "ar": "بتتشرّب بسرعة"
   },
   "lab.o_damage_0": {
     "en": "None",
-    "ar": "بدون"
+    "ar": "ولا إشي"
   },
   "lab.o_damage_1": {
-    "en": "Some",
-    "ar": "خفيف"
+    "en": "A little",
+    "ar": "شوي"
   },
   "lab.o_damage_2": {
     "en": "A lot",
-    "ar": "واضح"
+    "ar": "كثير"
   },
   "lab.c_hijab_0": {
     "en": "Your shampoo is built around your scalp alone.",
@@ -1466,5 +1466,197 @@
   "journey.match_title": {
     "en": "What this means for your formula",
     "ar": "شو يعني هاد لتركيبتك"
+  },
+  "lab.p_eyebrow": {
+    "en": "The Trade-Off Loop",
+    "ar": "دوّامة التنازلات"
+  },
+  "lab.p_title": {
+    "en": "Fix one thing. Break another.",
+    "ar": "بتصلّحي إشي، بيخرب إشي."
+  },
+  "lab.p_body": {
+    "en": "Mass-made haircare is built for no one in particular. So you settle for the least wrong bottle, and start again.",
+    "ar": "منتجات الشعر الجاهزة معمولة لكل الناس وما حدا بالتحديد. فبتاخدي أقل قنينة غلط، وبترجعي تبلّشي من جديد."
+  },
+  "lab.p_loop": {
+    "en": "Tames frizz|Weighs roots down|Adds moisture|Leaves hair dry",
+    "ar": "بتخفّف النفشة|بتثقّل الجذور|بترطّب|بتنشّف الشعر"
+  },
+  "lab.p_belief1": {
+    "en": "Looking for good hair?",
+    "ar": "بتدوري على شعر حلو؟"
+  },
+  "lab.p_belief2": {
+    "en": "You have it.",
+    "ar": "عندك ياه."
+  },
+  "lab.p_belief_body": {
+    "en": "You've just been using someone else's shampoo.",
+    "ar": "بس كنتِ تستعملي شامبو غيرك."
+  },
+  "lab.q_scalp": {
+    "en": "The day after washing, your scalp feels…",
+    "ar": "تاني يوم بعد الغسيل، فروتك…"
+  },
+  "lab.q_hijab": {
+    "en": "Do you wear hijab?",
+    "ar": "بتلبسي حجاب؟"
+  },
+  "lab.q_texture": {
+    "en": "Left to dry on its own, your hair is…",
+    "ar": "لما ينشف لحاله، شعرك…"
+  },
+  "lab.q_thickness": {
+    "en": "Each strand feels…",
+    "ar": "الشعرة الوحدة…"
+  },
+  "lab.q_porosity": {
+    "en": "In the shower, water on your hair…",
+    "ar": "تحت الدوش، المي على شعرك…"
+  },
+  "lab.q_damage": {
+    "en": "Colour, bleach or heat lately?",
+    "ar": "صبغة أو أكسجين أو حرارة مؤخراً؟"
+  },
+  "lab.unsure": {
+    "en": "Not sure",
+    "ar": "مش متأكدة"
+  },
+  "lab.fx_body": {
+    "en": "Every answer adds to it. When it is full, your name and your Hair Identity are on the label.",
+    "ar": "كل جواب بيزيد فيها. ولما تتعبّى، اسمك وهويّة شعرك بيكونوا على الملصق."
+  },
+  "lab.fx_name": {
+    "en": "Make it yours",
+    "ar": "خليها إلك"
+  },
+  "lab.fx_name_ph": {
+    "en": "Type your name",
+    "ar": "اكتبي اسمك"
+  },
+  "lab.mt_eyebrow": {
+    "en": "Be / understand · Myn / own",
+    "ar": "Be / نفهم · Myn / نملك"
+  },
+  "lab.mt_title1": {
+    "en": "Made for you.",
+    "ar": "معمول إلك."
+  },
+  "lab.mt_title2": {
+    "en": "Built around your answers.",
+    "ar": "مبني على أجوبتك."
+  },
+  "lab.mt1_t": {
+    "en": "Chat.",
+    "ar": "دردشي."
+  },
+  "lab.mt1_b": {
+    "en": "A short, friendly conversation about your hair. No wrong answers.",
+    "ar": "دردشة قصيرة وخفيفة عن شعرك. ما في جواب غلط."
+  },
+  "lab.mt2_t": {
+    "en": "Show or tell.",
+    "ar": "ورجينا أو احكيلنا."
+  },
+  "lab.mt2_b": {
+    "en": "Prefer talking to tapping? Add a voice note or a few photos. Totally optional.",
+    "ar": "بتحبّي تحكي أكثر من الكبس؟ ضيفي رسالة صوتية أو كم صورة. اختياري تماماً."
+  },
+  "lab.mt3_t": {
+    "en": "Yours.",
+    "ar": "إلك."
+  },
+  "lab.mt3_b": {
+    "en": "Your formula, made for you, with your name and Hair ID on the label.",
+    "ar": "تركيبتك، معمولة إلك، واسمك وهويّة شعرك على الملصق."
+  },
+  "lab.r_eyebrow": {
+    "en": "The ritual",
+    "ar": "الروتين"
+  },
+  "lab.r_title": {
+    "en": "A few minutes that are only yours.",
+    "ar": "كم دقيقة إلك إنتِ بس."
+  },
+  "lab.r_body": {
+    "en": "The same care, made to your Hair Identity, from the first wash to the last spray.",
+    "ar": "نفس العناية، معمولة على هويّة شعرك، من أول غسلة لآخر رشّة."
+  },
+  "lab.cl_eyebrow": {
+    "en": "A more personal kind of care",
+    "ar": "عناية شخصية أكثر"
+  },
+  "lab.cl_title": {
+    "en": "Mine Not Yours.",
+    "ar": "إلي، مش إلك."
+  },
+  "journey.hello_title": {
+    "en": "Let's get to know your hair.",
+    "ar": "خلّينا نتعرّف على شعرك."
+  },
+  "journey.hello_body": {
+    "en": "A few easy questions, about three minutes. First, what should we call you?",
+    "ar": "كم سؤال سهل، حوالي ثلاث دقايق. أول إشي، شو بنناديكِ؟"
+  },
+  "journey.hello_cta": {
+    "en": "Nice to meet you",
+    "ar": "تشرّفنا"
+  },
+  "journey.hello_privacy": {
+    "en": "By continuing you agree to our privacy policy.",
+    "ar": "لما تكمّلي، إنتِ موافقة على سياسة الخصوصية."
+  },
+  "journey.choice_title": {
+    "en": "Lovely to meet you, {name}. How would you like to start?",
+    "ar": "تشرّفنا يا {name}. كيف حابة نبلّش؟"
+  },
+  "journey.choice_quiz": {
+    "en": "Let's chat",
+    "ar": "يلا ندردش"
+  },
+  "journey.choice_quiz_note": {
+    "en": "Quick questions, one at a time. The easiest way in.",
+    "ar": "أسئلة سريعة، وحدة وحدة. أسهل طريقة."
+  },
+  "journey.choice_ai": {
+    "en": "Talk to us instead",
+    "ar": "بدي أحكي بدل ما أكبس"
+  },
+  "journey.choice_ai_note": {
+    "en": "A one-minute voice note and a few photos, then only the questions we still need.",
+    "ar": "رسالة صوتية دقيقة وكم صورة، وبعدها بس الأسئلة اللي لسا بدنا إياها."
+  },
+  "journey.ai_consent": {
+    "en": "I agree that bemyn can analyse my voice note and photos to create my Hair ID.",
+    "ar": "موافقة إنو bemyn يحلّل رسالتي الصوتية وصوري ليطلع هويّة شعري."
+  },
+  "journey.ai_go": {
+    "en": "Continue with voice and photos",
+    "ar": "كمّلي بالصوت والصور"
+  },
+  "journey.reactions": {
+    "en": "Got it.|Good to know.|That helps a lot.|Noted.|Lovely.|Makes sense.|Thanks, {name}.|Perfect, {name}.",
+    "ar": "تمام.|حلو نعرف هالإشي.|هاد بيساعدنا كثير.|ماشي.|حلو.|منطقي.|شكراً يا {name}.|ممتاز يا {name}."
+  },
+  "journey.to_strand": {
+    "en": "Your roots are clear. Now, your strands.",
+    "ar": "جذورك صارت واضحة. هلّق، شعرتك."
+  },
+  "journey.to_story": {
+    "en": "Almost there. A little about your hair's story.",
+    "ar": "قرّبنا. شوي عن حكاية شعرك."
+  },
+  "journey.you": {
+    "en": "You",
+    "ar": "إنتِ"
+  },
+  "journey.story_hello": {
+    "en": "Last bit, {name}. What do you want from your hair?",
+    "ar": "آخر إشي يا {name}. شو بدك من شعرك؟"
+  },
+  "journey.name_ghost": {
+    "en": "Your name",
+    "ar": "اسمك"
   }
 }

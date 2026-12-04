@@ -1,16 +1,14 @@
-// Interactions for the Hair Identity Lab homepage. Progressive enhancement: the
-// server-rendered page is complete without this; here we add the slideshow, the
-// scroll-driven reveals, the strand sketch, the filling bottle, live naming and
-// the science tabs. Reduced-motion visitors get the static versions.
+// Interactions for the bemyn homepage. Progressive enhancement: the server-rendered
+// page is complete without this. Here we add the slideshow, the reveals, the Brand
+// Bible DNA that morphs with every answer, the real bottle that fills smoothly with
+// scroll and takes her name, and the science tabs. Reduced motion gets static scenes.
 
-import { bottleSvg, liquidTop } from '@/lib/bottle-svg';
-import { DEFAULT_SKETCH, sketchCode, strandFrame, strandSvg, type StrandSketch } from '@/lib/strand';
+import { DNA_DEFAULT, dnaCode, dnaTarget, lerpParams, paintDna, type DnaParams, type DnaSketch } from '@/lib/dna';
+import { setRealBottle } from '@/lib/real-bottle';
 
 export interface LabOptions {
   locale: 'en' | 'ar';
-  labels: Record<string, string>;
-  strandLabel: string;
-  logoSrc?: string;
+  ghost?: string;
 }
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -18,10 +16,6 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export function mountLab(root: HTMLElement, o: LabOptions): () => void {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: (() => void)[] = [];
-  const on = <K extends keyof WindowEventMap>(t: Window, ev: K, fn: (e: WindowEventMap[K]) => void, opts?: AddEventListenerOptions) => {
-    t.addEventListener(ev, fn, opts);
-    cleanups.push(() => t.removeEventListener(ev, fn));
-  };
   const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T | null;
   const $$ = <T extends Element>(sel: string) => Array.from(root.querySelectorAll(sel)) as T[];
   document.documentElement.classList.add('lab-live');
@@ -30,12 +24,10 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
   try {
     const q = new URLSearchParams(location.search).get('palette');
     if (q) sessionStorage.setItem('bemyn-palette', q);
-    const pal = q ?? sessionStorage.getItem('bemyn-palette');
-    if (pal === 'proposed') document.documentElement.dataset.palette = 'proposed';
+    if ((q ?? sessionStorage.getItem('bemyn-palette')) === 'proposed') document.documentElement.dataset.palette = 'proposed';
   } catch {
     /* storage unavailable */
   }
-
   // ── Curtain: once per visit, never blocks ─────────────────────────
   try {
     if (sessionStorage.getItem('bemyn-curtain')) root.classList.add('no-curtain');
@@ -44,7 +36,6 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
     root.classList.add('no-curtain');
   }
 
-  // ── Header over the hero ─────────────────────────────────────────
   const header = document.querySelector('.a-header') as HTMLElement | null;
   const hero = $<HTMLElement>('.l-hero');
   const sticky = $<HTMLElement>('[data-sticky]');
@@ -58,11 +49,7 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
   const show = (i: number) => {
     current = (i + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle('on', k === current));
-    dots.forEach((d, k) => {
-      if (k === current) d.setAttribute('aria-current', 'true');
-      else d.removeAttribute('aria-current');
-    });
-    root.querySelector('.l-dots')?.setAttribute('data-active', String(current));
+    dots.forEach((d, k) => (k === current ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
   };
   const start = () => {
     if (reduce || slides.length < 2) return;
@@ -73,159 +60,118 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
   start();
   cleanups.push(() => timer && clearInterval(timer));
 
-  // ── Reveal on view ───────────────────────────────────────────────
+  // ── Reveal on view (+ counting facts) ────────────────────────────
+  const countUp = (el: HTMLElement) => {
+    const target = Number(el.dataset.count);
+    if (!Number.isFinite(target) || reduce || target < 5) return;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = clamp((now - t0) / 1400);
+      el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries)
         if (e.isIntersecting) {
           e.target.classList.add('in');
+          e.target.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
           io.unobserve(e.target);
         }
     },
     { rootMargin: '0px 0px -10% 0px', threshold: 0.12 },
   );
-  $$('[data-reveal], .l-coll, .l-hijab').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
+  $$('[data-reveal], .l-coll, .l-hijab, .l-loop, .l-ritual').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
   cleanups.push(() => io.disconnect());
 
-  // ── Sketch state shared by the lab, the formula scene and naming ──
-  const sketch: StrandSketch = { ...DEFAULT_SKETCH };
-  let name = '';
+  // ── Hair Identity Lab: the Bible DNA ─────────────────────────────
+  const sketch: DnaSketch = { ...DNA_DEFAULT };
+  const dnaSvgEl = $<SVGSVGElement>('[data-dna] svg');
+  const patternSvg = $<SVGSVGElement>('.l-fx-pattern svg');
+  let params: DnaParams = dnaTarget(sketch);
+  let pulse = 0;
+  let phase = 0.4;
+  let labVisible = false;
+  let fxVisible = false;
+  const codeEls = $$<HTMLElement>('[data-code]');
 
-  // ── Hair Identity Lab ────────────────────────────────────────────
-  const strandBox = $<HTMLElement>('[data-strand]');
-  let paths: Record<string, SVGPathElement | null> = {};
-  const bindPaths = () => {
-    const svg = strandBox?.querySelector('svg');
-    paths = {
-      a: svg?.querySelector('.st-a') ?? null,
-      b: svg?.querySelector('.st-b') ?? null,
-      rungs: svg?.querySelector('.st-rungs:not(.st-back)') ?? null,
-      back: svg?.querySelector('.st-back') ?? null,
-      frays: svg?.querySelector('.st-frays') ?? null,
-    };
+  // ── The fitting: real bottle, smooth scroll-driven fill ──────────
+  const fx = $<HTMLElement>('.l-fx');
+  const fxBottle = $<HTMLElement>('[data-fx-bottle]');
+  const fxPct = $<HTMLElement>('[data-fx-pct]');
+  const fxSteps = $$<HTMLElement>('[data-step]');
+  const nameInput = $<HTMLInputElement>('[data-name-input]');
+  let fxTarget = 1;
+  let fxNow = reduce ? 1 : 0;
+  let lastStep = -1;
+  if (fx && !reduce) fx.classList.add('is-live');
+  const stageOf = (p: number) => (p < 0.3 ? 0 : p < 0.62 ? 1 : p < 0.9 ? 2 : 3);
+  const updateBottleCode = () => {
+    // Tokens join the label as each stage is passed.
+    const tokens = dnaCode(sketch).split(' ');
+    const stage = stageOf(fxNow);
+    const shown = stage === 0 ? [] : stage === 1 ? tokens.slice(0, 1) : stage === 2 ? tokens.slice(0, 3) : tokens;
+    setRealBottle(fxBottle, { code: shown.join(' · ') });
   };
-  bindPaths();
-  const redrawStrand = () => {
-    if (!strandBox) return;
-    strandBox.innerHTML = strandSvg(sketch, phase, o.strandLabel);
-    bindPaths();
-    strandBox.classList.remove('pulse');
-    void strandBox.offsetWidth;
-    strandBox.classList.add('pulse');
-  };
-  const updateCode = () => {
-    const code = sketchCode(sketch);
-    $$<HTMLElement>('[data-code]').forEach((el) => (el.textContent = code));
-    $$<HTMLElement>('[data-read]').forEach((el) => {
-      const d = el.dataset.read as keyof StrandSketch;
-      el.textContent = o.labels[`${d}:${sketch[d]}`] ?? '';
+
+  const renderCode = (changed = false) => {
+    const code = dnaCode(sketch);
+    codeEls.forEach((el) => {
+      el.innerHTML = code
+        .split('')
+        .map((ch) => `<i class="${ch === '?' ? 'q' : ''}">${ch === ' ' ? '&nbsp;' : ch}</i>`)
+        .join('');
+      if (changed) {
+        el.classList.remove('flip');
+        void el.offsetWidth;
+        el.classList.add('flip');
+      }
     });
-    renderNameBottles();
-    renderFxBottle();
+    updateBottleCode();
   };
   $$<HTMLButtonElement>('[data-dim]').forEach((b) =>
     b.addEventListener('click', () => {
-      const d = b.dataset.dim as keyof StrandSketch;
-      (sketch as unknown as Record<string, string>)[d] = b.dataset.val!;
+      const d = b.dataset.dim as keyof DnaSketch;
+      sketch[d] = b.dataset.val!;
       $$<HTMLButtonElement>(`[data-dim="${d}"]`).forEach((x) => {
         const sel = x === b;
         x.classList.toggle('on', sel);
         x.setAttribute('aria-pressed', String(sel));
       });
-      redrawStrand();
-      updateCode();
+      pulse = 1;
+      renderCode(true);
     }),
   );
-
-  let phase = 0.6;
-  let labVisible = false;
+  const vio = new IntersectionObserver(
+    (es) => es.forEach((e) => (e.target.classList.contains('l-labsec') ? (labVisible = e.isIntersecting) : (fxVisible = e.isIntersecting))),
+    { threshold: 0.02 },
+  );
   const labSec = $<HTMLElement>('.l-labsec');
-  if (labSec) {
-    const vio = new IntersectionObserver((es) => (labVisible = es[0].isIntersecting), { threshold: 0.05 });
-    vio.observe(labSec);
-    cleanups.push(() => vio.disconnect());
-  }
-  let raf = 0;
-  let last = performance.now();
-  const tick = (now: number) => {
-    const dt = Math.min(64, now - last);
-    last = now;
-    if (labVisible && !reduce && paths.a) {
-      phase += dt * 0.0009;
-      const f = strandFrame(sketch, phase);
-      paths.a.setAttribute('d', f.a);
-      paths.b?.setAttribute('d', f.b);
-      paths.rungs?.setAttribute('d', f.rungs);
-      paths.back?.setAttribute('d', f.rungsBack);
-      paths.frays?.setAttribute('d', f.frays);
-    }
-    raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-  cleanups.push(() => cancelAnimationFrame(raf));
+  if (labSec) vio.observe(labSec);
+  if (fx) vio.observe(fx);
+  cleanups.push(() => vio.disconnect());
 
-  // ── Formula creation, driven by scroll ───────────────────────────
-  const fx = $<HTMLElement>('.l-fx');
-  const fxBottle = $<HTMLElement>('[data-fx-bottle]');
-  const fxPct = $<HTMLElement>('[data-fx-pct]');
-  const fxSteps = $$<HTMLElement>('[data-step]');
-  let fxLevel = 1;
-  function renderFxBottle() {
-    if (!fxBottle) return;
-    fxBottle.innerHTML = bottleSvg({ level: fxLevel, name, code: sketchCode(sketch).split(' ').join(' · '), product: 'SHAMPOO', id: 'fx', logoSrc: o.logoSrc });
-  }
-  const setFx = (p: number) => {
-    fxLevel = 0.03 + 0.97 * clamp(p / 0.9);
-    const liquid = fxBottle?.querySelector('.bottle-liquid') as SVGGElement | null;
-    if (liquid) liquid.style.transform = `translateY(${liquidTop(fxLevel).toFixed(1)}px)`;
-    if (fxPct) fxPct.textContent = String(Math.round(clamp(p / 0.9) * 100));
-    const step = p < 0.3 ? 0 : p < 0.6 ? 1 : p < 0.9 ? 2 : 3;
-    fxSteps.forEach((s) => {
-      const k = Number(s.dataset.step);
-      s.classList.toggle('on', k === step);
-      s.classList.toggle('past', k < step);
-    });
-  };
-  if (fx && !reduce) {
-    fx.classList.add('is-live');
-    renderFxBottle();
-  }
-
-  // ── Live naming ──────────────────────────────────────────────────
-  const nameInput = $<HTMLInputElement>('[data-name-input]');
-  const nameBottles = $$<HTMLElement>('[data-name-bottle]');
-  function renderNameBottles() {
-    const code = sketchCode(sketch).split(' ').join(' · ');
-    nameBottles.forEach((el, i) => {
-      el.innerHTML = bottleSvg({ level: 1, name, code, product: el.dataset.nameBottle!, id: `nb${i}`, logoSrc: o.logoSrc });
-    });
-  }
   nameInput?.addEventListener('input', () => {
-    name = nameInput.value.replace(/[<>&"']/g, '').slice(0, 14);
-    renderNameBottles();
-    renderFxBottle();
-    setFx(fxProgress());
+    setRealBottle(fxBottle, { name: nameInput.value.replace(/[<>&"']/g, '').slice(0, 14), ghost: o.ghost });
+    const n = fxBottle?.querySelector('[data-rb-name]') as HTMLElement | null;
+    if (n) {
+      n.classList.remove('ink');
+      void n.offsetWidth;
+      n.classList.add('ink');
+    }
   });
-  const tilt = $<HTMLElement>('[data-tilt]');
-  if (tilt && !reduce && window.matchMedia('(pointer: fine)').matches) {
-    tilt.addEventListener('pointermove', (e) => {
-      const r = tilt.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      tilt.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
-      tilt.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`);
-    });
-    tilt.addEventListener('pointerleave', () => {
-      tilt.style.setProperty('--rx', '0deg');
-      tilt.style.setProperty('--ry', '0deg');
-    });
-  }
+  const fxProgress = () => {
+    if (!fx || reduce) return 1;
+    const r = fx.getBoundingClientRect();
+    return clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+  };
 
   // ── Science tabs ─────────────────────────────────────────────────
   const tabs = $$<HTMLButtonElement>('[data-tab]');
   const panels = $$<HTMLElement>('[data-panel]');
-  const sci = $<HTMLElement>('.l-sci');
-  sci?.classList.add('is-live');
+  $<HTMLElement>('.l-sci')?.classList.add('is-live');
   const select = (d: string, focus = false) => {
     tabs.forEach((t) => {
       const sel = t.dataset.tab === d;
@@ -239,11 +185,11 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
     t.addEventListener('click', () => select(t.dataset.tab!));
     t.addEventListener('keydown', (e) => {
       const vertical = window.innerWidth > 860;
-      const nextKeys = vertical ? ['ArrowDown'] : [o.locale === 'ar' ? 'ArrowLeft' : 'ArrowRight'];
-      const prevKeys = vertical ? ['ArrowUp'] : [o.locale === 'ar' ? 'ArrowRight' : 'ArrowLeft'];
+      const next = vertical ? 'ArrowDown' : o.locale === 'ar' ? 'ArrowLeft' : 'ArrowRight';
+      const prev = vertical ? 'ArrowUp' : o.locale === 'ar' ? 'ArrowRight' : 'ArrowLeft';
       let k = -1;
-      if (nextKeys.includes(e.key)) k = (i + 1) % tabs.length;
-      else if (prevKeys.includes(e.key)) k = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === next) k = (i + 1) % tabs.length;
+      else if (e.key === prev) k = (i - 1 + tabs.length) % tabs.length;
       else if (e.key === 'Home') k = 0;
       else if (e.key === 'End') k = tabs.length - 1;
       if (k >= 0) {
@@ -253,23 +199,39 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
     });
   });
 
-  // ── Manifesto words light up with scroll ─────────────────────────
-  const manifesto = $<HTMLElement>('[data-words]');
-  const wordEls = manifesto ? Array.from(manifesto.querySelectorAll<HTMLElement>('.l-w')) : [];
-  if (manifesto && !reduce) manifesto.classList.add('is-live');
+  // ── Scroll state, read once per frame ────────────────────────────
+  let scrollDirty = true;
+  const onScroll = () => (scrollDirty = true);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  cleanups.push(() => {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+  });
 
-  // ── One scroll loop for everything scroll-linked ─────────────────
-  function fxProgress() {
-    if (!fx) return 1;
-    const r = fx.getBoundingClientRect();
-    return clamp(-r.top / Math.max(1, r.height - window.innerHeight));
-  }
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
+  // ── One animation loop for everything ────────────────────────────
+  let raf = 0;
+  let last = performance.now();
+  const applyFx = (p: number) => {
+    setRealBottle(fxBottle, { level: 0.04 + 0.96 * p });
+    fx?.style.setProperty('--fx', p.toFixed(4));
+    if (fxPct) fxPct.textContent = String(Math.round(p * 100));
+    const step = stageOf(fxNow);
+    if (step !== lastStep) {
+      lastStep = step;
+      fxSteps.forEach((s) => {
+        const k = Number(s.dataset.step);
+        s.classList.toggle('on', k === step);
+        s.classList.toggle('past', k < step);
+      });
+      updateBottleCode();
+    }
+  };
+  const tick = (now: number) => {
+    const dt = Math.min(64, now - last);
+    last = now;
+    if (scrollDirty) {
+      scrollDirty = false;
       const y = window.scrollY;
       const vh = window.innerHeight;
       if (header && hero) header.classList.toggle('is-over', y < hero.offsetHeight - 90);
@@ -278,19 +240,30 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
         const nearEnd = footer ? footer.getBoundingClientRect().top < vh - 40 : false;
         sticky.classList.toggle('show', pastHero && !nearEnd);
       }
-      if (manifesto && !reduce) {
-        const r = manifesto.getBoundingClientRect();
-        const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
-        const lit = Math.round(p * wordEls.length);
-        wordEls.forEach((w, i) => w.classList.toggle('lit', i < lit));
-      }
-      if (fx && !reduce) setFx(fxProgress());
       if (hero && !reduce) hero.style.setProperty('--hero-p', clamp(y / Math.max(1, hero.offsetHeight)).toFixed(3));
-    });
+      fxTarget = fxProgress();
+    }
+    if (!reduce) {
+      // DNA: morph towards the chosen sketch, keep turning, swell after a change.
+      if (labVisible || fxVisible) {
+        params = lerpParams(params, dnaTarget(sketch, now), 1 - Math.pow(0.0025, dt / 1000));
+        phase += dt * (0.00045 + pulse * 0.0025);
+        pulse = Math.max(0, pulse - dt / 1400);
+        if (labVisible && dnaSvgEl) paintDna(dnaSvgEl, params, phase, pulse, now);
+        if (fxVisible && patternSvg) paintDna(patternSvg, params, phase * 0.6, 0, now);
+      }
+      // Fill: ease towards the scroll position for a smooth, continuous pour.
+      if (fx && Math.abs(fxTarget - fxNow) > 0.0005) {
+        fxNow += (fxTarget - fxNow) * (1 - Math.pow(0.002, dt / 1000));
+        applyFx(clamp(fxNow / 0.92));
+      }
+    }
+    raf = requestAnimationFrame(tick);
   };
-  on(window, 'scroll', onScroll, { passive: true });
-  on(window, 'resize', onScroll);
-  onScroll();
+  raf = requestAnimationFrame(tick);
+  cleanups.push(() => cancelAnimationFrame(raf));
+  renderCode();
+  if (fx && !reduce) applyFx(0);
 
   return () => {
     cleanups.forEach((c) => c());

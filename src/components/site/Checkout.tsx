@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { bottleSvg } from '@/lib/bottle-svg';
+import { realBottleHtml } from '@/lib/real-bottle';
 
 interface Props {
   sessionId: string;
@@ -75,7 +75,7 @@ export default function Checkout(p: Props) {
                     className="c-bottle"
                     aria-hidden="true"
                     dangerouslySetInnerHTML={{
-                      __html: bottleSvg({ level: 1, name: p.bottleName, code, product: x.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO', id: `c-${x.sku}` }),
+                      __html: realBottleHtml({ level: 1, name: p.bottleName, code, product: x.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO' }),
                     }}
                   />
                   <span className="c-item-copy">

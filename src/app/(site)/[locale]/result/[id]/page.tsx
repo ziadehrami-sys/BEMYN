@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ShareCard from '@/components/site/ShareCard';
-import { bottleSvg } from '@/lib/bottle-svg';
+import { realBottleHtml } from '@/lib/real-bottle';
 import { getContent } from '@/lib/content';
 import { one, q } from '@/lib/db';
 import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
@@ -91,8 +91,8 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
     <div className="atelier r-page">
       <section className="r-hero">
         <div className="r-bottles" aria-hidden="true">
-          <div dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name, code, product: 'CONDITIONER', id: 'rc' }) }} />
-          <div dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name, code, product: 'SHAMPOO', id: 'rs' }) }} />
+          <div dangerouslySetInnerHTML={{ __html: realBottleHtml({ level: 1, name, code, product: 'CONDITIONER' }) }} />
+          <div dangerouslySetInnerHTML={{ __html: realBottleHtml({ level: 1, name, code, product: 'SHAMPOO' }) }} />
         </div>
         <div className="r-hero-copy">
           <span className="a-eyebrow">
@@ -204,7 +204,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
                   className="r-product-bottle"
                   aria-hidden="true"
                   dangerouslySetInnerHTML={{
-                    __html: bottleSvg({ level: 1, name, code, product: p.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO', id: `p-${p.sku}` }),
+                    __html: realBottleHtml({ level: 1, name, code, product: p.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO' }),
                   }}
                 />
                 <div className="r-product-copy">

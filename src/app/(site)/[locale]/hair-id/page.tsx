@@ -2,7 +2,7 @@ import Journey from '@/components/site/Journey';
 import { getContent } from '@/lib/content';
 import { CLASS_LABELS, DIM_LABELS, DIMS, Dim } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
-import { Choice, GOALS, HORMONES, SCENTS } from '@/lib/personalize';
+import { AGE_GROUPS, Choice, GOALS, HORMONES, SCENTS } from '@/lib/personalize';
 import { pageMetadata } from '@/lib/seo';
 import { getSettings } from '@/lib/settings';
 
@@ -33,6 +33,7 @@ export default async function HairIdPage({ params }: { params: Promise<{ locale:
       goals={choices(GOALS)}
       scents={choices(SCENTS)}
       hormones={choices(HORMONES)}
+      ages={choices(AGE_GROUPS)}
       notes={notes}
       classLabels={Object.fromEntries(
         DIMS.flatMap((d) => Object.entries(CLASS_LABELS[d]).map(([v, l]) => [`${d}:${v}`, ar ? l.ar : l.en])),

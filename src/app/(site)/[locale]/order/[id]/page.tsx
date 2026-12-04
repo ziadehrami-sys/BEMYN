@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { bottleSvg } from '@/lib/bottle-svg';
+import { realBottleHtml } from '@/lib/real-bottle';
 import { getContent } from '@/lib/content';
 import { one } from '@/lib/db';
 import { SESSION_COOKIE } from '@/lib/diagnosis';
@@ -43,7 +43,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
         <div
           className="o-bottle"
           aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: bottleSvg({ level: 1, name: order.bottle_name ?? '', code, id: 'ob' }) }}
+          dangerouslySetInnerHTML={{ __html: realBottleHtml({ level: 1, name: order.bottle_name ?? '', code }) }}
         />
         <div className="o-copy">
           <span className="a-eyebrow" dir="ltr">

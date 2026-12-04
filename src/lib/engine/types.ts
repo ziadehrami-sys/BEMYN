@@ -22,8 +22,8 @@ export const CLASS_LABELS: Record<Dim, Record<string, { en: string; ar: string }
     D: { en: 'Dry scalp', ar: 'فروة جافة' },
   },
   hijab: {
-    '1': { en: 'Covered hair (hijab)', ar: 'شعر مغطّى (حجاب)' },
-    '0': { en: 'Uncovered hair', ar: 'شعر غير مغطّى' },
+    '1': { en: 'Wears hijab', ar: 'بتلبس حجاب' },
+    '0': { en: 'No hijab', ar: 'بدون حجاب' },
   },
   texture: {
     S: { en: 'Straight', ar: 'ناعم مسترسل' },
