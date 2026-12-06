@@ -1437,7 +1437,7 @@ html[dir='rtl'] .l-control legend {
 
 /* ── The real bottle ──────────────────────────────────────────────── */
 .rb {
-  --top: calc((0.988 - var(--lv, 1) * 0.66) * 100%);
+  --top: calc((0.982 - var(--lv, 1) * 0.655) * 100%);
   position: relative;
   aspect-ratio: 422 / 1124;
   container-type: inline-size;
@@ -2024,8 +2024,13 @@ html[dir='rtl'] .l-method h2 em {
   min-height: 0;
   overflow: visible;
 }
+.a-journey .j-bottle {
+  height: 100%;
+}
 .a-journey .j-bottle .rb {
-  height: min(38vh, 360px);
+  height: 100%;
+  max-height: 360px;
+  min-height: 120px;
   width: auto;
   filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.35));
 }
@@ -2185,4 +2190,535 @@ html[dir='rtl'] .j-react {
 }
 .r-product {
   grid-template-columns: 110px 1fr;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Version 2.0
+   ════════════════════════════════════════════════════════════════════ */
+
+.l-btn {
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--l-ease);
+}
+.l-btn:hover {
+  transform: translateY(-1px);
+}
+.l-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* ── Hero: the photograph's white is the page's white ───────────────── */
+.v-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 88px);
+  max-height: 1000px;
+  overflow: hidden;
+  background: #fefcfb;
+  isolation: isolate;
+}
+.v-hero-media {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to bottom, transparent 0, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to bottom, transparent 0, #000 10%);
+  mask-composite: intersect;
+  width: min(76vw, calc((100svh - 88px) * 1.6));
+  aspect-ratio: 1672 / 941;
+  z-index: 0;
+}
+.v-hero-media :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.v-hero-media canvas {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.v-hero-media canvas.is-live {
+  opacity: 1;
+}
+.v-hero-copy {
+  position: relative;
+  z-index: 1;
+  justify-self: left;
+  width: min(34vw, 520px);
+  margin-left: var(--pad);
+  padding: 48px 0 64px;
+}
+html[dir='rtl'] .v-hero-copy {
+  text-align: right;
+}
+.v-hero h1 {
+  font-size: clamp(40px, 4.4vw, 76px);
+  line-height: 0.98;
+  margin: 0 0 26px;
+  color: var(--a-ink);
+}
+.v-line {
+  display: block;
+  text-wrap: balance;
+}
+.v-line--em {
+  color: var(--a-plum);
+  font-family: var(--a-head);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-top: 0.08em;
+}
+html[dir='rtl'] .v-line--em {
+  font-family: var(--a-ar);
+  font-style: normal;
+  font-weight: 700;
+}
+.v-hero-body {
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.55;
+  color: rgba(35, 16, 20, 0.78);
+  max-width: 34em;
+  margin: 0 0 34px;
+}
+.v-hero-act {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.v-hero-act small {
+  font-size: 13.5px;
+  color: rgba(35, 16, 20, 0.6);
+}
+[data-enter] {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: venter 1s var(--l-ease) forwards;
+}
+.v-hero-copy > :nth-child(1) {
+  animation-delay: 0.1s;
+}
+.v-line:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.v-line:nth-child(2) {
+  animation-delay: 0.36s;
+}
+.v-hero-body {
+  animation-delay: 0.52s;
+}
+.v-hero-act {
+  animation-delay: 0.66s;
+}
+@keyframes venter {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .v-hero {
+    min-height: 0;
+    max-height: none;
+    align-items: start;
+  }
+  .v-hero-media {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    aspect-ratio: 1252 / 941;
+    overflow: hidden;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  /* Crop off the empty white on the left; the image is never mirrored. */
+  .v-hero-media :is(img, canvas) {
+    width: 133.55%;
+    left: -33.55%;
+    inset-block: 0;
+  }
+  .v-hero-copy {
+    justify-self: stretch;
+    width: auto;
+    margin: 0;
+    padding: 22px var(--pad) 44px;
+  }
+  .v-hero h1 {
+    font-size: clamp(34px, 9.4vw, 52px);
+    margin-bottom: 16px;
+  }
+  .v-hero-body {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+}
+
+/* ── The shelf ─────────────────────────────────────────────────────── */
+.v-shelf {
+  padding: clamp(80px, 10vw, 150px) 0 clamp(40px, 5vw, 70px);
+  background: #fff;
+}
+.v-shelf-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(32px, 5vw, 90px);
+  align-items: center;
+}
+.v-shelf-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.v-shelf h2 {
+  font-size: clamp(38px, 4.4vw, 72px);
+  margin-bottom: 28px;
+}
+.v-shelf h2 span {
+  display: block;
+}
+.v-shelf h2 em,
+.l-belief-title em,
+.v-faces h2 em {
+  display: block;
+  font-family: var(--a-head);
+  font-weight: 400;
+  color: var(--a-plum);
+}
+html[dir='rtl'] :is(.v-shelf h2 em, .l-belief-title em) {
+  font-family: var(--a-ar);
+  font-style: normal;
+  font-weight: 700;
+}
+.v-shelf p {
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: rgba(35, 16, 20, 0.78);
+  max-width: 32em;
+}
+
+/* ── The cost ──────────────────────────────────────────────────────── */
+.v-cost {
+  padding-top: clamp(40px, 6vw, 90px);
+  padding-bottom: clamp(30px, 4vw, 60px);
+}
+.v-cost h3 {
+  font-size: clamp(26px, 2.4vw, 38px);
+  margin-bottom: 30px;
+}
+.v-cost ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--a-line);
+}
+.v-cost li {
+  padding-block: 28px 30px;
+  padding-inline: 0 28px;
+  display: grid;
+  gap: 8px;
+}
+.v-cost li + li {
+  border-inline-start: 1px solid var(--a-line);
+  padding-inline-start: 28px;
+}
+.v-cost b {
+  font-family: var(--a-head);
+  font-size: clamp(22px, 2vw, 30px);
+  color: var(--a-plum);
+  letter-spacing: -0.02em;
+}
+html[dir='rtl'] .v-cost b {
+  font-family: var(--a-ar);
+}
+.v-cost li span {
+  font-size: 17px;
+  color: rgba(35, 16, 20, 0.72);
+}
+.v-cost-end {
+  margin: 34px 0 0;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-style: italic;
+  font-family: var(--a-head);
+  color: var(--a-ink);
+}
+html[dir='rtl'] .v-cost-end {
+  font-style: normal;
+  font-family: var(--a-ar);
+}
+.v-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 46px 0 0;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--a-line);
+}
+.v-stat b {
+  font-family: var(--a-head);
+  font-size: clamp(48px, 5vw, 80px);
+  color: var(--a-plum);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.v-stat span {
+  font-size: 18px;
+  max-width: 26em;
+}
+.v-stat small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: rgba(35, 16, 20, 0.55);
+}
+
+/* ── Every woman is different ─────────────────────────────────────── */
+.v-faces {
+  padding: clamp(80px, 10vw, 140px) 0;
+  background: var(--a-ivory);
+  overflow: hidden;
+}
+.v-faces-head {
+  max-width: 760px;
+  margin-bottom: clamp(36px, 4vw, 60px);
+}
+.v-faces h2 {
+  font-size: clamp(36px, 4.2vw, 68px);
+  margin-bottom: 22px;
+}
+.v-faces-head p {
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: rgba(35, 16, 20, 0.78);
+}
+.v-faces-row {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.v-faces-row {
+  align-items: start;
+}
+.v-faces-row li {
+  position: relative;
+  overflow: hidden;
+}
+.v-faces-row li:nth-child(even) {
+  margin-top: clamp(24px, 4vw, 64px);
+}
+.v-faces-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.9s var(--l-ease);
+}
+.v-faces-row li:hover img {
+  transform: scale(1.03);
+}
+.v-faces-row span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  font: 600 11.5px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.06em;
+  color: var(--a-plum);
+}
+@media (max-width: 900px) {
+  .v-faces-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .v-faces-row li {
+    scroll-snap-align: start;
+  }
+  .v-faces-row li:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* ── Trust ─────────────────────────────────────────────────────────── */
+.v-trust {
+  padding: clamp(80px, 9vw, 130px) 0;
+  background: #fff;
+}
+.v-trust h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  margin-bottom: clamp(34px, 4vw, 56px);
+}
+.v-trust-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--a-line);
+}
+.v-trust-list li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 28px 22px 10px 0;
+}
+.v-trust-list li + li {
+  border-inline-start: 1px solid var(--a-line);
+  padding-inline-start: 22px;
+}
+.v-trust-list svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--a-plum);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 8px;
+}
+.v-trust-list b {
+  font-size: 17px;
+  font-weight: 600;
+}
+.v-trust-list span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(35, 16, 20, 0.7);
+}
+@media (max-width: 1100px) {
+  .v-trust-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v-trust-list li,
+  .v-trust-list li + li {
+    border-inline-start: 0;
+    padding: 24px 18px 22px 0;
+    border-bottom: 1px solid var(--a-line);
+  }
+}
+@media (max-width: 860px) {
+  .v-shelf-grid,
+  .v-cost ol {
+    grid-template-columns: 1fr;
+  }
+  .v-cost li + li {
+    border-inline-start: 0;
+    border-top: 1px solid var(--a-line);
+    padding-inline-start: 0;
+  }
+  .v-stat {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .v-trust-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .v-hero-media canvas {
+    display: none;
+  }
+}
+
+.l-belief-title em {
+  font-size: 0.62em;
+  line-height: 1.1;
+  margin-top: 0.3em;
+  text-wrap: balance;
+}
+
+/* The rest of the routine (mask, leave-in, hijabi spray, tonic) is shown as photographed */
+.rp-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.r-product-bottle:has(.rp-photo) {
+  align-self: center;
+}
+.c-bottle .rp-photo {
+  border-radius: 4px;
+}
+
+/* Bottle v2: a creamy surface, and one light pass when the bottle is full */
+.rb-fill::before {
+  content: '';
+  position: absolute;
+  left: 4.6%;
+  width: 86.6%;
+  top: var(--top);
+  height: 2.6%;
+  background: linear-gradient(to bottom, rgba(255, 253, 248, 0.75), rgba(255, 253, 248, 0));
+  border-radius: 40% 40% 0 0 / 60% 60% 0 0;
+  pointer-events: none;
+  transition: top 1.2s var(--l-ease);
+}
+.rb-wave path {
+  stroke: #e8dcc6;
+  stroke-width: 1.6;
+}
+.rb-fill::after {
+  content: '';
+  position: absolute;
+  /* the body of the bottle only, so the light never spills outside the glass */
+  inset: 30.9% 8.7% 1.8% 4.6%;
+  border-radius: 13% / 4.6%;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, transparent 61%);
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.rb--full .rb-fill::after {
+  animation: rbshine 1.6s 0.2s var(--l-ease) 1 both;
+}
+@keyframes rbshine {
+  0% {
+    opacity: 0;
+    background-position: 120% 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -40% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb--full .rb-fill::after {
+    animation: none;
+  }
 }

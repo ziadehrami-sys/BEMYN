@@ -580,8 +580,8 @@
     "ar": "وزنه حسب شكل شعرك وسماكة الشعرة والمسامية."
   },
   "home.from_price": {
-    "en": "From 24 JOD",
-    "ar": "من ٢٤ دينار"
+    "en": "From 23 JOD",
+    "ar": "من ٢٣ دينار"
   },
   "home.unbox_title": {
     "en": "Your name, printed. Your box, sealed.",
@@ -856,8 +856,8 @@
     "ar": "سبراي المحجبات"
   },
   "at.p_hijabi_d": {
-    "en": "A light mist for hair that spends the day covered.",
-    "ar": "رذاذ خفيف للشعر اللي بيقضي يومه مغطّى."
+    "en": "A light mist for hair that spends the day under hijab.",
+    "ar": "رذاذ خفيف للشعر اللي بيقضي يومه تحت الحجاب."
   },
   "at.p_tonic": {
     "en": "Growth tonic",
@@ -868,8 +868,8 @@
     "ar": "تونك خفيف للفروة، جزء من روتينك."
   },
   "at.from_price": {
-    "en": "From 24 JOD",
-    "ar": "من ٢٤ دينار"
+    "en": "From 23 JOD",
+    "ar": "من ٢٣ دينار"
   },
   "at.ritual_eyebrow": {
     "en": "The ritual",
@@ -1356,8 +1356,8 @@
     "ar": "الصور اختيارية. فيكِ تتخطّيها وتجاوبي على أسئلة بدالها."
   },
   "lab.h_p3": {
-    "en": "A light mist for hair that spends the day covered.",
-    "ar": "رذاذ خفيف للشعر اللي بيقضي يومه مغطّى."
+    "en": "A light mist for hair that spends the day under hijab. Added to your routine when you wear hijab.",
+    "ar": "رذاذ خفيف للشعر اللي بيقضي يومه تحت الحجاب. بينضاف لروتينك إذا بتلبسي حجاب."
   },
   "lab.c_eyebrow": {
     "en": "The range",
@@ -1658,5 +1658,161 @@
   "journey.name_ghost": {
     "en": "Your name",
     "ar": "اسمك"
+  },
+  "v.hero_eyebrow": {
+    "en": "Personal haircare",
+    "ar": "عناية شخصية بالشعر"
+  },
+  "v.hero_l1": {
+    "en": "Your hair is not a type.",
+    "ar": "شعرك مش نوع."
+  },
+  "v.hero_l2": {
+    "en": "It's an identity.",
+    "ar": "شعرك هويّة."
+  },
+  "v.hero_body": {
+    "en": "Every woman's hair has its own identity. bemyn finds yours, then builds your shampoo and conditioner around it. Not adjusted. Not adapted. Built.",
+    "ar": "لكل وحدة شعر إله هويّته. bemyn بتلاقي هويّة شعرك، وبتبني الشامبو والبلسم تبعك عليها. مش معدّل، ومش مكيّف. مبني إلك."
+  },
+  "v.hero_note": {
+    "en": "A few minutes of easy questions · Made with your name",
+    "ar": "كم دقيقة أسئلة سهلة · معمول باسمك"
+  },
+  "v.hero_alt": {
+    "en": "A woman with curly hair on one side and straight hair on the other",
+    "ar": "بنت شعرها كيرلي من جهة وسبل من الجهة التانية"
+  },
+  "v.ps_eyebrow": {
+    "en": "The shelf",
+    "ar": "الرف"
+  },
+  "v.ps_title1": {
+    "en": "Not the right one.",
+    "ar": "مش الصح."
+  },
+  "v.ps_title2": {
+    "en": "Just the least wrong one.",
+    "ar": "بس الأقل غلط."
+  },
+  "v.ps_body": {
+    "en": "Somewhere on a crowded pharmacy shelf, she picks a bottle made for the widest possible crowd. No one asked about her hair, her climate, or whether it spends the day under a hijab. She buys it anyway, because it is the best available.",
+    "ar": "على رف صيدلية مزحوم، بتختار قنينة معمولة لأكبر عدد ممكن من الناس. ما حدا سألها عن شعرها، ولا عن الطقس، ولا إذا شعرها بيقضي يومه تحت الحجاب. وبتشتريها، لأنها أحسن الموجود."
+  },
+  "v.ps_alt": {
+    "en": "A shelf of identical bottles for everyone, next to bottles with a name on each",
+    "ar": "رف قناني متشابهة للكل، وجنبه قناني على كل وحدة اسم"
+  },
+  "v.pl_body": {
+    "en": "She wasn't building a routine. She was managing the damage of the last product with the next one.",
+    "ar": "ما كانت تبني روتين. كانت تصلّح خراب المنتج اللي قبل بالمنتج اللي بعده."
+  },
+  "v.pc_title": {
+    "en": "Over the years, it adds up.",
+    "ar": "ومع السنين، بتتراكم."
+  },
+  "v.pc1_t": {
+    "en": "She loses money",
+    "ar": "بتخسر مصاري"
+  },
+  "v.pc1_b": {
+    "en": "on products that don't deliver.",
+    "ar": "على منتجات ما بتعطي اللي وعدت فيه."
+  },
+  "v.pc2_t": {
+    "en": "She loses time",
+    "ar": "بتخسر وقت"
+  },
+  "v.pc2_b": {
+    "en": "on routines that never quite work.",
+    "ar": "على روتينات عمرها ما زبطت."
+  },
+  "v.pc3_t": {
+    "en": "She loses confidence",
+    "ar": "بتخسر ثقتها"
+  },
+  "v.pc3_b": {
+    "en": "quietly, in herself.",
+    "ar": "بهدوء، بنفسها."
+  },
+  "v.pc_end": {
+    "en": "Until she believes the problem is her hair.",
+    "ar": "لحد ما تصدّق إنّ المشكلة بشعرها."
+  },
+  "v.stat_n": {
+    "en": "11%",
+    "ar": "11%"
+  },
+  "v.stat": {
+    "en": "of women love everything about their hair.",
+    "ar": "بس من النساء بيحبّوا كل إشي بشعرهم."
+  },
+  "v.stat_src": {
+    "en": "Dove Hair study, United States",
+    "ar": "دراسة Dove Hair، الولايات المتحدة"
+  },
+  "v.pt_title1": {
+    "en": "You don't have bad hair.",
+    "ar": "شعرك مش سيّئ."
+  },
+  "v.pt_title2": {
+    "en": "You were handed products never built around you.",
+    "ar": "بس انعطيتِ منتجات عمرها ما انعملت إلك."
+  },
+  "v.pt_body": {
+    "en": "One size fits none. bemyn ends the compromise, not with a better generic product, but by leaving generic behind.",
+    "ar": "مقاس واحد ما بيناسب حدا. bemyn بتنهي التنازل، مش بمنتج عام أحسن، بل بإنها تترك فكرة \"العام\" من الأساس."
+  },
+  "v.g_eyebrow": {
+    "en": "Every woman is different",
+    "ar": "كل وحدة غير"
+  },
+  "v.g_title": {
+    "en": "Not a type. Not a category. An identity.",
+    "ar": "مش نوع. مش فئة. هويّة."
+  },
+  "v.g_body": {
+    "en": "Curly hair that is also dry. Fine hair that also frizzes. A scalp that gets oily under a hijab while the ends stay thirsty. No shelf product is built for the whole picture. Yours will be.",
+    "ar": "شعر كيرلي وكمان ناشف. شعرة رفيعة وكمان بتنفش. فروة بتدهّن تحت الحجاب والأطراف عطشانة. ولا منتج على الرف معمول للصورة كاملة. منتجك رح يكون."
+  },
+  "v.g_code": {
+    "en": "Hair ID",
+    "ar": "هويّة الشعر"
+  },
+  "v.t_eyebrow": {
+    "en": "Before you order",
+    "ar": "قبل ما تطلبي"
+  },
+  "v.t_title": {
+    "en": "Simple to trust.",
+    "ar": "سهل تثقي فيه."
+  },
+  "v.t_origin_t": {
+    "en": "Formulated in the UK",
+    "ar": "تركيبة من المملكة المتحدة"
+  },
+  "v.t_origin_b": {
+    "en": "Made in Jordan under licence from Amka UK.",
+    "ar": "مصنوعة بالأردن بترخيص من Amka UK."
+  },
+  "v.who_mask": {
+    "en": "For fine, curly or very damaged hair",
+    "ar": "للشعرة الرفيعة، وللكيرلي، وللشعر المتضرر كثير"
+  },
+  "v.who_leavein": {
+    "en": "In every routine",
+    "ar": "بكل روتين"
+  },
+  "v.who_hijabi": {
+    "en": "When you wear hijab",
+    "ar": "إذا بتلبسي حجاب"
+  },
+  "v.who_tonic": {
+    "en": "Add it if you'd like",
+    "ar": "ضيفيه إذا حابّة"
+  },
+  "v.jod": {
+    "en": "JOD",
+    "ar": "دينار"
   }
 }

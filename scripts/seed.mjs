@@ -73,24 +73,45 @@ for (const t of ['S', 'W', 'C']) {
     }
   }
 }
+// The routine around the named bottles (see migrations/007_routine_and_prices.sql)
+products.push(
+  { sku: 'MK-01', kind: 'mask', name_en: 'Hair Mask', name_ar: 'ماسك الشعر', size_ml: 250 },
+  { sku: 'LI-01', kind: 'leave_in', name_en: 'Leave-in', name_ar: 'ليف إن', size_ml: 150 },
+  { sku: 'HJ-01', kind: 'other', name_en: 'Hijabi Spray', name_ar: 'سبراي المحجبات', size_ml: 150 },
+  { sku: 'GT-01', kind: 'serum', name_en: 'Growth Tonic', name_ar: 'تونك النمو', size_ml: 100 },
+);
+rules.push(
+  { kind: 'leave_in', pattern: '* * * *', sku: 'LI-01', priority: 10 },
+  { kind: 'hijabi', pattern: '?1 * * *', sku: 'HJ-01', priority: 10 },
+  { kind: 'mask', pattern: '* ?1 * *', sku: 'MK-01', priority: 10 },
+  { kind: 'mask', pattern: '* C? * *', sku: 'MK-01', priority: 10 },
+  { kind: 'mask', pattern: '* * * D2', sku: 'MK-01', priority: 10 },
+);
+// Prices in JOD
+const PRICE = { shampoo: 23, conditioner: 23, mask: 26, leave_in: 17, other: 17, serum: 29 };
+const IMAGE = { shampoo: '/images/bottle-shampoo.webp', conditioner: '/images/product-conditioner.webp' };
 let pCount = 0;
 for (const p of products) {
   const r = await db.query(
-    `INSERT INTO products (sku, kind, name_en, name_ar, size_ml, price_jod, image_url) VALUES ($1,$2,$3,$4,$5,24,$6)
+    `INSERT INTO products (sku, kind, name_en, name_ar, size_ml, price_jod, image_url) VALUES ($1,$2,$3,$4,$5,$6,$7)
      ON CONFLICT (sku) DO NOTHING`,
-    [p.sku, p.kind, p.name_en, p.name_ar, p.size_ml, p.kind === 'shampoo' ? '/images/bottle-shampoo.webp' : '/images/product-conditioner.webp'],
+    [p.sku, p.kind, p.name_en, p.name_ar, p.size_ml, PRICE[p.kind], IMAGE[p.kind] ?? null],
   );
   pCount += r.rowCount;
 }
 console.log(`Products: ${pCount} inserted.`);
 
-const { rows: existingRules } = await db.query('SELECT count(*)::int AS n FROM id_mappings');
-if (existingRules[0].n === 0) {
-  for (const r of rules) {
-    await db.query('INSERT INTO id_mappings (product_kind, pattern, sku, priority) VALUES ($1,$2,$3,$4)', [r.kind, r.pattern, r.sku, r.priority]);
-  }
-  console.log(`Mapping rules: ${rules.length} inserted.`);
-} else console.log('Mapping rules: kept existing.');
+// Add any rule that is missing; never touch rules the team has edited in the admin.
+let rCount = 0;
+for (const r of rules) {
+  const res = await db.query(
+    `INSERT INTO id_mappings (product_kind, pattern, sku, priority)
+     SELECT $1,$2,$3,$4 WHERE NOT EXISTS (SELECT 1 FROM id_mappings WHERE product_kind = $1 AND pattern = $2)`,
+    [r.kind, r.pattern, r.sku, r.priority],
+  );
+  rCount += res.rowCount;
+}
+console.log(`Mapping rules: ${rCount} added.`);
 
 // ── SEO defaults ──────────────────────────────────────────
 const seo = [

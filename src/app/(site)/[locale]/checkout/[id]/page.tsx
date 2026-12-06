@@ -19,7 +19,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
     getContent(locale),
     getSettings(),
     q<{ sku: string; kind: string; name_en: string; name_ar: string; price_jod: string }>(
-      'SELECT sku, kind, name_en, name_ar, price_jod FROM products WHERE active AND sku = ANY($1::text[]) ORDER BY kind DESC',
+      `SELECT sku, kind, name_en, name_ar, price_jod FROM products WHERE active AND sku = ANY($1::text[]) ORDER BY array_position(ARRAY['shampoo','conditioner','mask','leave_in','other','serum'], kind)`,
       [s.recommended_skus],
     ),
     one<{ name: string | null; phone: string | null }>('SELECT name, phone FROM customers WHERE id = $1', [s.customer_id]),

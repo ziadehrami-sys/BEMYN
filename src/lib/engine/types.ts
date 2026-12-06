@@ -8,7 +8,7 @@ export const DIMS: Dim[] = ['scalp', 'hijab', 'texture', 'thickness', 'porosity'
 /** Classes per dimension, in the order they appear in the Hair ID code. */
 export const DIM_CLASSES: Record<Dim, string[]> = {
   scalp: ['O', 'B', 'D'], // Oily · Balanced · Dry
-  hijab: ['1', '0'], // 1 = covers hair (incl. "sometimes"), 0 = does not
+  hijab: ['1', '0'], // 1 = wears hijab, 0 = does not
   texture: ['S', 'W', 'C'], // Straight · Wavy · Curly (coily is folded into C)
   thickness: ['1', '2', '3'], // Fine · Medium · Thick
   porosity: ['1', '2'], // Low–medium · Medium–high

@@ -47,11 +47,14 @@ function Photo({
   );
 }
 
-const SLIDES = [
-  { name: 'hero-duo', mobile: 'portrait-hijab' },
-  { name: 'wavy-wide', mobile: 'portrait-waves' },
-  { name: 'macro-2', mobile: 'macro-1' },
-  { name: 'range-lineup', mobile: 'range-lineup' },
+// Every woman is different: illustrative Hair IDs, never a diagnosis of the person shown.
+const FACES = [
+  { src: 'red-curls-p', code: 'B C3 P2 D1' },
+  { src: 'amira-p', code: 'O1 W2 P2 D0' },
+  { src: 'waves-light-p', code: 'D W1 P1 D2' },
+  { src: 'portrait-straight-800', code: 'O S2 P2 D0' },
+  { src: 'hijab-light-p', code: 'B1 S1 P1 D1' },
+  { src: 'yasmeen-p', code: 'D W3 P2 D1' },
 ];
 
 const LAB_DIMS: { dim: Dim; options: string[] }[] = [
@@ -64,14 +67,22 @@ const LAB_DIMS: { dim: Dim; options: string[] }[] = [
 ];
 
 // Pin positions (percent) on the collection photograph.
-const PRODUCTS: { key: string; named: boolean; x: number; y: number }[] = [
-  { key: 'shampoo', named: true, x: 20.5, y: 27 },
-  { key: 'conditioner', named: true, x: 37, y: 27 },
-  { key: 'mask', named: false, x: 56, y: 64 },
-  { key: 'leavein', named: false, x: 60.7, y: 22 },
-  { key: 'hijabi', named: false, x: 73.3, y: 22 },
-  { key: 'tonic', named: false, x: 85.7, y: 30 },
+// Prices in JOD, as in the products table (migrations/007_routine_and_prices.sql).
+const PRODUCTS: { key: string; named: boolean; price: number; x: number; y: number }[] = [
+  { key: 'shampoo', named: true, price: 23, x: 20.5, y: 27 },
+  { key: 'conditioner', named: true, price: 23, x: 37, y: 27 },
+  { key: 'mask', named: false, price: 26, x: 56, y: 64 },
+  { key: 'leavein', named: false, price: 17, x: 60.7, y: 22 },
+  { key: 'hijabi', named: false, price: 17, x: 73.3, y: 22 },
+  { key: 'tonic', named: false, price: 29, x: 85.7, y: 30 },
 ];
+
+const TRUST_ICONS: Record<number, string> = {
+  1: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
+  2: 'M8 5v14M16 5v14',
+  3: 'M3 7h18v10H3zM3 11h18M7 15h3',
+  4: 'M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2',
+};
 
 const SCIENCE_DIMS: Dim[] = ['scalp', 'hijab', 'texture', 'thickness', 'porosity', 'damage'];
 
@@ -80,7 +91,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getContent(locale);
   const ar = locale === 'ar';
   const L = ar ? 'ar' : 'en';
-  const slideLabels = t['lab.slides'].split('|');
   const dimLabel = (d: Dim) => (d === 'hijab' ? t['lab.h_eyebrow'] : DIM_LABELS[d][L]);
   const loopItems = t['lab.p_loop'].split('|');
   const ingredients = (t['lab.s_ingredients'] || '').split('\n').filter((x) => x.includes('—'));
@@ -97,63 +107,66 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           potentialAction: { '@type': 'Action', name: t['at.hero_cta'], target: `${siteUrl()}/${locale}/hair-id` },
         }}
       />
-      <div className="l-curtain" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-milk.png" alt="" width={154} height={64} />
-      </div>
-
-      {/* 1 · Campaign */}
-      <section className="l-hero" aria-labelledby="l-hero-title" data-scene="hero">
-        <div className="l-hero-media">
-          {SLIDES.map((s, i) => (
-            <div className={`l-slide${i === 0 ? ' on' : ''}`} key={s.name} data-slide={i}>
-              <Photo name={s.name} mobile={s.mobile} alt={slideLabels[i] ?? ''} priority={i === 0} />
-            </div>
-          ))}
+      {/* 1 · Hero: one photograph, two textures, equal. The hair moves; she does not. */}
+      <section className="v-hero" aria-labelledby="v-hero-title" data-scene="hero">
+        <div className="v-hero-media" data-breeze>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/campaign/hero-identity-l.webp"
+            srcSet="/campaign/hero-identity-800.webp 800w, /campaign/hero-identity-l.webp 1672w"
+            sizes="(max-width: 760px) 135vw, 76vw"
+            width={1672}
+            height={941}
+            alt={t['v.hero_alt']}
+            fetchPriority="high"
+            decoding="async"
+          />
+          <canvas aria-hidden="true" />
         </div>
-        <div className="l-hero-shade" aria-hidden="true" />
-        <div className="l-hero-copy">
-          <span className="l-eyebrow">{t['lab.hero_eyebrow']}</span>
-          <h1 id="l-hero-title">
-            <span className="l-line">{t['lab.hero_l1']}</span>
-            <span className="l-line l-line--em">{t['lab.hero_l2']}</span>
+        <div className="v-hero-copy">
+          <span className="l-eyebrow l-eyebrow--dark" data-enter>
+            {t['v.hero_eyebrow']}
+          </span>
+          <h1 id="v-hero-title">
+            <span className="v-line" data-enter>
+              {t['v.hero_l1']}
+            </span>
+            <span className="v-line v-line--em" data-enter>
+              {t['v.hero_l2']}
+            </span>
           </h1>
-          <p>{t['lab.hero_body']}</p>
-          <div className="l-actions">
-            <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
-              {t['at.hero_cta']} <span aria-hidden="true">↗</span>
+          <p className="v-hero-body" data-enter>
+            {t['v.hero_body']}
+          </p>
+          <div className="v-hero-act" data-enter>
+            <Link className="l-btn l-btn--plum" href={`/${locale}/hair-id`}>
+              {t['at.hero_cta']} <span aria-hidden="true">{ar ? '↖' : '↗'}</span>
             </Link>
-            <a className="l-link l-link--light" href="#collection">
-              {t['lab.hero_cta2']}
-            </a>
+            <small>{t['v.hero_note']}</small>
           </div>
-        </div>
-        <div className="l-hero-foot">
-          <ol className="l-dots" aria-label={t['lab.hero_eyebrow']}>
-            {slideLabels.map((label, i) => (
-              <li key={label}>
-                <button type="button" data-goto={i} aria-label={label} aria-current={i === 0 ? 'true' : undefined}>
-                  <i>
-                    <b />
-                  </i>
-                  <span>{label}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <a className="l-scroll" href="#manifesto">
-            {t['lab.scroll']} <span aria-hidden="true">↓</span>
-          </a>
         </div>
       </section>
 
-      {/* 2 · The problem (Brand Bible: the Trade-Off Loop) */}
-      <section className="l-problem" id="manifesto" aria-labelledby="l-problem-title" data-scene="problem">
+      {/* 2 · The problem, in the Brand Bible's words */}
+      <section className="v-shelf" id="manifesto" aria-labelledby="v-shelf-title" data-scene="problem">
+        <div className="l-wrap v-shelf-grid">
+          <Photo name="for-everyone" className="v-shelf-photo" alt={t['v.ps_alt']} sizes="(max-width: 860px) 100vw, 55vw" />
+          <div className="v-shelf-copy" data-reveal>
+            <span className="l-eyebrow l-eyebrow--dark">{t['v.ps_eyebrow']}</span>
+            <h2 id="v-shelf-title">
+              <span>{t['v.ps_title1']}</span> <em>{t['v.ps_title2']}</em>
+            </h2>
+            <p>{t['v.ps_body']}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="l-problem" aria-labelledby="l-problem-title">
         <div className="l-wrap l-problem-grid">
           <div className="l-problem-copy">
             <span className="l-eyebrow l-eyebrow--dark">{t['lab.p_eyebrow']}</span>
             <h2 id="l-problem-title">{t['lab.p_title']}</h2>
-            <p>{t['lab.p_body']}</p>
+            <p>{t['v.pl_body']}</p>
           </div>
           <div className="l-loop" aria-hidden="true">
             <svg className="l-loop-ring" viewBox="0 0 400 400">
@@ -169,12 +182,33 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </ol>
           </div>
         </div>
+        <div className="l-wrap v-cost">
+          <h3 data-reveal>{t['v.pc_title']}</h3>
+          <ol>
+            {[1, 2, 3].map((n) => (
+              <li key={n} data-reveal style={{ transitionDelay: `${(n - 1) * 110}ms` }}>
+                <b>{t[`v.pc${n}_t`]}</b>
+                <span>{t[`v.pc${n}_b`]}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="v-cost-end" data-reveal>
+            {t['v.pc_end']}
+          </p>
+          <p className="v-stat" data-reveal>
+            <b dir="ltr">{t['v.stat_n']}</b>
+            <span>
+              {t['v.stat']}
+              <small>{t['v.stat_src']}</small>
+            </span>
+          </p>
+        </div>
         <div className="l-wrap l-belief">
           <p className="l-belief-title" data-reveal>
-            <span>{t['lab.p_belief1']}</span> <em>{t['lab.p_belief2']}</em>
+            <span>{t['v.pt_title1']}</span> <em>{t['v.pt_title2']}</em>
           </p>
           <p className="l-belief-body" data-reveal>
-            {t['lab.p_belief_body']}
+            {t['v.pt_body']}
           </p>
         </div>
         <div className="l-wrap">
@@ -187,6 +221,28 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             ))}
           </dl>
         </div>
+      </section>
+
+      {/* 2b · Every woman is different */}
+      <section className="v-faces" aria-labelledby="v-faces-title">
+        <div className="l-wrap">
+          <div className="v-faces-head" data-reveal>
+            <span className="l-eyebrow l-eyebrow--dark">{t['v.g_eyebrow']}</span>
+            <h2 id="v-faces-title">{t['v.g_title']}</h2>
+            <p>{t['v.g_body']}</p>
+          </div>
+        </div>
+        <ul className="v-faces-row">
+          {FACES.map((f, i) => (
+            <li key={f.src} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/campaign/${f.src}.webp`} alt="" width={640} height={800} loading="lazy" decoding="async" />
+              <span dir="ltr" aria-hidden="true">
+                {f.code}
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* 3 · Hair Identity Lab (the Brand Bible DNA) */}
@@ -302,7 +358,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* 6 · Hijab */}
       <section className="l-hijab" aria-labelledby="l-hijab-title" data-scene="hijab">
-        <Photo name="portrait-hijab-sofa" className="l-hijab-photo" alt={t['lab.h_eyebrow']} sizes="(max-width: 860px) 100vw, 50vw" />
+        <Photo name="hijab-vanity" className="l-hijab-photo" alt={t['lab.h_eyebrow']} sizes="(max-width: 860px) 100vw, 50vw" />
         <div className="l-hijab-copy">
           <span className="l-eyebrow">{t['lab.h_eyebrow']}</span>
           <h2 id="l-hijab-title">{t['lab.h_title']}</h2>
@@ -427,8 +483,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="l-product-n">0{i + 1}</span>
               <h3>{t[`at.p_${p.key}`]}</h3>
               <p>{t[`at.p_${p.key}_d`]}</p>
-              {p.named && <span className="l-badge">{t['lab.c_named']}</span>}
-              {p.named && <span className="l-price">{t['at.from_price']}</span>}
+              <span className="l-badge">{p.named ? t['lab.c_named'] : t[`v.who_${p.key}`]}</span>
+              <span className="l-price">
+                <b dir="ltr">{p.price}</b> {t['v.jod']}
+              </span>
             </li>
           ))}
         </ul>
@@ -448,8 +506,32 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p>{t['lab.r_body']}</p>
           </div>
           <Photo name="leavein-ritual" className="l-ritual-a" alt={t['lab.r_title']} sizes="(max-width: 860px) 100vw, 40vw" />
-          <Photo name="macro-2" className="l-ritual-b" alt="" sizes="(max-width: 860px) 60vw, 26vw" />
+          <Photo name="shampoo-linen" className="l-ritual-b" alt="" sizes="(max-width: 860px) 60vw, 26vw" />
           <Photo name="leavein-tonic" className="l-ritual-c" alt="" sizes="(max-width: 860px) 60vw, 22vw" />
+        </div>
+      </section>
+
+      {/* 9b · Trust: facts only */}
+      <section className="v-trust" aria-labelledby="v-trust-title">
+        <div className="l-wrap">
+          <span className="l-eyebrow l-eyebrow--dark">{t['v.t_eyebrow']}</span>
+          <h2 id="v-trust-title">{t['v.t_title']}</h2>
+          <ul className="v-trust-list">
+            <li data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" /></svg>
+              <b>{t['v.t_origin_t']}</b>
+              <span>{t['v.t_origin_b']}</span>
+            </li>
+            {[3, 1, 2, 4].map((n, i) => (
+              <li key={n} data-reveal style={{ transitionDelay: `${(i + 1) * 80}ms` }}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={TRUST_ICONS[n]} />
+                </svg>
+                <b>{t[`home.promise_${n}_title`]}</b>
+                <span>{t[`home.promise_${n}_body`]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

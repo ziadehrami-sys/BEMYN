@@ -33,7 +33,7 @@ check('parse D0', parseHairId('B W3 P2 D0')?.damage === '0');
 // 2. Hijab answer alone clears the threshold
 {
   const q = questions.find((x) => x.id === 'hijab_cover')!;
-  for (const opt of ['daily', 'sometimes', 'no']) {
+  for (const opt of ['daily', 'no']) {
     const s = computeState(answerToEvidence(q, opt));
     check(`hijab "${opt}" ≥ 0.95`, s.confidence.hijab >= 0.95, s.confidence.hijab.toFixed(3));
   }

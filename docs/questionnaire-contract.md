@@ -6,7 +6,7 @@ measure. This file records the decision system as it runs in production (bank sn
 equivalence is checked.
 
 Run `npx tsx scripts/test-questionnaire-equivalence.ts` after any change to
-`data/question-bank.json`. It must print *Questionnaire is equivalent to production.*
+`data/question-bank.json`. It must end with *Questionnaire is equivalent to production, plus the approved hijab change.*
 
 ## What decides the result
 
@@ -44,7 +44,7 @@ evidence notes shown on the result page, and nothing else.
 
 | Question | Dimension | Effort | Production wording | Version 2.0 wording | Option ids (unchanged) |
 |---|---|---|---|---|---|
-| `hijab_cover` | hijab | 4s · decisive | Do you wear hijab? | Do you wear hijab? | `daily` · `sometimes` · `no` |
+| `hijab_cover` (now yes/no, see Approved changes) | hijab | 4s · decisive | Do you wear hijab? | Do you wear hijab? | `daily` · `sometimes` · `no` |
 | `scalp_day_after` | scalp | 8s | Picture the day after you wash your hair. How does your scalp feel? | The day after washing, your scalp feels… | `tight` · `fresh` · `greasy` · `unsure` |
 | `scalp_greasy_when` | scalp | 6s | Be honest, no dry shampoo: when do your roots start to look greasy? | Without dry shampoo, when do your roots start to look greasy? | `same_day` · `day2` · `day3` · `rarely` |
 | `scalp_tissue_test` | scalp | 20s · test · decisive | Up for a quick test? The morning after washing, press a clean tissue on the top of your scalp for five seconds. What do you see? | Optional quick check: the morning after washing, press a tissue on your scalp for 5 seconds. What do you see? | `oil_marks` · `faint` · `nothing_tight` · `later` |
@@ -76,6 +76,27 @@ What changed and why:
   for word.
 - Visual answer cards (simple line drawings) for texture, strand shape, the thread
   comparison, the water spray and the ends. Presentation only; the option ids are the same.
+
+## Approved changes (founder, 2026-12-06)
+
+These change the contract on purpose. The test compares against
+`scripts/fixtures/question-bank.approved-2026-12-06.json` (production plus these changes)
+and separately proves that nothing else moved.
+
+1. **Hijab is yes or no.** `hijab_cover` now has two options, `daily` (label "Yes" / "آه")
+   and `no`. "Sometimes" is removed: anyone who wears hijab answers yes.
+   Likelihoods: yes → hijab 1: 0.98, hijab 0: 0.015 · no → hijab 1: 0.02, hijab 0: 0.985.
+   One answer settles the hijab reading at over 95%, as before. Customers who answer yes or no
+   get exactly the production Hair ID (tested on 1,000+ simulated customers).
+   Migration: `migrations/007_routine_and_prices.sql`.
+2. **The routine** (new `id_mappings` rules, one product per kind):
+   - Leave-in (`LI-01`) for every customer: `* * * *`
+   - Hijabi spray (`HJ-01`) when she wears hijab: `?1 * * *`
+   - Hair mask (`MK-01`) for fine hair `* ?1 * *`, curly hair `* C? * *` or high damage `* * * D2`
+   - Growth tonic (`GT-01`) has no rule; it is sold but never added automatically.
+   Tested on all 324 Hair IDs.
+3. **Prices (JOD):** shampoo 23 · conditioner 23 · hair mask 26 · leave-in 17 ·
+   hijabi spray 17 · growth tonic 29.
 
 ## Proposals for review (not implemented)
 

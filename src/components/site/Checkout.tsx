@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { realBottleHtml } from '@/lib/real-bottle';
+import { productArtHtml, realBottleHtml } from '@/lib/real-bottle';
 
 interface Props {
   sessionId: string;
@@ -75,12 +75,12 @@ export default function Checkout(p: Props) {
                     className="c-bottle"
                     aria-hidden="true"
                     dangerouslySetInnerHTML={{
-                      __html: realBottleHtml({ level: 1, name: p.bottleName, code, product: x.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO' }),
+                      __html: productArtHtml(x, { level: 1, name: p.bottleName, code }),
                     }}
                   />
                   <span className="c-item-copy">
                     <b>{x.name}</b>
-                    {p.bottleName && (
+                    {p.bottleName && (x.kind === 'shampoo' || x.kind === 'conditioner') && (
                       <small>
                         {t['result.for']} {p.bottleName}
                       </small>

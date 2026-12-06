@@ -6,7 +6,8 @@
 // adaptive engine can produce.
 
 import current from '../data/question-bank.json';
-import original from './fixtures/question-bank.production-2026-12-04.json';
+import original from './fixtures/question-bank.approved-2026-12-06.json';
+import production from './fixtures/question-bank.production-2026-12-04.json';
 import { answerToEvidence, computeState, hairIdFromBest, isComplete, selectNextQuestion, STAGES } from '../src/lib/engine/engine';
 import { AnswerRecord, Evidence, Question } from '../src/lib/engine/types';
 import { patternMatches } from '../src/lib/mapping-pure';
@@ -17,6 +18,9 @@ const check = (name: string, ok: boolean, info = '') => {
   if (!ok) failures++;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`);
 };
+
+// Baseline: the production bank plus the changes the founder approved on 2026-12-06
+// (hijab is yes or no). Everything else must match production exactly.
 
 // 1. Contract fields
 const A = original as unknown as Bank;
@@ -48,6 +52,13 @@ for (const t of ['S', 'W', 'C'])
   for (const p of ['1', '2'])
     for (const w of ['L', 'R'])
       rules.push({ kind: 'conditioner', pattern: `* ${t}${w === 'L' ? '1' : '?'} P${p} *`, sku: `CO-${t}${p}-${w}`, priority: w === 'L' ? 20 : 10 });
+rules.push(
+  { kind: 'leave_in', pattern: '* * * *', sku: 'LI-01', priority: 10 },
+  { kind: 'hijabi', pattern: '?1 * * *', sku: 'HJ-01', priority: 10 },
+  { kind: 'mask', pattern: '* ?1 * *', sku: 'MK-01', priority: 10 },
+  { kind: 'mask', pattern: '* C? * *', sku: 'MK-01', priority: 10 },
+  { kind: 'mask', pattern: '* * * D2', sku: 'MK-01', priority: 10 },
+);
 rules.sort((a, b) => b.priority - a.priority);
 const skus = (id: string) => {
   const chosen = new Map<string, string>();
@@ -126,5 +137,32 @@ for (let n = 0; n < M; n++) {
 }
 check(`${M} customers who change answers with Back reach the same result as answering once`, backOk === M, `${backOk}/${M}`);
 
-console.log(failures ? `\n${failures} check(s) failed.` : '\nQuestionnaire is equivalent to production.');
+// 5. The approved hijab change: only customers who would have said "sometimes" can differ.
+{
+  let ok = 0, total = 0;
+  for (let n = 0; n < 1500; n++) {
+    const answers: Record<string, string> = {};
+    for (const q of production as unknown as Bank) answers[q.id] = q.options[Math.floor(rnd() * q.options.length)].id;
+    if (answers.hijab_cover === 'sometimes') continue;
+    total++;
+    if (run(production as unknown as Bank, answers).id === run(B, answers).id) ok++;
+  }
+  check('customers answering yes or no to hijab get the same Hair ID as in production', ok === total, `${ok}/${total}`);
+  const yes = run(B, { ...Object.fromEntries(B.map((q) => [q.id, q.options[0].id])), hijab_cover: 'daily' }).id;
+  check('"Yes" to hijab gives a hijab Hair ID', /^[OBD]1 /.test(yes), yes);
+}
+
+// 6. The routine for every one of the 324 Hair IDs
+{
+  let bad = 0;
+  for (const s of 'OBD') for (const h of ['1', '']) for (const t of 'SWC') for (const th of '123') for (const p of '12') for (const d of '012') {
+    const id = `${s}${h} ${t}${th} P${p} D${d}`;
+    const got = skus(id).split('+');
+    const wantMask = th === '1' || t === 'C' || d === '2';
+    if (!got.includes('LI-01') || got.includes('HJ-01') !== (h === '1') || got.includes('MK-01') !== wantMask || got.length !== 3 + (h ? 1 : 0) + (wantMask ? 1 : 0)) bad++;
+  }
+  check('routine: leave-in for all, hijabi spray with hijab, mask for fine, curly or high damage (324 Hair IDs)', bad === 0, `${324 - bad}/324`);
+}
+
+console.log(failures ? `\n${failures} check(s) failed.` : '\nQuestionnaire is equivalent to production, plus the approved hijab change.');
 process.exit(failures ? 1 : 0);

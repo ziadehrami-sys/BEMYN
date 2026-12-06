@@ -34,7 +34,11 @@ export function realBottleHtml(b: RealBottle): string {
 export function setRealBottle(root: Element | null, b: Partial<RealBottle>): void {
   const el = (root?.matches?.('[data-rb]') ? root : root?.querySelector('[data-rb]')) as HTMLElement | null;
   if (!el) return;
-  if (b.level !== undefined) el.style.setProperty('--lv', Math.max(0, Math.min(1, b.level)).toFixed(4));
+  if (b.level !== undefined) {
+    el.style.setProperty('--lv', Math.max(0, Math.min(1, b.level)).toFixed(4));
+    // A single light pass across the bottle when it is full; going back un-fills it.
+    el.classList.toggle('rb--full', b.level >= 0.999);
+  }
   if (b.name !== undefined) {
     const n = el.querySelector('[data-rb-name]') as HTMLElement;
     const name = b.name.trim();
@@ -44,4 +48,17 @@ export function setRealBottle(root: Element | null, b: Partial<RealBottle>): voi
   }
   if (b.code !== undefined) (el.querySelector('[data-rb-code]') as HTMLElement).textContent = b.code;
   if (b.product !== undefined) (el.querySelector('[data-rb-product]') as HTMLElement).textContent = b.product.toUpperCase();
+}
+
+const ROUTINE_PHOTO: Record<string, string> = { MK: 'mask', LI: 'leavein', HJ: 'hijabi', GT: 'tonic' };
+
+/**
+ * Picture for any product in her routine. The two named products (shampoo, conditioner)
+ * get the real bottle with her name; the rest of the routine is shown as photographed.
+ */
+export function productArtHtml(p: { sku: string; kind: string }, o: Omit<RealBottle, 'product'>): string {
+  if (p.kind === 'shampoo' || p.kind === 'conditioner') return realBottleHtml({ ...o, product: p.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO' });
+  const file = ROUTINE_PHOTO[p.sku.slice(0, 2)];
+  if (!file) return '';
+  return `<img class="rp-photo" src="${o.base ?? '/images/'}routine-${file}.webp" alt="" loading="lazy" decoding="async" width="480" height="640">`;
 }

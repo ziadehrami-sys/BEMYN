@@ -5,6 +5,7 @@
 
 import { DNA_DEFAULT, dnaCode, dnaTarget, lerpParams, paintDna, type DnaParams, type DnaSketch } from '@/lib/dna';
 import { setRealBottle } from '@/lib/real-bottle';
+import { mountBreeze } from '@/lib/hero-breeze';
 
 export interface LabOptions {
   locale: 'en' | 'ar';
@@ -28,18 +29,17 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
   } catch {
     /* storage unavailable */
   }
-  // ── Curtain: once per visit, never blocks ─────────────────────────
-  try {
-    if (sessionStorage.getItem('bemyn-curtain')) root.classList.add('no-curtain');
-    sessionStorage.setItem('bemyn-curtain', '1');
-  } catch {
-    root.classList.add('no-curtain');
-  }
 
   const header = document.querySelector('.a-header') as HTMLElement | null;
-  const hero = $<HTMLElement>('.l-hero');
+  const hero = $<HTMLElement>('.v-hero');
   const sticky = $<HTMLElement>('[data-sticky]');
   const footer = document.querySelector('.a-footer') as HTMLElement | null;
+
+  // ── Hero: a breeze through the hair (WebGL displacement, still photo underneath) ──
+  const breeze = $<HTMLElement>('[data-breeze]');
+  const bImg = breeze?.querySelector('img');
+  const bCanvas = breeze?.querySelector('canvas');
+  if (bImg && bCanvas) cleanups.push(mountBreeze(bCanvas, bImg, '/campaign/hero-field.webp', { size: [1672, 941] }));
 
   // ── Hero slideshow ───────────────────────────────────────────────
   const slides = $$<HTMLElement>('.l-slide');
@@ -89,6 +89,24 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
   // ── Hair Identity Lab: the Bible DNA ─────────────────────────────
   const sketch: DnaSketch = { ...DNA_DEFAULT };
   const dnaSvgEl = $<SVGSVGElement>('[data-dna] svg');
+  // A resting pointer opens the helix slightly where it is (fine pointers only).
+  let nearX = -1;
+  let lastNear = 0.5;
+  let nearK = 0;
+  if (dnaSvgEl && window.matchMedia('(pointer: fine)').matches) {
+    const band = dnaSvgEl.closest('.l-dna-band') ?? dnaSvgEl;
+    const onMove = (e: Event) => {
+      const r = dnaSvgEl.getBoundingClientRect();
+      nearX = lastNear = clamp(((e as PointerEvent).clientX - r.left) / Math.max(1, r.width));
+    };
+    const onLeave = () => (nearX = -1);
+    band.addEventListener('pointermove', onMove, { passive: true });
+    band.addEventListener('pointerleave', onLeave);
+    cleanups.push(() => {
+      band.removeEventListener('pointermove', onMove);
+      band.removeEventListener('pointerleave', onLeave);
+    });
+  }
   const patternSvg = $<SVGSVGElement>('.l-fx-pattern svg');
   let params: DnaParams = dnaTarget(sketch);
   let pulse = 0;
@@ -234,13 +252,11 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
       scrollDirty = false;
       const y = window.scrollY;
       const vh = window.innerHeight;
-      if (header && hero) header.classList.toggle('is-over', y < hero.offsetHeight - 90);
       if (sticky) {
         const pastHero = hero ? y > hero.offsetHeight * 0.8 : y > 400;
         const nearEnd = footer ? footer.getBoundingClientRect().top < vh - 40 : false;
         sticky.classList.toggle('show', pastHero && !nearEnd);
       }
-      if (hero && !reduce) hero.style.setProperty('--hero-p', clamp(y / Math.max(1, hero.offsetHeight)).toFixed(3));
       fxTarget = fxProgress();
     }
     if (!reduce) {
@@ -249,7 +265,8 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
         params = lerpParams(params, dnaTarget(sketch, now), 1 - Math.pow(0.0025, dt / 1000));
         phase += dt * (0.00045 + pulse * 0.0025);
         pulse = Math.max(0, pulse - dt / 1400);
-        if (labVisible && dnaSvgEl) paintDna(dnaSvgEl, params, phase, pulse, now);
+        nearK += ((nearX >= 0 ? 1 : 0) - nearK) * (1 - Math.pow(0.02, dt / 1000));
+        if (labVisible && dnaSvgEl) paintDna(dnaSvgEl, params, phase, pulse, now, nearX >= 0 ? nearX : lastNear, nearK);
         if (fxVisible && patternSvg) paintDna(patternSvg, params, phase * 0.6, 0, now);
       }
       // Fill: ease towards the scroll position for a smooth, continuous pour.

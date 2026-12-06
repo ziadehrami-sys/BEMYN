@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ShareCard from '@/components/site/ShareCard';
-import { realBottleHtml } from '@/lib/real-bottle';
+import { productArtHtml, realBottleHtml } from '@/lib/real-bottle';
 import { getContent } from '@/lib/content';
 import { one, q } from '@/lib/db';
 import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
@@ -64,7 +64,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
 
   const [products, customer] = await Promise.all([
     q<{ sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; price_jod: string; image_url: string | null }>(
-      'SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod, image_url FROM products WHERE sku = ANY($1::text[]) AND active ORDER BY kind DESC',
+      `SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod, image_url FROM products WHERE sku = ANY($1::text[]) AND active ORDER BY array_position(ARRAY['shampoo','conditioner','mask','leave_in','other','serum'], kind)`,
       [s.recommended_skus],
     ),
     one<{ referral_code: string | null }>('SELECT referral_code FROM customers WHERE id = $1', [s.customer_id]),
@@ -204,7 +204,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
                   className="r-product-bottle"
                   aria-hidden="true"
                   dangerouslySetInnerHTML={{
-                    __html: realBottleHtml({ level: 1, name, code, product: p.kind === 'conditioner' ? 'CONDITIONER' : 'SHAMPOO' }),
+                    __html: productArtHtml(p, { level: 1, name, code }),
                   }}
                 />
                 <div className="r-product-copy">
@@ -213,7 +213,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
                   </span>
                   <h3>{ar ? p.name_ar : p.name_en}</h3>
                   {(ar ? p.description_ar : p.description_en) && <p>{ar ? p.description_ar : p.description_en}</p>}
-                  {name && (
+                  {name && (p.kind === 'shampoo' || p.kind === 'conditioner') && (
                     <p className="r-made">
                       {t['result.for']} <b>{name}</b>
                     </p>

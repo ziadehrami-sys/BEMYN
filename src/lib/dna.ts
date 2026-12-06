@@ -58,10 +58,14 @@ interface Rung {
   r2: number;
   op: number;
   dash: string;
+  /** depth: dots on the far side of the helix are fainter */
+  o1?: number;
+  o2?: number;
 }
 
 /** Geometry for one frame. `pulse` (0..1) adds a travelling swell after a change. */
-export function dnaRungs(p: DnaParams, phase: number, pulse = 0, time = 0): Rung[] {
+/** `near` (0..1, or -1 for none) is where a pointer rests: the helix opens a little there. */
+export function dnaRungs(p: DnaParams, phase: number, pulse = 0, time = 0, near = -1, nearK = 0): Rung[] {
   const out: Rung[] = [];
   const amp = 104;
   // Scalp: an oily scalp shows full, glossy dots; a dry one smaller, matte dots.
@@ -73,7 +77,8 @@ export function dnaRungs(p: DnaParams, phase: number, pulse = 0, time = 0): Rung
     const u = i / (N - 1);
     const x = 30 + u * (VB_W - 60);
     const th = u * p.turns * Math.PI * 2 + phase;
-    const swell = 1 + pulse * 0.28 * Math.sin(u * 9 - time * 0.012);
+    const lift = near >= 0 ? nearK * 0.16 * Math.exp(-(((u - near) / 0.11) ** 2)) : 0;
+    const swell = 1 + pulse * 0.28 * Math.sin(u * 9 - time * 0.012) + lift;
     const s = Math.sin(th) * amp * swell;
     const front = (1 + Math.cos(th)) / 2;
     let y1 = MID - s;
@@ -90,7 +95,9 @@ export function dnaRungs(p: DnaParams, phase: number, pulse = 0, time = 0): Rung
       op = 1 - 0.65 * k;
     }
     const gap = p.open * 7;
-    out.push({ x, y1, y2, r1, r2, op, dash: gap > 0.4 ? `2.5 ${gap.toFixed(1)}` : 'none' });
+    const o1 = 0.42 + 0.58 * front;
+    const o2 = 0.42 + 0.58 * (1 - front);
+    out.push({ x, y1, y2, r1, r2, op, o1, o2, dash: gap > 0.4 ? `2.5 ${gap.toFixed(1)}` : 'none' });
   }
   return out;
 }
@@ -102,7 +109,7 @@ export function dnaSvg(p: DnaParams, opts: { phase?: number; lit?: number; label
   const g = rungs
     .map((r, i) => {
       const on = i / (N - 1) <= lit + 1e-6;
-      return `<g class="dna-r${on ? '' : ' dim'}" style="opacity:${r.op.toFixed(2)}"><line x1="${r.x.toFixed(1)}" y1="${r.y1.toFixed(1)}" x2="${r.x.toFixed(1)}" y2="${r.y2.toFixed(1)}" stroke-width="${p.weight.toFixed(2)}" stroke-dasharray="${r.dash}"/><circle cx="${r.x.toFixed(1)}" cy="${r.y1.toFixed(1)}" r="${r.r1.toFixed(1)}" fill-opacity="${(0.5 + 0.5 * p.fill).toFixed(2)}"/><circle cx="${r.x.toFixed(1)}" cy="${r.y2.toFixed(1)}" r="${r.r2.toFixed(1)}" fill-opacity="${(0.5 + 0.5 * p.fill).toFixed(2)}"/></g>`;
+      return `<g class="dna-r${on ? '' : ' dim'}" style="opacity:${r.op.toFixed(2)}"><line x1="${r.x.toFixed(1)}" y1="${r.y1.toFixed(1)}" x2="${r.x.toFixed(1)}" y2="${r.y2.toFixed(1)}" stroke-width="${p.weight.toFixed(2)}" stroke-dasharray="${r.dash}"/><circle cx="${r.x.toFixed(1)}" cy="${r.y1.toFixed(1)}" r="${r.r1.toFixed(1)}" fill-opacity="${((0.5 + 0.5 * p.fill) * (r.o1 ?? 1)).toFixed(2)}"/><circle cx="${r.x.toFixed(1)}" cy="${r.y2.toFixed(1)}" r="${r.r2.toFixed(1)}" fill-opacity="${((0.5 + 0.5 * p.fill) * (r.o2 ?? 1)).toFixed(2)}"/></g>`;
     })
     .join('');
   return `<svg class="dna ${opts.cls ?? ''}" viewBox="0 0 ${VB_W} ${VB_H}" ${opts.label ? `role="img" aria-label="${opts.label}"` : 'aria-hidden="true"'} preserveAspectRatio="xMidYMid meet">
@@ -110,10 +117,10 @@ export function dnaSvg(p: DnaParams, opts: { phase?: number; lit?: number; label
 }
 
 /** Move an already-rendered DNA to a new frame without rebuilding it. */
-export function paintDna(svg: SVGSVGElement, p: DnaParams, phase: number, pulse = 0, time = 0): void {
-  const rungs = dnaRungs(p, phase, pulse, time);
+export function paintDna(svg: SVGSVGElement, p: DnaParams, phase: number, pulse = 0, time = 0, near = -1, nearK = 0): void {
+  const rungs = dnaRungs(p, phase, pulse, time, near, nearK);
   const groups = svg.querySelectorAll<SVGGElement>('.dna-r');
-  const fill = (0.5 + 0.5 * p.fill).toFixed(2);
+  const fill = 0.5 + 0.5 * p.fill;
   const sw = p.weight.toFixed(2);
   groups.forEach((g, i) => {
     const r = rungs[i];
@@ -128,10 +135,10 @@ export function paintDna(svg: SVGSVGElement, p: DnaParams, phase: number, pulse 
     line.setAttribute('stroke-dasharray', r.dash);
     c1.setAttribute('cy', r.y1.toFixed(1));
     c1.setAttribute('r', r.r1.toFixed(1));
-    c1.setAttribute('fill-opacity', fill);
+    c1.setAttribute('fill-opacity', (fill * (r.o1 ?? 1)).toFixed(2));
     c2.setAttribute('cy', r.y2.toFixed(1));
     c2.setAttribute('r', r.r2.toFixed(1));
-    c2.setAttribute('fill-opacity', fill);
+    c2.setAttribute('fill-opacity', (fill * (r.o2 ?? 1)).toFixed(2));
   });
   const veil = svg.querySelector('.dna-veil') as SVGPathElement | null;
   if (veil) veil.style.opacity = p.veil.toFixed(2);
