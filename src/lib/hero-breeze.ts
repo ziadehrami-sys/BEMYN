@@ -6,10 +6,13 @@
 //                            roots, rising to 1 at the ends)
 //                    green = distance along the hair from the crown (roots 0, ends 1)
 //   hero-flow.webp   red/green = the direction of the strands at that point
-// Each strand sways across its own direction, with waves travelling from the roots to the
-// ends; the straight side swings in long slow arcs, the curls bounce in small springy
-// steps. A gust envelope with unrelated periods means it never visibly loops. A moving
-// pointer adds a little wind in the direction it moves, eased in and out.
+// Wind, in layers, all weighted by the field so the roots, face, neck and top never move:
+//   sway    a 1-2 degree rotation around the crown (plus skewX on the straight side)
+//   ripple  fractal turbulence flowing with the wind (the GPU version of feTurbulence +
+//           feDisplacementMap), strongest at the ends
+//   flutter fast waves running from root to tip across each strand
+// Curls get the same wind, shorter and springier. Gusts with unrelated periods mean it never
+// visibly loops. A moving pointer adds wind in the direction it moves, eased in and out.
 // The still photograph stays underneath: without WebGL, with reduced motion, or on any
 // error, the page simply shows the photograph.
 
@@ -36,23 +39,47 @@ uniform vec2 size;
 uniform float t;
 uniform float gust;
 uniform vec2 wind;
+const vec2 PIVOT = vec2(1025.0, 300.0); // the crown, in photo pixels: the hair turns around it
+
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  f = f*f*(3.0 - 2.0*f);
+  float a = hash(i), b = hash(i + vec2(1.0, 0.0)), c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+// fractal turbulence, the shader equivalent of SVG feTurbulence
+float fbm(vec2 p){
+  return 0.6*vnoise(p) + 0.3*vnoise(p*2.1 + vec2(5.2, 1.3)) + 0.1*vnoise(p*4.3 + vec2(9.1, 3.7)) - 0.5;
+}
 void main(){
   vec2 uv = mix(rect.xy, rect.zw, v);
   vec4 f = texture2D(field, uv);
-  float w = f.r;
+  float w = f.r;                       // 0 at the roots, face, neck and top; 1 at the ends
   if (w < 0.002) { gl_FragColor = texture2D(img, uv); return; }
-  float dist = f.g;
+  float dist = f.g;                    // along the hair, crown 0 to tips 1
   vec2 tg = normalize(texture2D(flow, uv).rg * 2.0 - 1.0 + 1e-4);
   vec2 nm = vec2(-tg.y, tg.x);
-  float side = smoothstep(0.57, 0.66, uv.x);
-  float g = 0.82 + 0.18*sin(0.21*t) + 0.10*sin(0.47*t + 2.0);
-  // straight hair: waves run from the roots to the ends, plus a long slow swing
-  float ph = dist*9.0 - t*1.6 + 0.6*sin(t*0.31);
-  float a = 11.0*sin(ph)*pow(dist, 1.2) + 6.0*sin(t*0.55 + dist*2.0);
-  vec2 s = a*nm + 2.0*sin(ph*0.7)*tg;
-  // curls: a small springy bounce along and across the coil
-  vec2 c = 3.5*sin(t*2.1 + dist*14.0)*tg + 3.0*sin(t*1.6 + dist*10.0 + uv.x*8.0)*nm;
-  vec2 d = (mix(c, s, side) * g * (1.0 + gust) + wind * dist * 14.0) * w;
+  vec2 px = uv * size;
+  float side = smoothstep(0.57, 0.66, uv.x); // 1 = straight hair, 0 = curls
+  float g = (0.85 + 0.25*sin(0.9*t)*sin(0.37*t + 1.0)) * (1.0 + gust);
+  float tip = pow(dist, 1.5);
+
+  // sway: rotate up to ~2 degrees around the crown; roots carry no weight, so they stay locked
+  float th = radians(2.0) * (0.6*sin(1.3*t) + 0.4*sin(2.3*t + 1.0)) * g;
+  vec2 r = px - PIVOT;
+  vec2 rot = vec2(cos(th)*r.x - sin(th)*r.y, sin(th)*r.x + cos(th)*r.y) - r;
+  // skewX on the straight side, pivoting at the crown height
+  float skew = tan(radians(1.5)) * sin(1.7*t + 0.5) * g * (px.y - PIVOT.y);
+  // wind ripple: turbulence flowing with the wind, strongest at the ends
+  vec2 q = px / 150.0 - vec2(t*1.9, t*0.4);
+  vec2 rip = vec2(24.0*fbm(q), 13.0*fbm(q + vec2(17.3, 4.1))) * tip;
+  // flutter: fast waves running from root to tip, across each strand
+  vec2 flut = 7.0*sin(dist*11.0 - t*3.4) * tip * nm;
+
+  vec2 s = (rot + vec2(skew, 0.0) + rip + flut) * g;
+  vec2 c = rot*0.7 + rip*0.6 + 3.5*sin(t*3.3 + dist*15.0)*tg + vec2(0.0, 3.0*sin(t*2.6 + uv.x*9.0));
+  vec2 d = (mix(c * g, s, side) + wind * dist * 16.0) * w;
   gl_FragColor = texture2D(img, uv - d / size);
 }`;
 
