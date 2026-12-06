@@ -10,7 +10,7 @@ const Body = z.object({
   path: z.enum(['ai', 'quiz']),
   consentAnalysis: z.literal(true),
   consentTraining: z.boolean().default(false),
-  utm: z.record(z.string().max(200)).optional(),
+  utm: z.record(z.string(), z.string().max(200)).optional(),
 });
 
 export async function POST(req: Request) {

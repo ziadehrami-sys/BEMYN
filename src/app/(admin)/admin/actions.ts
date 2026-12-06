@@ -126,7 +126,7 @@ const OptionSchema = z.object({
   id: z.string().regex(/^[a-z0-9_]+$/),
   label_en: z.string().min(1),
   label_ar: z.string().min(1),
-  likelihoods: z.record(z.record(z.number().min(0).max(1))),
+  likelihoods: z.record(z.string(), z.record(z.string(), z.number().min(0).max(1))),
 });
 
 export async function saveQuestion(fd: FormData) {

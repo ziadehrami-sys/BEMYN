@@ -9,7 +9,7 @@ import { DIM_CLASSES, DIMS, Dim, Evidence } from '../engine/types';
 
 const DimOut = z
   .object({
-    distribution: z.record(z.number()),
+    distribution: z.record(z.string(), z.number()),
     quote: z.string().optional().nullable(),
     reason_en: z.string(),
     reason_ar: z.string().optional().nullable(),
