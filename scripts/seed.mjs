@@ -49,8 +49,8 @@ for (const s of ['O', 'B', 'D']) {
       products.push({
         sku,
         kind: 'shampoo',
-        name_en: `${scalpName[s][0]} Shampoo · ${h === 'H' ? 'Covered hair' : 'Open hair'} · ${care === 'R' ? 'Repair' : 'Daily'}`,
-        name_ar: `شامبو ${scalpName[s][1]} · ${h === 'H' ? 'للشعر المغطّى' : 'للشعر المكشوف'} · ${care === 'R' ? 'ترميم' : 'يومي'}`,
+        name_en: `${scalpName[s][0]} Shampoo · ${h === 'H' ? 'Hijab' : 'No hijab'} · ${care === 'R' ? 'Repair' : 'Daily'}`,
+        name_ar: `شامبو ${scalpName[s][1]} · ${h === 'H' ? 'للحجاب' : 'بدون حجاب'} · ${care === 'R' ? 'ترميم' : 'يومي'}`,
         size_ml: 295,
       });
       const token = h === 'H' ? `${s}1` : s;

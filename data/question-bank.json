@@ -49,10 +49,10 @@
  {
   "id": "scalp_day_after",
   "dimension": "scalp",
-  "prompt_en": "Picture the day after you wash your hair. How does your scalp feel?",
-  "prompt_ar": "تخيّلي تاني يوم بعد ما تغسلي شعرك. كيف بتحسّي فروتك؟",
-  "help_en": "Think of a normal day, not right after a treatment or an oil mask.",
-  "help_ar": "فكّري بيوم عادي، مش بعد علاج أو ماسك زيت.",
+  "prompt_en": "The day after washing, your scalp feels…",
+  "prompt_ar": "تاني يوم بعد الغسيل، فروتك…",
+  "help_en": "Think of a normal week, not right after an oil mask.",
+  "help_ar": "فكّري بأسبوع عادي، مش بعد ماسك زيت.",
   "effort_seconds": 8,
   "decisive": false,
   "is_microtest": false,
@@ -60,8 +60,8 @@
   "options": [
    {
     "id": "tight",
-    "label_en": "Tight or itchy, maybe a few small dry flakes",
-    "label_ar": "مشدودة أو بتحكّني، يمكن فيها قشرة ناشفة صغيرة",
+    "label_en": "Tight, itchy or a bit flaky",
+    "label_ar": "مشدودة، بتحكّ أو فيها قشرة خفيفة",
     "likelihoods": {
      "scalp": {
       "O": 0.03,
@@ -84,8 +84,8 @@
    },
    {
     "id": "greasy",
-    "label_en": "Already a little greasy at the roots",
-    "label_ar": "الجذور صارت دهنية شوي",
+    "label_en": "Already a little greasy",
+    "label_ar": "صارت دهنية شوي",
     "likelihoods": {
      "scalp": {
       "O": 0.8,
@@ -96,8 +96,8 @@
    },
    {
     "id": "unsure",
-    "label_en": "Honestly, I'm not sure",
-    "label_ar": "بصراحة، مش متأكدة",
+    "label_en": "Not sure",
+    "label_ar": "مش متأكدة",
     "likelihoods": {
      "scalp": {
       "O": 0.05,
@@ -111,8 +111,8 @@
  {
   "id": "scalp_greasy_when",
   "dimension": "scalp",
-  "prompt_en": "Be honest, no dry shampoo: when do your roots start to look greasy?",
-  "prompt_ar": "بصراحة، وبدون دراي شامبو: إمتى بتبلّش جذورك تبيّن دهنية؟",
+  "prompt_en": "Without dry shampoo, when do your roots start to look greasy?",
+  "prompt_ar": "بدون دراي شامبو، إمتى بتبلّش جذورك تبيّن دهنية؟",
   "effort_seconds": 6,
   "decisive": false,
   "is_microtest": false,
@@ -120,8 +120,8 @@
   "options": [
    {
     "id": "same_day",
-    "label_en": "The same day I wash",
-    "label_ar": "بنفس يوم الغسيل",
+    "label_en": "Same day",
+    "label_ar": "بنفس اليوم",
     "likelihoods": {
      "scalp": {
       "O": 0.55,
@@ -132,7 +132,7 @@
    },
    {
     "id": "day2",
-    "label_en": "On day two",
+    "label_en": "Day two",
     "label_ar": "تاني يوم",
     "likelihoods": {
      "scalp": {
@@ -145,7 +145,7 @@
    {
     "id": "day3",
     "label_en": "Day three or later",
-    "label_ar": "تالت يوم أو بعدها",
+    "label_ar": "تالت يوم أو بعد",
     "likelihoods": {
      "scalp": {
       "O": 0.08,
@@ -156,8 +156,8 @@
    },
    {
     "id": "rarely",
-    "label_en": "Rarely, it feels dry before it looks greasy",
-    "label_ar": "نادراً، بتنشف قبل ما تصير دهنية",
+    "label_en": "Rarely, it feels dry first",
+    "label_ar": "نادراً، بتنشف قبل",
     "likelihoods": {
      "scalp": {
       "O": 0.02,
@@ -171,10 +171,10 @@
  {
   "id": "scalp_tissue_test",
   "dimension": "scalp",
-  "prompt_en": "Up for a quick test? The morning after washing, press a clean tissue on the top of your scalp for five seconds. What do you see?",
-  "prompt_ar": "بدك نجرّب إشي سريع؟ الصبح بعد الغسيل، حطّي محرمة نظيفة على نص راسك خمس ثواني. شو بتشوفي؟",
-  "help_en": "It takes five seconds, and it tells us more than any guess.",
-  "help_ar": "خمس ثواني بس، وبتحكيلنا أكثر من أي تخمين.",
+  "prompt_en": "Optional quick check: the morning after washing, press a tissue on your scalp for 5 seconds. What do you see?",
+  "prompt_ar": "فحص سريع (اختياري): الصبح بعد الغسيل، حطّي محرمة على فروتك ٥ ثواني. شو بتشوفي؟",
+  "help_en": "Skip it if you can't try it now. It just helps us be sure.",
+  "help_ar": "تخطّيه إذا ما بتقدري تجربي هلّق. بس بيساعدنا نتأكد.",
   "effort_seconds": 20,
   "decisive": true,
   "is_microtest": true,
@@ -182,8 +182,8 @@
   "options": [
    {
     "id": "oil_marks",
-    "label_en": "Clear oil marks or see-through spots",
-    "label_ar": "آثار زيت واضحة أو بقع شفافة",
+    "label_en": "Clear oil marks",
+    "label_ar": "آثار زيت واضحة",
     "likelihoods": {
      "scalp": {
       "O": 0.85,
@@ -194,8 +194,8 @@
    },
    {
     "id": "faint",
-    "label_en": "A faint mark, or almost nothing",
-    "label_ar": "أثر خفيف أو تقريباً ولا إشي",
+    "label_en": "A faint mark, or nothing",
+    "label_ar": "أثر خفيف أو ولا إشي",
     "likelihoods": {
      "scalp": {
       "O": 0.12,
@@ -218,8 +218,8 @@
    },
    {
     "id": "later",
-    "label_en": "I'll skip this one",
-    "label_ar": "بتخطّى هاد",
+    "label_en": "Skip for now",
+    "label_ar": "بتخطّاه هلّق",
     "likelihoods": {
      "scalp": {
       "O": 0.1,
@@ -233,8 +233,8 @@
  {
   "id": "scalp_flakes",
   "dimension": "scalp",
-  "prompt_en": "And if you ever get flakes, what are they like?",
-  "prompt_ar": "وإذا بتطلعلك قشرة أحياناً، كيف شكلها؟",
+  "prompt_en": "If you ever get flakes, what are they like?",
+  "prompt_ar": "إذا بتطلعلك قشرة أحياناً، كيف شكلها؟",
   "effort_seconds": 6,
   "decisive": false,
   "is_microtest": false,
@@ -254,8 +254,8 @@
    },
    {
     "id": "oily",
-    "label_en": "Bigger, yellowish, they stick to the scalp",
-    "label_ar": "كبيرة ومصفرّة ولازقة بالفروة",
+    "label_en": "Bigger, yellowish, stuck to the scalp",
+    "label_ar": "كبيرة، مصفرّة، لازقة بالفروة",
     "likelihoods": {
      "scalp": {
       "O": 0.45,
@@ -266,8 +266,8 @@
    },
    {
     "id": "dry",
-    "label_en": "Small, white and dry, they fall easily",
-    "label_ar": "صغيرة وبيضاء وناشفة، بتوقع بسهولة",
+    "label_en": "Small, white, fall easily",
+    "label_ar": "صغيرة، بيضاء، بتوقع بسهولة",
     "likelihoods": {
      "scalp": {
       "O": 0.1,
@@ -281,8 +281,8 @@
  {
   "id": "texture_air_dry",
   "dimension": "texture",
-  "prompt_en": "When your hair dries on its own, no products and no styling, it…",
-  "prompt_ar": "لما شعرك ينشف لحاله، بلا منتجات وبلا تسريح، بيصير…",
+  "prompt_en": "Left to dry on its own, your hair is…",
+  "prompt_ar": "لما شعرك ينشف لحاله، بيكون…",
   "effort_seconds": 6,
   "decisive": false,
   "is_microtest": false,
@@ -290,8 +290,8 @@
   "options": [
    {
     "id": "straight",
-    "label_en": "Falls straight",
-    "label_ar": "ناعم ونازل",
+    "label_en": "Straight",
+    "label_ar": "ناعم",
     "likelihoods": {
      "texture": {
       "S": 0.85,
@@ -302,8 +302,8 @@
    },
    {
     "id": "wavy",
-    "label_en": "Forms loose waves",
-    "label_ar": "فيه موجات خفيفة",
+    "label_en": "Wavy",
+    "label_ar": "مموّج",
     "likelihoods": {
      "texture": {
       "S": 0.12,
@@ -314,8 +314,8 @@
    },
    {
     "id": "curly",
-    "label_en": "Curls, spirals or tight coils",
-    "label_ar": "كيرلي أو لوالب أو كيرلي ضيّق",
+    "label_en": "Curly or coily",
+    "label_ar": "كيرلي",
     "likelihoods": {
      "texture": {
       "S": 0.02,
@@ -326,8 +326,8 @@
    },
    {
     "id": "unsure",
-    "label_en": "I always style it, so I'm not sure",
-    "label_ar": "دايماً بسشوره، فمش متأكدة",
+    "label_en": "Not sure, I always style it",
+    "label_ar": "مش متأكدة، دايماً بسشوره",
     "likelihoods": {
      "texture": {
       "S": 0.1,
@@ -336,13 +336,15 @@
      }
     }
    }
-  ]
+  ],
+  "help_en": "No products, no styling.",
+  "help_ar": "بلا منتجات وبلا تسريح."
  },
  {
   "id": "texture_strand_shape",
   "dimension": "texture",
-  "prompt_en": "Try this: hold one long strand at the root and let it hang. What shape does it make?",
-  "prompt_ar": "جرّبي هاد: امسكي شعرة طويلة من الجذر وخليها تتدلّى. شو شكلها؟",
+  "prompt_en": "Let one long hair hang from your fingers. What shape is it?",
+  "prompt_ar": "خلّي شعرة طويلة تتدلّى من إيدك. شو شكلها؟",
   "effort_seconds": 15,
   "decisive": true,
   "is_microtest": true,
@@ -374,8 +376,8 @@
    },
    {
     "id": "spiral",
-    "label_en": "A spiral or a tight zig-zag",
-    "label_ar": "لولب أو تعرّج ضيّق",
+    "label_en": "A spiral or zig-zag",
+    "label_ar": "لولب أو تعرّج",
     "likelihoods": {
      "texture": {
       "S": 0.02,
@@ -389,8 +391,8 @@
  {
   "id": "thickness_roll",
   "dimension": "thickness",
-  "prompt_en": "Now roll a single strand between your thumb and finger. What do you feel?",
-  "prompt_ar": "هلّق افركي شعرة وحدة بين إبهامك وإصبعك. شو بتحسّي؟",
+  "prompt_en": "Roll one hair between your fingers. Can you feel it?",
+  "prompt_ar": "افركي شعرة وحدة بين أصابعك. بتحسّيها؟",
   "help_en": "This is about one strand, not how much hair you have.",
   "help_ar": "السؤال عن الشعرة الوحدة، مش عن كثافة الشعر.",
   "effort_seconds": 15,
@@ -400,8 +402,8 @@
   "options": [
    {
     "id": "barely",
-    "label_en": "Barely anything",
-    "label_ar": "تقريباً ولا إشي",
+    "label_en": "Barely",
+    "label_ar": "بالكاد",
     "likelihoods": {
      "thickness": {
       "1": 0.8,
@@ -412,8 +414,8 @@
    },
    {
     "id": "feel",
-    "label_en": "I can feel it, smooth and soft",
-    "label_ar": "بحسّها، ناعمة وطريّة",
+    "label_en": "Yes, soft and smooth",
+    "label_ar": "آه، ناعمة وطريّة",
     "likelihoods": {
      "thickness": {
       "1": 0.17,
@@ -424,8 +426,8 @@
    },
    {
     "id": "wiry",
-    "label_en": "Definitely, strong and a little wiry",
-    "label_ar": "أكيد، قوية وخشنة شوي",
+    "label_en": "Yes, strong and a little wiry",
+    "label_ar": "آه، قوية وخشنة شوي",
     "likelihoods": {
      "thickness": {
       "1": 0.03,
@@ -439,8 +441,8 @@
  {
   "id": "thickness_thread",
   "dimension": "thickness",
-  "prompt_en": "If there's a sewing thread nearby, hold a strand next to it. Your hair looks…",
-  "prompt_ar": "إذا في خيط خياطة جنبك، حطّي شعرة جنبه. شعرتك…",
+  "prompt_en": "Next to a sewing thread, one hair looks…",
+  "prompt_ar": "جنب خيط خياطة، الشعرة الوحدة…",
   "effort_seconds": 12,
   "decisive": false,
   "is_microtest": true,
@@ -449,7 +451,7 @@
    {
     "id": "thinner",
     "label_en": "Thinner",
-    "label_ar": "أرفع منه",
+    "label_ar": "أرفع",
     "likelihoods": {
      "thickness": {
       "1": 0.75,
@@ -473,7 +475,7 @@
    {
     "id": "thicker",
     "label_en": "Thicker",
-    "label_ar": "أسمك منه",
+    "label_ar": "أسمك",
     "likelihoods": {
      "thickness": {
       "1": 0.05,
@@ -494,13 +496,15 @@
      }
     }
    }
-  ]
+  ],
+  "help_en": "Only if you have a thread nearby.",
+  "help_ar": "بس إذا في خيط جنبك."
  },
  {
   "id": "thickness_self",
   "dimension": "thickness",
-  "prompt_en": "How would you describe each strand of your hair?",
-  "prompt_ar": "كيف بتوصفي الشعرة الوحدة عندك؟",
+  "prompt_en": "Each single hair on your head is…",
+  "prompt_ar": "الشعرة الوحدة عندك…",
   "effort_seconds": 4,
   "decisive": false,
   "is_microtest": false,
@@ -542,13 +546,15 @@
      }
     }
    }
-  ]
+  ],
+  "help_en": "One hair, not how much hair you have.",
+  "help_ar": "شعرة وحدة، مش كثافة شعرك."
  },
  {
   "id": "thickness_rich_products",
   "dimension": "thickness",
-  "prompt_en": "When you use a rich conditioner or an oil, your hair…",
-  "prompt_ar": "لما تستخدمي بلسم ثقيل أو زيت، شعرك…",
+  "prompt_en": "After a rich conditioner or an oil, your hair…",
+  "prompt_ar": "بعد بلسم ثقيل أو زيت، شعرك…",
   "effort_seconds": 6,
   "decisive": false,
   "is_microtest": false,
@@ -556,8 +562,8 @@
   "options": [
    {
     "id": "flat",
-    "label_en": "Goes flat or greasy fast",
-    "label_ar": "بينزل أو بيصير دهني بسرعة",
+    "label_en": "Goes flat or greasy",
+    "label_ar": "بينزل أو بيصير دهني",
     "likelihoods": {
      "thickness": {
       "1": 0.65,
@@ -588,7 +594,7 @@
    },
    {
     "id": "wants_more",
-    "label_en": "Drinks it up and wants more",
+    "label_en": "Drinks it up, wants more",
     "label_ar": "بيشربه وبدّه كمان",
     "likelihoods": {
      "thickness": {
@@ -607,8 +613,8 @@
  {
   "id": "porosity_wetting",
   "dimension": "porosity",
-  "prompt_en": "In the shower, how does your hair take the water?",
-  "prompt_ar": "تحت الدوش، كيف شعرك بيستقبل المي؟",
+  "prompt_en": "In the shower, water on your hair…",
+  "prompt_ar": "تحت الدوش، المي على شعرك…",
   "effort_seconds": 8,
   "decisive": false,
   "is_microtest": false,
@@ -616,8 +622,8 @@
   "options": [
    {
     "id": "resists",
-    "label_en": "Slowly, it sits on top at first",
-    "label_ar": "ببطء، المي بتضل فوقه بالأول",
+    "label_en": "Sits on top at first",
+    "label_ar": "بتضل فوقه بالأول",
     "likelihoods": {
      "porosity": {
       "1": 0.7,
@@ -627,8 +633,8 @@
    },
    {
     "id": "normal",
-    "label_en": "Normally",
-    "label_ar": "عادي",
+    "label_en": "Soaks in normally",
+    "label_ar": "بتتشرّب عادي",
     "likelihoods": {
      "porosity": {
       "1": 0.25,
@@ -638,8 +644,8 @@
    },
    {
     "id": "instant",
-    "label_en": "Instantly, soaked straight away",
-    "label_ar": "فوراً، بيتشرّب على طول",
+    "label_en": "Soaks in straight away",
+    "label_ar": "بتتشرّب على طول",
     "likelihoods": {
      "porosity": {
       "1": 0.05,
@@ -649,7 +655,7 @@
    },
    {
     "id": "unsure",
-    "label_en": "I've never noticed",
+    "label_en": "Never noticed",
     "label_ar": "عمري ما انتبهت",
     "likelihoods": {
      "porosity": {
@@ -663,8 +669,8 @@
  {
   "id": "porosity_drying",
   "dimension": "porosity",
-  "prompt_en": "And after washing, how does it dry?",
-  "prompt_ar": "وبعد الغسيل، كيف بينشف؟",
+  "prompt_en": "After washing, your hair dries…",
+  "prompt_ar": "بعد الغسيل، شعرك بينشف…",
   "effort_seconds": 8,
   "decisive": false,
   "is_microtest": false,
@@ -672,8 +678,8 @@
   "options": [
    {
     "id": "slow",
-    "label_en": "Slowly, and products feel heavy on it",
-    "label_ar": "ببطء، والمنتجات بتحسّها ثقيلة عليه",
+    "label_en": "Slowly, products feel heavy",
+    "label_ar": "ببطء، والمنتجات بتثقّله",
     "likelihoods": {
      "porosity": {
       "1": 0.7,
@@ -683,8 +689,8 @@
    },
    {
     "id": "normal",
-    "label_en": "At a normal pace, and it stays soft",
-    "label_ar": "بوقت عادي وبيضل ناعم",
+    "label_en": "Normally, stays soft",
+    "label_ar": "عادي، وبيضل ناعم",
     "likelihoods": {
      "porosity": {
       "1": 0.25,
@@ -694,8 +700,8 @@
    },
    {
     "id": "fast_rough",
-    "label_en": "Fast, then it feels rough or frizzy",
-    "label_ar": "بسرعة، وبعدين بيصير خشن أو منفوش",
+    "label_en": "Fast, then rough or frizzy",
+    "label_ar": "بسرعة، وبعدين بيخشن أو بينفش",
     "likelihoods": {
      "porosity": {
       "1": 0.05,
@@ -708,8 +714,8 @@
  {
   "id": "porosity_spray_test",
   "dimension": "porosity",
-  "prompt_en": "Quick one: mist a dry section of hair with water. After a few seconds, the water…",
-  "prompt_ar": "سؤال سريع: رشّي شوية مي على خصلة ناشفة. بعد كم ثانية، المي…",
+  "prompt_en": "Optional quick check: spray a little water on dry hair. After a few seconds, the water…",
+  "prompt_ar": "فحص سريع (اختياري): رشّي شوية مي على شعر ناشف. بعد كم ثانية، المي…",
   "effort_seconds": 20,
   "decisive": true,
   "is_microtest": true,
@@ -717,8 +723,8 @@
   "options": [
    {
     "id": "beads",
-    "label_en": "Beads up on top",
-    "label_ar": "بتضل نقط فوق الشعر",
+    "label_en": "Sits in drops on top",
+    "label_ar": "بتضل نقط فوقه",
     "likelihoods": {
      "porosity": {
       "1": 0.8,
@@ -739,8 +745,8 @@
    },
    {
     "id": "instant",
-    "label_en": "Disappears almost instantly",
-    "label_ar": "بتختفي تقريباً فوراً",
+    "label_en": "Disappears at once",
+    "label_ar": "بتختفي فوراً",
     "likelihoods": {
      "porosity": {
       "1": 0.03,
@@ -753,8 +759,8 @@
  {
   "id": "porosity_humidity",
   "dimension": "porosity",
-  "prompt_en": "On humid days, or after a hot shower, your hair…",
-  "prompt_ar": "بالأيام الرطبة أو بعد دوش سخن، شعرك…",
+  "prompt_en": "On humid days, your hair…",
+  "prompt_ar": "بالأيام الرطبة، شعرك…",
   "effort_seconds": 5,
   "decisive": false,
   "is_microtest": false,
@@ -793,15 +799,17 @@
      }
     }
    }
-  ]
+  ],
+  "help_en": "A hot, steamy bathroom counts too.",
+  "help_ar": "حتى الحمّام السخن والمبخّر بينحسب."
  },
  {
   "id": "damage_chemical",
   "dimension": "damage",
-  "prompt_en": "In the last six months, what has your hair been through?",
-  "prompt_ar": "بآخر ست شهور، شو مرّ على شعرك؟",
+  "prompt_en": "In the last six months, your hair has had…",
+  "prompt_ar": "بآخر ست شهور، شعرك…",
   "help_en": "Plans for the next few weeks count too.",
-  "help_ar": "حتى اللي ناوية تعمليه بالأسابيع الجاية بينحسب.",
+  "help_ar": "حتى اللي ناوية تعمليه قريباً بينحسب.",
   "effort_seconds": 8,
   "decisive": false,
   "is_microtest": false,
@@ -825,8 +833,8 @@
    },
    {
     "id": "colour",
-    "label_en": "Colour, henna or a few highlights",
-    "label_ar": "صبغة أو حنّة أو هايلايت خفيف",
+    "label_en": "Colour, henna or highlights",
+    "label_ar": "صبغة، حنّة أو هايلايت",
     "likelihoods": {
      "damage": {
       "0": 0.12,
@@ -841,8 +849,8 @@
    },
    {
     "id": "bleach",
-    "label_en": "Bleach, balayage, keratin, relaxer or perm",
-    "label_ar": "أكسجين، بالياج، كيراتين، فرد أو تمويج",
+    "label_en": "Bleach, keratin, relaxer or perm",
+    "label_ar": "أكسجين، كيراتين، فرد أو تمويج",
     "likelihoods": {
      "damage": {
       "0": 0.03,
@@ -860,8 +868,8 @@
  {
   "id": "damage_heat",
   "dimension": "damage",
-  "prompt_en": "How often do the heat tools come out? Dryer, straightener, curling iron…",
-  "prompt_ar": "كل قدّيش بتطلع أدوات الحرارة؟ سشوار، مكواة، بيبي ليس…",
+  "prompt_en": "Dryer, straightener or curling iron: how often?",
+  "prompt_ar": "سشوار، مكواة أو بيبي ليس: كل قدّيش؟",
   "effort_seconds": 5,
   "decisive": false,
   "is_microtest": false,
@@ -908,8 +916,8 @@
  {
   "id": "damage_ends",
   "dimension": "damage",
-  "prompt_en": "Look at your ends in good light. They're…",
-  "prompt_ar": "اطّلعي على أطراف شعرك بضو منيح. هي…",
+  "prompt_en": "The ends of your hair are…",
+  "prompt_ar": "أطراف شعرك…",
   "effort_seconds": 10,
   "decisive": true,
   "is_microtest": true,
@@ -929,8 +937,8 @@
    },
    {
     "id": "some",
-    "label_en": "A few split or rough ends",
-    "label_ar": "فيها كم طرف متقصّف أو خشن",
+    "label_en": "A bit split or rough",
+    "label_ar": "فيها تقصّف أو خشونة",
     "likelihoods": {
      "damage": {
       "0": 0.2,
@@ -941,8 +949,8 @@
    },
    {
     "id": "thin",
-    "label_en": "Thin, see-through or splitting",
-    "label_ar": "رفيعة، شفافة أو متقصّفة",
+    "label_en": "Thin, see-through, splitting",
+    "label_ar": "رفيعة، شفافة ومتقصّفة",
     "likelihoods": {
      "damage": {
       "0": 0.05,
@@ -951,13 +959,15 @@
      }
     }
    }
-  ]
+  ],
+  "help_en": "A quick look in daylight is enough.",
+  "help_ar": "نظرة سريعة بضو النهار بتكفي."
  },
  {
   "id": "damage_breakage",
   "dimension": "damage",
-  "prompt_en": "Do you spot short broken hairs on your brush, your clothes or around your hairline?",
-  "prompt_ar": "بتلاقي شعرات قصيرة مكسورة على الفرشاة أو أواعيكِ أو عند خط الشعر؟",
+  "prompt_en": "Short broken hairs on your brush or clothes?",
+  "prompt_ar": "شعرات قصيرة مكسورة على الفرشاة أو الأواعي؟",
   "effort_seconds": 5,
   "decisive": false,
   "is_microtest": false,

@@ -44,6 +44,8 @@ export interface JourneyAdapter {
   photos(files: Record<string, Blob>): Promise<{ understood: Understood[] }>;
   next(): Promise<Progress>;
   answer(questionId: string, optionId: string): Promise<Progress>;
+  /** Takes back the latest answer; the engine returns to the state before it. */
+  undo(): Promise<Progress & { previous: { questionId: string; optionId: string } | null }>;
   finish(bestEstimate: boolean): Promise<{ hairId?: string }>;
   profile(p: { name: string; age?: string; goals: string[]; scent: string; hormones: string[] }): Promise<{ verified: boolean; redirect?: string }>;
   sendCode(phone: string): Promise<{ skip?: boolean; demoCode?: string }>;
@@ -125,6 +127,34 @@ async function prepareImage(file: File): Promise<Photo> {
   return { blob, url: URL.createObjectURL(blob), dark: sum / (sw * sh) < 60, blurry: b / n - (a / n) ** 2 < 60 };
 }
 
+const svg = (inner: string) => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const STRANDS = {
+  straight: svg('<path d="M16 6v36M24 6v36M32 6v36"/>'),
+  wavy: svg('<path d="M16 6c-6 6 6 12 0 18s6 12 0 18M24 6c-6 6 6 12 0 18s6 12 0 18M32 6c-6 6 6 12 0 18s6 12 0 18"/>'),
+  curly: svg('<path d="M24 6c8 0 8 7 0 7s-8 7 0 7 8 7 0 7-8 7 0 7 8 7 0 7"/>'),
+};
+/** Line drawings for answers that are easier to recognise than to read. Option ids are unchanged. */
+const VISUALS: Record<string, Record<string, string>> = {
+  texture_air_dry: { straight: STRANDS.straight, wavy: STRANDS.wavy, curly: STRANDS.curly, unsure: svg('<path d="M18 18a6 6 0 1 1 9 5c-2 1-3 2-3 4v2M24 35v1"/>') },
+  texture_strand_shape: { line: svg('<path d="M24 6v36"/>'), s_bend: svg('<path d="M24 6c-8 8 8 14 0 22s8 10 0 14"/>'), spiral: svg('<path d="M24 6c6 0 6 5 0 5s-6 5 0 5 6 5 0 5-6 5 0 5 6 5 0 5-6 5 0 5"/>') },
+  thickness_thread: {
+    thinner: svg('<path d="M18 6v36" stroke-width="5"/><path d="M30 6v36" stroke-width="1"/>'),
+    similar: svg('<path d="M18 6v36" stroke-width="4"/><path d="M30 6v36" stroke-width="4"/>'),
+    thicker: svg('<path d="M18 6v36" stroke-width="3"/><path d="M30 6v36" stroke-width="7"/>'),
+    unsure: svg('<path d="M18 18a6 6 0 1 1 9 5c-2 1-3 2-3 4v2M24 35v1"/>'),
+  },
+  porosity_spray_test: {
+    beads: svg('<path d="M6 34h36"/><circle cx="14" cy="29" r="3"/><circle cx="25" cy="29" r="3"/><circle cx="35" cy="29" r="3"/>'),
+    slow: svg('<path d="M6 34h36"/><path d="M14 30c2 2 4 2 6 0M28 30c2 2 4 2 6 0" opacity=".7"/><circle cx="24" cy="24" r="2.5"/>'),
+    instant: svg('<path d="M6 34h36"/><path d="M14 31h20" stroke-dasharray="2 4" opacity=".5"/>'),
+  },
+  damage_ends: {
+    healthy: svg('<path d="M16 6v34M24 6v34M32 6v34"/>'),
+    some: svg('<path d="M16 6v34M24 6v28l-3 6M24 34l3 6M32 6v34"/>'),
+    thin: svg('<path d="M16 6v26l-4 8M16 32l3 8M24 6v24l-4 10M24 30l4 10M32 6v26l-3 8M32 32l4 8" />'),
+  },
+};
+
 export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   const { t, adapter } = o;
   const ar = o.locale === 'ar';
@@ -135,6 +165,9 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     history: [] as { q: string; a: string }[],
     lastStage: '' as string,
     reaction: '',
+    selected: '' as string,
+    // what she chose for each question, so going back shows her answer
+    chosen: {} as Record<string, string>,
     consentT: false,
     busy: false,
     error: '',
@@ -224,6 +257,9 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   function renderInsight() {
     const pr = S.progress;
     const fresh: Dim[] = [];
+    // Going back can unsettle a reading: drop it until it is settled again.
+    if (pr && !S.hairId)
+      for (let i = settled.length - 1; i >= 0; i--) if ((pr.confidence[settled[i]] ?? 0) < o.threshold) settled.splice(i, 1);
     if (pr)
       for (const d of DIMS)
         if (!settled.includes(d) && (S.hairId || (pr.confidence[d] ?? 0) >= o.threshold)) {
@@ -308,7 +344,8 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     <label class="j-check"><input type="checkbox" data-consent="t" ${S.consentT ? 'checked' : ''}><span class="j-small j-mute">${esc(t['journey.consent_training'])}</span></label>
     <button class="a-btn a-btn--ghost" data-act="start-ai" ${S.consentA && !S.busy ? '' : 'disabled'}>${esc(t['journey.ai_go'])}</button>
   </div>
-</div>`;
+</div>
+<div class="j-qnav"><button class="j-back" data-act="to-hello"><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button></div>`;
       case 'voice': {
         const prompts = t['journey.voice_prompts'].split('|');
         if (S.busy)
@@ -356,10 +393,17 @@ ${p ? `<span class="j-qc ${p.dark || p.blurry ? 'warn' : 'ok'}">${esc(p.dark ? t
 ${chat ? `<div class="j-chat" aria-hidden="true">${chat}</div>` : ''}
 ${S.reaction ? `<p class="j-react">${esc(S.reaction)}</p>` : ''}
 <h2 tabindex="-1" class="j-q">${esc(q.prompt)}</h2>${q.help ? `<p class="j-mute">${esc(q.help)}</p>` : ''}${err}
-<div class="j-options" role="group">${q.options
-          .map((op, i) => `<button class="j-option" data-q="${esc(q.id)}" data-o="${esc(op.id)}" ${S.busy ? 'disabled' : ''}><span class="j-opt-n">${String.fromCharCode(65 + i)}</span>${esc(op.label)}</button>`)
+<div class="j-options${VISUALS[q.id] ? ' j-options--visual' : ''}" role="group" aria-label="${esc(q.prompt)}">${q.options
+          .map((op, i) => {
+            const on = S.chosen[q.id] === op.id;
+            const art = VISUALS[q.id]?.[op.id];
+            return `<button class="j-option${on ? ' on' : ''}" aria-pressed="${on}" data-q="${esc(q.id)}" data-o="${esc(op.id)}" ${S.busy ? 'disabled' : ''}>${
+              art ? `<span class="j-opt-art" aria-hidden="true">${art}</span>` : `<span class="j-opt-n" aria-hidden="true">${String.fromCharCode(65 + i)}</span>`
+            }<span class="j-opt-l">${esc(op.label)}</span></button>`;
+          })
           .join('')}</div>
-${S.progress?.canBestEstimate ? `<button class="j-link" data-act="best">${esc(t['journey.best_estimate'])}</button>` : ''}`;
+<div class="j-qnav">${S.history.length ? `<button class="j-back" data-act="back" ${S.busy ? 'disabled' : ''}><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button>` : '<span></span>'}
+${S.progress?.canBestEstimate ? `<button class="j-link" data-act="best">${esc(t['journey.best_estimate'])}</button>` : ''}</div>`;
       }
       case 'story':
         return `<span class="a-eyebrow">${esc(t['journey.stage'])} 03 · ${esc(t['at.story_title'])}</span><h2 tabindex="-1">${esc((t['journey.story_hello'] ?? t['journey.personalize_title']).replace('{name}', S.name.trim()))}</h2>${err}
@@ -519,6 +563,7 @@ ${
         const asked = S.progress?.question;
         const before = asked ? STAGE_OF[asked.dimension] : '';
         if (asked) S.history.push({ q: asked.prompt, a: asked.options.find((x) => x.id === d.o)?.label ?? '' });
+        S.chosen[d.q] = d.o;
         S.busy = true;
         render();
         S.progress = await adapter.answer(d.q, d.o);
@@ -539,6 +584,22 @@ ${
         return;
       }
       switch (d.act) {
+        case 'back': {
+          if (!S.history.length) return;
+          S.busy = true;
+          render();
+          const r = await adapter.undo();
+          S.busy = false;
+          S.history.pop();
+          S.reaction = '';
+          S.progress = r;
+          if (r.previous) S.chosen[r.previous.questionId] = r.previous.optionId;
+          render(true);
+          break;
+        }
+        case 'to-hello':
+          go('hello');
+          break;
         case 'hello':
           if (!S.name.trim()) return;
           go('choice');

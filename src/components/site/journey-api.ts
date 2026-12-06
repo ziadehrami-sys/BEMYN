@@ -39,6 +39,7 @@ export function apiAdapter(locale: 'en' | 'ar'): JourneyAdapter {
     },
     next: () => call<Progress>(`/api/hair-id/${id}/next`),
     answer: (questionId, optionId) => call<Progress>(`/api/hair-id/${id}/answer`, post({ questionId, optionId })),
+    undo: () => call<Progress & { previous: { questionId: string; optionId: string } | null }>(`/api/hair-id/${id}/undo`, post({})),
     finish: (bestEstimate) => call<{ hairId?: string }>(`/api/hair-id/${id}/finish`, post({ bestEstimate })),
     async profile(p) {
       const r = await call<{ verified: boolean }>(`/api/hair-id/${id}/profile`, post(p));

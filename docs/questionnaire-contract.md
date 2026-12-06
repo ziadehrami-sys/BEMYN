@@ -1,0 +1,162 @@
+# Hair ID questionnaire: the protected contract
+
+Version 2.0 changes how questions are worded and presented. It does not change what they
+measure. This file records the decision system as it runs in production (bank snapshot
+`scripts/fixtures/question-bank.production-2026-12-04.json`, commit ae70f72) and how
+equivalence is checked.
+
+Run `npx tsx scripts/test-questionnaire-equivalence.ts` after any change to
+`data/question-bank.json`. It must print *Questionnaire is equivalent to production.*
+
+## What decides the result
+
+Only these fields are read by the engine. They are frozen:
+
+- question `id`, `dimension`, `effort_seconds`, `decisive`, `is_microtest`, `sort`, `active`
+- option `id` and its `likelihoods` per dimension
+
+Wording (`prompt_*`, `help_*`, `label_*`) is presentation only. It is copied into the
+evidence notes shown on the result page, and nothing else.
+
+## How the engine works (src/lib/engine)
+
+1. **Dimensions and classes.** scalp O/B/D · hijab 1/0 · texture S/W/C · thickness 1/2/3 ·
+   porosity 1/2 · damage 0/1/2. Every class starts equally likely.
+2. **Evidence.** Each answer multiplies the classes of each dimension it touches by the
+   option's likelihoods (answers and tests at full reliability; voice and photo evidence
+   tempered by the admin's source reliability settings).
+3. **"Not sure" answers** (`unsure`, `later`, `No thread nearby`) carry equal likelihoods for
+   every class, so they add no evidence. They never route to a category.
+4. **No fixed branching.** The next question is chosen adaptively:
+   conflicting dimensions first (decisive questions favoured), then the stage order
+   Root (scalp, hijab) → Strand (texture, thickness, porosity) → Story (damage), then
+   expected information gain ÷ √effort. A question is never asked twice.
+5. **Stop rule.** A dimension is settled at 95% confidence (`confidence_threshold`).
+   The fitting ends when all six are settled or no question can add information.
+   `soft_cap_questions` is 0, so no "best estimate" button appears.
+6. **Hair ID.** `<scalp><1 if hijab> <texture><thickness> P<porosity> D<damage>`,
+   for example `O1 C2 P1 D0`. 324 identities.
+7. **Products** (`id_mappings`, highest priority first, one SKU per product kind):
+   shampoo by scalp + hijab, the repair version for D2; conditioner by texture + porosity,
+   the light version for thickness 1.
+
+## Wording changes in Version 2.0
+
+| Question | Dimension | Effort | Production wording | Version 2.0 wording | Option ids (unchanged) |
+|---|---|---|---|---|---|
+| `hijab_cover` | hijab | 4s · decisive | Do you wear hijab? | Do you wear hijab? | `daily` · `sometimes` · `no` |
+| `scalp_day_after` | scalp | 8s | Picture the day after you wash your hair. How does your scalp feel? | The day after washing, your scalp feels… | `tight` · `fresh` · `greasy` · `unsure` |
+| `scalp_greasy_when` | scalp | 6s | Be honest, no dry shampoo: when do your roots start to look greasy? | Without dry shampoo, when do your roots start to look greasy? | `same_day` · `day2` · `day3` · `rarely` |
+| `scalp_tissue_test` | scalp | 20s · test · decisive | Up for a quick test? The morning after washing, press a clean tissue on the top of your scalp for five seconds. What do you see? | Optional quick check: the morning after washing, press a tissue on your scalp for 5 seconds. What do you see? | `oil_marks` · `faint` · `nothing_tight` · `later` |
+| `scalp_flakes` | scalp | 6s | And if you ever get flakes, what are they like? | If you ever get flakes, what are they like? | `none` · `oily` · `dry` |
+| `texture_air_dry` | texture | 6s | When your hair dries on its own, no products and no styling, it… | Left to dry on its own, your hair is… | `straight` · `wavy` · `curly` · `unsure` |
+| `texture_strand_shape` | texture | 15s · test · decisive | Try this: hold one long strand at the root and let it hang. What shape does it make? | Let one long hair hang from your fingers. What shape is it? | `line` · `s_bend` · `spiral` |
+| `thickness_roll` | thickness | 15s · test · decisive | Now roll a single strand between your thumb and finger. What do you feel? | Roll one hair between your fingers. Can you feel it? | `barely` · `feel` · `wiry` |
+| `thickness_thread` | thickness | 12s · test | If there's a sewing thread nearby, hold a strand next to it. Your hair looks… | Next to a sewing thread, one hair looks… | `thinner` · `similar` · `thicker` · `unsure` |
+| `thickness_self` | thickness | 4s | How would you describe each strand of your hair? | Each single hair on your head is… | `fine` · `medium` · `coarse` |
+| `thickness_rich_products` | thickness | 6s | When you use a rich conditioner or an oil, your hair… | After a rich conditioner or an oil, your hair… | `flat` · `nice` · `wants_more` |
+| `porosity_wetting` | porosity | 8s | In the shower, how does your hair take the water? | In the shower, water on your hair… | `resists` · `normal` · `instant` · `unsure` |
+| `porosity_drying` | porosity | 8s | And after washing, how does it dry? | After washing, your hair dries… | `slow` · `normal` · `fast_rough` |
+| `porosity_spray_test` | porosity | 20s · test · decisive | Quick one: mist a dry section of hair with water. After a few seconds, the water… | Optional quick check: spray a little water on dry hair. After a few seconds, the water… | `beads` · `slow` · `instant` |
+| `porosity_humidity` | porosity | 5s | On humid days, or after a hot shower, your hair… | On humid days, your hair… | `same` · `little` · `lots` |
+| `damage_chemical` | damage | 8s | In the last six months, what has your hair been through? | In the last six months, your hair has had… | `nothing` · `colour` · `bleach` |
+| `damage_heat` | damage | 5s | How often do the heat tools come out? Dryer, straightener, curling iron… | Dryer, straightener or curling iron: how often? | `rarely` · `weekly` · `daily` |
+| `damage_ends` | damage | 10s · test · decisive | Look at your ends in good light. They're… | The ends of your hair are… | `healthy` · `some` · `thin` |
+| `damage_breakage` | damage | 5s | Do you spot short broken hairs on your brush, your clothes or around your hairline? | Short broken hairs on your brush or clothes? | `no` · `some` · `lots` |
+
+What changed and why:
+
+- Shorter prompts that describe an everyday moment (the day after washing, the shower,
+  humid days) instead of asking her to diagnose her hair.
+- Options cut to a few words each, one idea per option.
+- The three at-home tests (tissue, thread, water spray) are labelled *optional quick check*
+  with a one-line help. Two already had a skip option (`later`, `unsure`).
+- Short help lines where a word could be misread ("one hair, not how much hair you have").
+- Arabic rewritten to say the same thing in natural Jordanian Arabic, not translated word
+  for word.
+- Visual answer cards (simple line drawings) for texture, strand shape, the thread
+  comparison, the water spray and the ends. Presentation only; the option ids are the same.
+
+## Proposals for review (not implemented)
+
+These would change the contract, so they are flagged instead of made:
+
+1. **`porosity_spray_test` has no skip option.** The engine only asks it when it is the
+   most useful remaining question, but a customer without a spray bottle has to guess.
+   Proposal: add a `later` option with equal likelihoods (adds no evidence), like the
+   tissue test.
+2. **Replace the three tests with everyday questions.** For example, swap the tissue test
+   for "By the evening of wash day, your roots look…". This would measure something
+   different (appearance rather than oil on a tissue), so it needs new likelihoods agreed
+   by the formulation team before it could replace the test.
+3. **`thickness_self` asks her to judge her own strand.** It is kept, with a help line.
+   A visual comparison card could replace it, with the same likelihoods, once photographed
+   reference strands exist.
+
+## Option likelihoods (frozen)
+
+| Question | Option | Version 2.0 label | Likelihoods |
+|---|---|---|---|
+| `hijab_cover` | `daily` | Yes, most days | hijab: 1=0.65, 0=0.005 |
+| `hijab_cover` | `sometimes` | Sometimes | hijab: 1=0.33, 0=0.01 |
+| `hijab_cover` | `no` | No | hijab: 1=0.02, 0=0.985 |
+| `scalp_day_after` | `tight` | Tight, itchy or a bit flaky | scalp: O=0.03, B=0.1, D=0.7 |
+| `scalp_day_after` | `fresh` | Comfortable and fresh | scalp: O=0.1, B=0.75, D=0.2 |
+| `scalp_day_after` | `greasy` | Already a little greasy | scalp: O=0.8, B=0.12, D=0.03 |
+| `scalp_day_after` | `unsure` | Not sure | scalp: O=0.05, B=0.05, D=0.05 |
+| `scalp_greasy_when` | `same_day` | Same day | scalp: O=0.55, B=0.05, D=0.02 |
+| `scalp_greasy_when` | `day2` | Day two | scalp: O=0.35, B=0.25, D=0.05 |
+| `scalp_greasy_when` | `day3` | Day three or later | scalp: O=0.08, B=0.55, D=0.25 |
+| `scalp_greasy_when` | `rarely` | Rarely, it feels dry first | scalp: O=0.02, B=0.15, D=0.68 |
+| `scalp_tissue_test` | `oil_marks` | Clear oil marks | scalp: O=0.85, B=0.1, D=0.02 |
+| `scalp_tissue_test` | `faint` | A faint mark, or nothing | scalp: O=0.12, B=0.75, D=0.18 |
+| `scalp_tissue_test` | `nothing_tight` | Nothing, and my scalp feels tight | scalp: O=0.03, B=0.15, D=0.8 |
+| `scalp_tissue_test` | `later` | Skip for now | scalp: O=0.1, B=0.1, D=0.1 |
+| `scalp_flakes` | `none` | I don't get flakes | scalp: O=0.45, B=0.8, D=0.3 |
+| `scalp_flakes` | `oily` | Bigger, yellowish, stuck to the scalp | scalp: O=0.45, B=0.08, D=0.05 |
+| `scalp_flakes` | `dry` | Small, white, fall easily | scalp: O=0.1, B=0.12, D=0.65 |
+| `texture_air_dry` | `straight` | Straight | texture: S=0.85, W=0.12, C=0.02 |
+| `texture_air_dry` | `wavy` | Wavy | texture: S=0.12, W=0.78, C=0.12 |
+| `texture_air_dry` | `curly` | Curly or coily | texture: S=0.02, W=0.1, C=0.86 |
+| `texture_air_dry` | `unsure` | Not sure, I always style it | texture: S=0.1, W=0.1, C=0.1 |
+| `texture_strand_shape` | `line` | A straight line | texture: S=0.85, W=0.1, C=0.02 |
+| `texture_strand_shape` | `s_bend` | A soft S | texture: S=0.12, W=0.8, C=0.13 |
+| `texture_strand_shape` | `spiral` | A spiral or zig-zag | texture: S=0.02, W=0.1, C=0.85 |
+| `thickness_roll` | `barely` | Barely | thickness: 1=0.8, 2=0.15, 3=0.03 |
+| `thickness_roll` | `feel` | Yes, soft and smooth | thickness: 1=0.17, 2=0.7, 3=0.2 |
+| `thickness_roll` | `wiry` | Yes, strong and a little wiry | thickness: 1=0.03, 2=0.15, 3=0.77 |
+| `thickness_thread` | `thinner` | Thinner | thickness: 1=0.75, 2=0.25, 3=0.05 |
+| `thickness_thread` | `similar` | About the same | thickness: 1=0.2, 2=0.6, 3=0.3 |
+| `thickness_thread` | `thicker` | Thicker | thickness: 1=0.05, 2=0.15, 3=0.65 |
+| `thickness_thread` | `unsure` | No thread nearby | thickness: 1=0.1, 2=0.1, 3=0.1 |
+| `thickness_self` | `fine` | Fine | thickness: 1=0.6, 2=0.25, 3=0.15 |
+| `thickness_self` | `medium` | Medium | thickness: 1=0.3, 2=0.55, 3=0.3 |
+| `thickness_self` | `coarse` | Thick | thickness: 1=0.1, 2=0.2, 3=0.55 |
+| `thickness_rich_products` | `flat` | Goes flat or greasy | thickness: 1=0.65, 2=0.25, 3=0.1; porosity: 1=0.55, 2=0.15 |
+| `thickness_rich_products` | `nice` | Loves it | thickness: 1=0.25, 2=0.5, 3=0.35; porosity: 1=0.3, 2=0.35 |
+| `thickness_rich_products` | `wants_more` | Drinks it up, wants more | thickness: 1=0.1, 2=0.25, 3=0.55; porosity: 1=0.15, 2=0.5 |
+| `porosity_wetting` | `resists` | Sits on top at first | porosity: 1=0.7, 2=0.1 |
+| `porosity_wetting` | `normal` | Soaks in normally | porosity: 1=0.25, 2=0.35 |
+| `porosity_wetting` | `instant` | Soaks in straight away | porosity: 1=0.05, 2=0.55 |
+| `porosity_wetting` | `unsure` | Never noticed | porosity: 1=0.1, 2=0.1 |
+| `porosity_drying` | `slow` | Slowly, products feel heavy | porosity: 1=0.7, 2=0.12 |
+| `porosity_drying` | `normal` | Normally, stays soft | porosity: 1=0.25, 2=0.28 |
+| `porosity_drying` | `fast_rough` | Fast, then rough or frizzy | porosity: 1=0.05, 2=0.6 |
+| `porosity_spray_test` | `beads` | Sits in drops on top | porosity: 1=0.8, 2=0.08 |
+| `porosity_spray_test` | `slow` | Soaks in slowly | porosity: 1=0.17, 2=0.3 |
+| `porosity_spray_test` | `instant` | Disappears at once | porosity: 1=0.03, 2=0.62 |
+| `porosity_humidity` | `same` | Stays the same | porosity: 1=0.6, 2=0.2 |
+| `porosity_humidity` | `little` | Frizzes a little | porosity: 1=0.3, 2=0.35 |
+| `porosity_humidity` | `lots` | Puffs up a lot | porosity: 1=0.1, 2=0.45 |
+| `damage_chemical` | `nothing` | Nothing, it's natural | damage: 0=0.8, 1=0.15, 2=0.03; porosity: 1=0.5, 2=0.25 |
+| `damage_chemical` | `colour` | Colour, henna or highlights | damage: 0=0.12, 1=0.55, 2=0.25; porosity: 1=0.35, 2=0.4 |
+| `damage_chemical` | `bleach` | Bleach, keratin, relaxer or perm | damage: 0=0.03, 1=0.25, 2=0.7; porosity: 1=0.15, 2=0.6 |
+| `damage_heat` | `rarely` | Rarely or never | damage: 0=0.55, 1=0.3, 2=0.2 |
+| `damage_heat` | `weekly` | Once or twice a week | damage: 0=0.3, 1=0.4, 2=0.3 |
+| `damage_heat` | `daily` | Most days | damage: 0=0.15, 1=0.3, 2=0.5 |
+| `damage_ends` | `healthy` | Smooth and even | damage: 0=0.75, 1=0.2, 2=0.05 |
+| `damage_ends` | `some` | A bit split or rough | damage: 0=0.2, 1=0.6, 2=0.25 |
+| `damage_ends` | `thin` | Thin, see-through, splitting | damage: 0=0.05, 1=0.2, 2=0.7 |
+| `damage_breakage` | `no` | No | damage: 0=0.6, 1=0.35, 2=0.15 |
+| `damage_breakage` | `some` | Some | damage: 0=0.3, 1=0.45, 2=0.35 |
+| `damage_breakage` | `lots` | A lot | damage: 0=0.1, 1=0.2, 2=0.5 |

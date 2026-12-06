@@ -140,6 +140,24 @@ export async function recordAnswer(s: SessionRow, questionId: string, optionId: 
   return row!;
 }
 
+/**
+ * Takes back the most recent answer so she can change it. The answer and the evidence it
+ * produced are removed, which returns the engine to exactly the state it was in before,
+ * so the same question comes back and a new answer is scored as if it were the first.
+ */
+export async function undoLastAnswer(s: SessionRow): Promise<{ row: SessionRow; previous: AnswerRecord | null }> {
+  if (!s.answers.length) return { row: s, previous: null };
+  const previous = s.answers[s.answers.length - 1];
+  const answers = s.answers.slice(0, -1);
+  const evidence = s.evidence.filter((e) => e.questionId !== previous.questionId);
+  const row = await one<SessionRow>(
+    `UPDATE diagnosis_sessions SET answers = $2, evidence = $3, status = 'questions', hair_id = NULL, updated_at = now()
+      WHERE id = $1 RETURNING *`,
+    [s.id, JSON.stringify(answers), JSON.stringify(evidence)],
+  );
+  return { row: row!, previous };
+}
+
 /** Locks in the Hair ID, picks SKUs and flags anything the team should double-check. */
 export async function finalizeDiagnosis(s: SessionRow): Promise<SessionRow> {
   const settings = await getSettings();

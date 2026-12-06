@@ -5,17 +5,9 @@ import { q } from './db';
 //   "O1 * * D2"  → oily scalp + hijab, any texture/thickness/porosity, high damage
 // "?" matches one character, "*" matches anything within a token.
 
-function tokenMatch(pattern: string, value: string): boolean {
-  const re = new RegExp('^' + pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
-  return re.test(value);
-}
+import { patternMatches } from './mapping-pure';
 
-export function patternMatches(pattern: string, hairId: string): boolean {
-  const p = pattern.trim().split(/\s+/);
-  const v = hairId.trim().split(/\s+/);
-  if (p.length !== 4 || v.length !== 4) return false;
-  return p.every((tok, i) => tokenMatch(tok, v[i]));
-}
+export { patternMatches };
 
 export interface MappingRule {
   id: string;
