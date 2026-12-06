@@ -1,13 +1,17 @@
-// A soft breeze through the hero photograph's hair, drawn with WebGL.
+// Hair floating in a soft breeze, drawn with WebGL over the still photograph.
 //
-// This is image displacement, not a hair simulation. A precomputed field
-// (public/campaign/hero-field.png) says where the hair is and how free it is to move:
-//   red   = how much this pixel may move (0 at the face, neck, top and roots, 1 at the ends)
-//   green = which hair it is (0 = the curls on the viewer's left, 1 = the straight hair)
-// The straight side gets long, slow waves travelling outward along the strands; the curls
-// get a small springy bounce. The motion is a sum of sines with unrelated periods, so it
-// never visibly loops. The still photograph stays underneath: if WebGL is missing, the
-// user prefers reduced motion, or anything fails, the page simply shows the photograph.
+// This is image displacement guided by the photograph itself, not a 3D hair simulation.
+// Two small precomputed fields (made offline from the photo):
+//   hero-field.webp  red   = how free a pixel is to move (0 on the face, neck, top and
+//                            roots, rising to 1 at the ends)
+//                    green = distance along the hair from the crown (roots 0, ends 1)
+//   hero-flow.webp   red/green = the direction of the strands at that point
+// Each strand sways across its own direction, with waves travelling from the roots to the
+// ends; the straight side swings in long slow arcs, the curls bounce in small springy
+// steps. A gust envelope with unrelated periods means it never visibly loops. A moving
+// pointer adds a little wind in the direction it moves, eased in and out.
+// The still photograph stays underneath: without WebGL, with reduced motion, or on any
+// error, the page simply shows the photograph.
 
 export interface BreezeOptions {
   /** Part of the photograph the canvas shows, in 0–1 image coordinates: [u0, v0, u1, v1]. */
@@ -18,26 +22,37 @@ export interface BreezeOptions {
 
 const VERT = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}`;
 
-const FRAG = `precision mediump float;
+const FRAG = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 v;
 uniform sampler2D img;
 uniform sampler2D field;
+uniform sampler2D flow;
 uniform vec4 rect;
 uniform vec2 size;
 uniform float t;
 uniform float gust;
+uniform vec2 wind;
 void main(){
   vec2 uv = mix(rect.xy, rect.zw, v);
   vec4 f = texture2D(field, uv);
   float w = f.r;
-  float side = f.g;
-  float u = uv.x, y = uv.y;
-  float ph = t*1.1 - u*7.0 + y*3.0;
-  vec2 s = vec2(13.0*sin(ph) + 5.0*sin(t*0.63 - u*11.0 + y*5.0 + 1.3),
-                6.0*sin(ph*0.9 + 0.8) + 3.0*sin(t*0.41 + y*9.0));
-  vec2 c = vec2(4.5*sin(t*1.7 + y*14.0 + u*6.0) + 2.5*sin(t*0.77 + u*19.0),
-                5.5*sin(t*1.9 + u*10.0 + 0.5) + 2.0*sin(t*1.13 + y*17.0));
-  vec2 d = mix(c, s, side) * w * (1.0 + gust);
+  if (w < 0.002) { gl_FragColor = texture2D(img, uv); return; }
+  float dist = f.g;
+  vec2 tg = normalize(texture2D(flow, uv).rg * 2.0 - 1.0 + 1e-4);
+  vec2 nm = vec2(-tg.y, tg.x);
+  float side = smoothstep(0.57, 0.66, uv.x);
+  float g = 0.82 + 0.18*sin(0.21*t) + 0.10*sin(0.47*t + 2.0);
+  // straight hair: waves run from the roots to the ends, plus a long slow swing
+  float ph = dist*9.0 - t*1.6 + 0.6*sin(t*0.31);
+  float a = 11.0*sin(ph)*pow(dist, 1.2) + 6.0*sin(t*0.55 + dist*2.0);
+  vec2 s = a*nm + 2.0*sin(ph*0.7)*tg;
+  // curls: a small springy bounce along and across the coil
+  vec2 c = 3.5*sin(t*2.1 + dist*14.0)*tg + 3.0*sin(t*1.6 + dist*10.0 + uv.x*8.0)*nm;
+  vec2 d = (mix(c, s, side) * g * (1.0 + gust) + wind * dist * 14.0) * w;
   gl_FragColor = texture2D(img, uv - d / size);
 }`;
 
@@ -75,7 +90,7 @@ const load = (src: string) =>
  * Starts the breeze on `canvas`, drawn over the still photograph `img`.
  * Returns a cleanup function. Adds `is-live` to the canvas once the first frame is drawn.
  */
-export function mountBreeze(canvas: HTMLCanvasElement, img: HTMLImageElement, fieldSrc: string, o: BreezeOptions): () => void {
+export function mountBreeze(canvas: HTMLCanvasElement, img: HTMLImageElement, fieldSrc: string, flowSrc: string, o: BreezeOptions): () => void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
   let gl: WebGLRenderingContext | null = null;
   try {
@@ -90,11 +105,14 @@ export function mountBreeze(canvas: HTMLCanvasElement, img: HTMLImageElement, fi
   let visible = true;
   let gust = 0;
   let gustTarget = 0;
-  let lastX = 0;
+  let lastX = -1;
+  let lastY = -1;
+  const wind = [0, 0];
+  const windTarget = [0, 0];
   const cleanups: (() => void)[] = [];
 
   const begin = async () => {
-    const [photo, field] = await Promise.all([img.complete && img.naturalWidth ? Promise.resolve(img) : load(img.currentSrc || img.src), load(fieldSrc)]);
+    const [photo, field, flow] = await Promise.all([img.complete && img.naturalWidth ? Promise.resolve(img) : load(img.currentSrc || img.src), load(fieldSrc), load(flowSrc)]);
     if (!alive) return;
     const prog = g.createProgram()!;
     g.attachShader(prog, shader(g, g.VERTEX_SHADER, VERT));
@@ -110,12 +128,15 @@ export function mountBreeze(canvas: HTMLCanvasElement, img: HTMLImageElement, fi
     g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
     texture(g, 0, photo);
     texture(g, 1, field);
+    texture(g, 2, flow);
     g.uniform1i(g.getUniformLocation(prog, 'img'), 0);
     g.uniform1i(g.getUniformLocation(prog, 'field'), 1);
+    g.uniform1i(g.getUniformLocation(prog, 'flow'), 2);
     const uRect = g.getUniformLocation(prog, 'rect');
     const uSize = g.getUniformLocation(prog, 'size');
     const uT = g.getUniformLocation(prog, 't');
     const uGust = g.getUniformLocation(prog, 'gust');
+    const uWind = g.getUniformLocation(prog, 'wind');
     g.uniform2f(uSize, o.size[0], o.size[1]);
 
     const resize = () => {
@@ -136,11 +157,17 @@ export function mountBreeze(canvas: HTMLCanvasElement, img: HTMLImageElement, fi
     ro.observe(canvas);
     cleanups.push(() => ro.disconnect());
 
-    // A passing hand stirs the air a little. Never more than a third stronger.
+    // A passing hand stirs the air a little, in the direction it moves, then settles.
     const onMove = (e: PointerEvent) => {
-      const dx = Math.abs(e.clientX - lastX);
+      if (lastX >= 0) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        gustTarget = Math.min(0.35, gustTarget + Math.hypot(dx, dy) / 1100);
+        windTarget[0] = Math.max(-1, Math.min(1, windTarget[0] + dx / 220));
+        windTarget[1] = Math.max(-1, Math.min(1, windTarget[1] + dy / 320));
+      }
       lastX = e.clientX;
-      gustTarget = Math.min(0.35, gustTarget + dx / 900);
+      lastY = e.clientY;
     };
     canvas.parentElement?.addEventListener('pointermove', onMove, { passive: true });
     cleanups.push(() => canvas.parentElement?.removeEventListener('pointermove', onMove));
@@ -166,10 +193,16 @@ export function mountBreeze(canvas: HTMLCanvasElement, img: HTMLImageElement, fi
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       t += dt;
+      // eased like a power3-out tween: quick to answer, slow to settle
       gustTarget *= Math.pow(0.25, dt);
       gust += (gustTarget - gust) * (1 - Math.pow(0.05, dt));
+      for (let i = 0; i < 2; i++) {
+        windTarget[i] *= Math.pow(0.18, dt);
+        wind[i] += (windTarget[i] - wind[i]) * (1 - Math.pow(0.04, dt));
+      }
       g.uniform1f(uT, t + 0.6);
       g.uniform1f(uGust, gust);
+      g.uniform2f(uWind, wind[0], wind[1]);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
       if (first) {
         first = false;

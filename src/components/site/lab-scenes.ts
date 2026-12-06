@@ -39,7 +39,7 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
   const breeze = $<HTMLElement>('[data-breeze]');
   const bImg = breeze?.querySelector('img');
   const bCanvas = breeze?.querySelector('canvas');
-  if (bImg && bCanvas) cleanups.push(mountBreeze(bCanvas, bImg, '/campaign/hero-field.webp', { size: [1672, 941] }));
+  if (bImg && bCanvas) cleanups.push(mountBreeze(bCanvas, bImg, '/campaign/hero-field.webp', '/campaign/hero-flow.webp', { size: [1672, 941] }));
 
   // ── Hero slideshow ───────────────────────────────────────────────
   const slides = $$<HTMLElement>('.l-slide');
