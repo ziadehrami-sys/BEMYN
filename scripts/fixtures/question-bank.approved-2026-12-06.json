@@ -217,7 +217,8 @@
           }
         }
       }
-    ]
+    ],
+    "active": false
   },
   {
     "id": "scalp_flakes",
@@ -483,7 +484,8 @@
           }
         }
       }
-    ]
+    ],
+    "active": false
   },
   {
     "id": "thickness_self",

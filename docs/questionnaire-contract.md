@@ -98,10 +98,21 @@ and separately proves that nothing else moved.
 3. **Prices (JOD):** shampoo 23 · conditioner 23 · hair mask 26 · leave-in 17 ·
    hijabi spray 17 · growth tonic 29.
 
+4. **No optional at-home tests (2026-12-07).** `scalp_tissue_test` and `thickness_thread`
+   are switched off (`active = false`), so no customer is asked to fetch a tissue or a
+   thread. The thread comparison now sits in the help line of `thickness_self`, and the spray
+   test no longer says "optional". Simulated on 2,000 realistic customers: about 1.4 fewer
+   questions on average, readings right 87.2% → 85.9% (within simulation noise).
+   Migration: `migrations/009_no_optional_tests.sql`.
+
 ## Proposals for review (not implemented)
 
 These would change the contract, so they are flagged instead of made:
 
+0. **Lower the stop rule from 95% to 85% confidence** (admin setting `confidence_threshold`).
+   With realistic answers almost no customer reaches 95% on all six readings, so nearly
+   everyone answers every useful question (about 15). At 85%: about 12.6 questions, the same
+   share of readings right (simulated on 2,000 customers).
 1. **`porosity_spray_test` has no skip option.** The engine only asks it when it is the
    most useful remaining question, but a customer without a spray bottle has to guess.
    Proposal: add a `later` option with equal likelihoods (adds no evidence), like the

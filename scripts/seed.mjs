@@ -23,13 +23,13 @@ const bank = JSON.parse(readFileSync(join(root, 'data/question-bank.json'), 'utf
 let qCount = 0;
 for (const qn of bank) {
   const sql = `INSERT INTO questions (id, dimension, prompt_en, prompt_ar, help_en, help_ar, effort_seconds, decisive, is_microtest, active, sort, options)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,true,$10,$11)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$12,$10,$11)
      ON CONFLICT (id) DO ${forceQuestions ? `UPDATE SET dimension=EXCLUDED.dimension, prompt_en=EXCLUDED.prompt_en, prompt_ar=EXCLUDED.prompt_ar,
         help_en=EXCLUDED.help_en, help_ar=EXCLUDED.help_ar, effort_seconds=EXCLUDED.effort_seconds, decisive=EXCLUDED.decisive,
-        is_microtest=EXCLUDED.is_microtest, sort=EXCLUDED.sort, options=EXCLUDED.options, updated_at=now()` : 'NOTHING'}`;
+        is_microtest=EXCLUDED.is_microtest, active=EXCLUDED.active, sort=EXCLUDED.sort, options=EXCLUDED.options, updated_at=now()` : 'NOTHING'}`;
   const r = await db.query(sql, [
     qn.id, qn.dimension, qn.prompt_en, qn.prompt_ar, qn.help_en ?? null, qn.help_ar ?? null,
-    qn.effort_seconds, qn.decisive, qn.is_microtest, qn.sort, JSON.stringify(qn.options),
+    qn.effort_seconds, qn.decisive, qn.is_microtest, qn.sort, JSON.stringify(qn.options), qn.active !== false,
   ]);
   qCount += r.rowCount;
 }

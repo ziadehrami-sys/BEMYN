@@ -44,13 +44,19 @@ export default function Checkout(p: Props) {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ sessionId: p.sessionId, skus, type, provider, referralCode: referral, shipping: ship }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Error');
+      const body = JSON.stringify({ sessionId: p.sessionId, skus, type, provider, referralCode: referral, shipping: ship });
+      const send = () => fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+      // A server that is just waking up can answer with an empty page. Try once more before
+      // telling her anything, and never show her a raw technical message.
+      let res = await send();
+      let data = await res.json().catch(() => null);
+      if (!data && res.status >= 500) {
+        await new Promise((r) => setTimeout(r, 1200));
+        res = await send();
+        data = await res.json().catch(() => null);
+      }
+      if (!data) throw new Error(t['checkout.retry']);
+      if (!res.ok) throw new Error(data.error || t['checkout.retry']);
       window.location.href = data.redirect;
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

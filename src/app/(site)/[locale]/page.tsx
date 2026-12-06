@@ -165,7 +165,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="l-wrap l-problem-grid">
           <div className="l-problem-copy">
             <span className="l-eyebrow l-eyebrow--dark">{t['lab.p_eyebrow']}</span>
-            <h2 id="l-problem-title">{t['lab.p_title']}</h2>
+            <h2 id="l-problem-title" className="v-split">
+              <span>{t['lab.p_title']}</span> <em>{t['v.pl_title2']}</em>
+            </h2>
             <p>{t['v.pl_body']}</p>
           </div>
           <div className="l-loop" aria-hidden="true">
@@ -182,19 +184,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </ol>
           </div>
         </div>
-        <div className="l-wrap v-cost">
-          <h3 data-reveal>{t['v.pc_title']}</h3>
-          <ol>
-            {[1, 2, 3].map((n) => (
-              <li key={n} data-reveal style={{ transitionDelay: `${(n - 1) * 110}ms` }}>
-                <b>{t[`v.pc${n}_t`]}</b>
-                <span>{t[`v.pc${n}_b`]}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="v-cost-end" data-reveal>
-            {t['v.pc_end']}
-          </p>
+        <div className="l-wrap v-turn">
           <p className="v-stat" data-reveal>
             <b dir="ltr">{t['v.stat_n']}</b>
             <span>
@@ -210,6 +200,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="l-belief-body" data-reveal>
             {t['v.pt_body']}
           </p>
+        </div>
+        <div className="l-wrap v-cost">
+          <h3 data-reveal>{t['v.pc_title']}</h3>
+          <ol>
+            {[1, 2, 3].map((n) => (
+              <li key={n} data-reveal style={{ transitionDelay: `${(n - 1) * 110}ms` }}>
+                <b>{t[`v.pc${n}_t`]}</b>
+                <span>{t[`v.pc${n}_b`]}</span>
+              </li>
+            ))}
+          </ol>
         </div>
         <div className="l-wrap">
           <dl className="l-facts">

@@ -217,7 +217,8 @@
           }
         }
       }
-    ]
+    ],
+    "active": false
   },
   {
     "id": "scalp_flakes",
@@ -487,7 +488,8 @@
       }
     ],
     "help_en": "Only if you have a thread nearby.",
-    "help_ar": "بس إذا في خيط جنبك."
+    "help_ar": "بس إذا في خيط جنبك.",
+    "active": false
   },
   {
     "id": "thickness_self",
@@ -536,8 +538,8 @@
         }
       }
     ],
-    "help_en": "One hair, not how much hair you have.",
-    "help_ar": "شعرة وحدة، مش كثافة شعرك."
+    "help_en": "One hair, not how much hair you have. Picture a sewing thread: thinner is fine, about the same is medium, thicker is thick.",
+    "help_ar": "شعرة وحدة، مش كمية الشعر. تخيّلي خيط خياطة: إذا أرفع منه فهي رفيعة، إذا قدّه فهي متوسطة، إذا أسمك منه فهي سميكة."
   },
   {
     "id": "thickness_rich_products",
@@ -703,8 +705,8 @@
   {
     "id": "porosity_spray_test",
     "dimension": "porosity",
-    "prompt_en": "Optional quick check: spray a little water on dry hair. After a few seconds, the water…",
-    "prompt_ar": "فحص سريع (اختياري): رشّي شوية مي على شعر ناشف. بعد كم ثانية، المي…",
+    "prompt_en": "Spray a little water on dry hair. After a few seconds, the water…",
+    "prompt_ar": "رشّي شوية مي على شعر ناشف. بعد كم ثانية، المي…",
     "effort_seconds": 20,
     "decisive": true,
     "is_microtest": true,

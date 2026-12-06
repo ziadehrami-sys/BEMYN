@@ -536,8 +536,8 @@
     "ar": "bemyn بتعمل عناية شخصية بالشعر، مركّبة في المملكة المتحدة ومصنوعة في الأردن بترخيص من Amka UK، حسب هويّة شعرك: الفروة، الشكل، سماكة الشعرة، المسامية، التلف والحجاب."
   },
   "announce.text": {
-    "en": "Made to order in Jordan · Cash on delivery across the kingdom",
-    "ar": "مصنوع حسب الطلب بالأردن · الدفع عند الاستلام بكل المملكة"
+    "en": "Made to order in Jordan · Free delivery · Cash on delivery",
+    "ar": "مصنوع حسب الطلب بالأردن · توصيل مجاني · الدفع عند الاستلام"
   },
   "nav.haircare": {
     "en": "Haircare",
@@ -612,12 +612,12 @@
     "ar": "اشتراكك بيمشي على راحتك."
   },
   "home.promise_3_title": {
-    "en": "Cash on delivery",
-    "ar": "الدفع عند الاستلام"
+    "en": "Free delivery, pay on arrival",
+    "ar": "توصيل مجاني، والدفع عند الاستلام"
   },
   "home.promise_3_body": {
-    "en": "Pay when your formula arrives, anywhere in Jordan.",
-    "ar": "ادفعي لما توصلك تركيبتك، بأي مكان بالأردن."
+    "en": "Delivery is free anywhere in Jordan. Pay in cash when your formula arrives.",
+    "ar": "التوصيل مجاني لأي مكان بالأردن. وبتدفعي كاش لما توصلك تركيبتك."
   },
   "home.promise_4_title": {
     "en": "Private by design",
@@ -1468,12 +1468,12 @@
     "ar": "شو يعني هاد لتركيبتك"
   },
   "lab.p_eyebrow": {
-    "en": "The Trade-Off Loop",
-    "ar": "دوّامة التنازلات"
+    "en": "All at once",
+    "ar": "كلّه مع بعض"
   },
   "lab.p_title": {
-    "en": "Fix one thing. Break another.",
-    "ar": "بتصلّحي إشي، بيخرب إشي."
+    "en": "Others fix one thing and break another.",
+    "ar": "غيرنا بيصلّح إشي وبيخرّب إشي."
   },
   "lab.p_body": {
     "en": "Mass-made haircare is built for no one in particular. So you settle for the least wrong bottle, and start again.",
@@ -1684,72 +1684,72 @@
     "ar": "بنت شعرها كيرلي من جهة وسبل من الجهة التانية"
   },
   "v.ps_eyebrow": {
-    "en": "The shelf",
-    "ar": "الرف"
+    "en": "The difference",
+    "ar": "الفرق"
   },
   "v.ps_title1": {
-    "en": "Not the right one.",
-    "ar": "مش الصح."
+    "en": "Others give you the least wrong option.",
+    "ar": "غيرنا بيعطيكِ الخيار الأقل غلط."
   },
   "v.ps_title2": {
-    "en": "Just the least wrong one.",
-    "ar": "بس الأقل غلط."
+    "en": "bemyn gives you the right one.",
+    "ar": "bemyn بتعطيكِ الصح."
   },
   "v.ps_body": {
-    "en": "Somewhere on a crowded pharmacy shelf, she picks a bottle made for the widest possible crowd. No one asked about her hair, her climate, or whether it spends the day under a hijab. She buys it anyway, because it is the best available.",
-    "ar": "على رف صيدلية مزحوم، بتختار قنينة معمولة لأكبر عدد ممكن من الناس. ما حدا سألها عن شعرها، ولا عن الطقس، ولا إذا شعرها بيقضي يومه تحت الحجاب. وبتشتريها، لأنها أحسن الموجود."
+    "en": "Frizz that’s back by noon. Roots that get oily under the hijab while the ends stay thirsty. Curls that won’t hold. A shelf bottle is made for the widest possible crowd, so you settle for the least bad. bemyn starts from your hair and makes the one that fits it.",
+    "ar": "نفشة بترجع قبل الظهر. جذور بتدهّن تحت الحجاب والأطراف عطشانة. كيرلي ما بيثبت. قنينة الرف معمولة لأكبر عدد ممكن من الناس، فبترضي بالأقل سوءاً. bemyn بتبلّش من شعرك، وبتعمل اللي بيناسبه."
   },
   "v.ps_alt": {
     "en": "A shelf of identical bottles for everyone, next to bottles with a name on each",
     "ar": "رف قناني متشابهة للكل، وجنبه قناني على كل وحدة اسم"
   },
   "v.pl_body": {
-    "en": "She wasn't building a routine. She was managing the damage of the last product with the next one.",
-    "ar": "ما كانت تبني روتين. كانت تصلّح خراب المنتج اللي قبل بالمنتج اللي بعده."
+    "en": "Your scalp, your strands, your ends and your hijab are weighed together in one formula, so fixing the frizz never costs you your roots.",
+    "ar": "فروتك، وشعرك، وأطرافك، وحجابك، كلهم بينحسبوا مع بعض بتركيبة وحدة، فتصليح النفشة ما بيكون على حساب جذورك."
   },
   "v.pc_title": {
-    "en": "Over the years, it adds up.",
-    "ar": "ومع السنين، بتتراكم."
+    "en": "What changes with bemyn",
+    "ar": "شو بيتغيّر مع bemyn"
   },
   "v.pc1_t": {
-    "en": "She loses money",
-    "ar": "بتخسر مصاري"
+    "en": "Your money goes further",
+    "ar": "مصاريكِ بمحلّها"
   },
   "v.pc1_b": {
-    "en": "on products that don't deliver.",
-    "ar": "على منتجات ما بتعطي اللي وعدت فيه."
+    "en": "No more half-used bottles at the back of the cupboard.",
+    "ar": "خلص من القناني النص مستعملة بآخر الخزانة."
   },
   "v.pc2_t": {
-    "en": "She loses time",
-    "ar": "بتخسر وقت"
+    "en": "Your time comes back",
+    "ar": "وقتكِ برجعلك"
   },
   "v.pc2_b": {
-    "en": "on routines that never quite work.",
-    "ar": "على روتينات عمرها ما زبطت."
+    "en": "No more trying routine after routine to find the one that works.",
+    "ar": "خلص من تجربة روتين ورا روتين لتلاقي اللي بيزبط."
   },
   "v.pc3_t": {
-    "en": "She loses confidence",
-    "ar": "بتخسر ثقتها"
+    "en": "Your confidence returns",
+    "ar": "ثقتكِ بترجع"
   },
   "v.pc3_b": {
-    "en": "quietly, in herself.",
-    "ar": "بهدوء، بنفسها."
+    "en": "When the formula fits, you stop blaming your hair.",
+    "ar": "لما التركيبة تناسبك، بتبطّلي تلومي شعرك."
   },
   "v.pc_end": {
-    "en": "Until she believes the problem is her hair.",
-    "ar": "لحد ما تصدّق إنّ المشكلة بشعرها."
+    "en": "The problem was never your hair.",
+    "ar": "المشكلة عمرها ما كانت بشعرك."
   },
   "v.stat_n": {
-    "en": "11%",
-    "ar": "11%"
+    "en": "89%",
+    "ar": "89%"
   },
   "v.stat": {
-    "en": "of women love everything about their hair.",
-    "ar": "بس من النساء بيحبّوا كل إشي بشعرهم."
+    "en": "of women don’t love everything about their hair.",
+    "ar": "من النساء ما بيحبّوا كل إشي بشعرهم."
   },
   "v.stat_src": {
-    "en": "Dove Hair study, United States",
-    "ar": "دراسة Dove Hair، الولايات المتحدة"
+    "en": "Dove Hair study, United States: only 11% do",
+    "ar": "دراسة Dove Hair، الولايات المتحدة: 11% بس بيحبّوه كلّه"
   },
   "v.pt_title1": {
     "en": "You don't have bad hair.",
@@ -1814,5 +1814,13 @@
   "v.jod": {
     "en": "JOD",
     "ar": "دينار"
+  },
+  "checkout.retry": {
+    "en": "We couldn't place your order just now. Please tap Place order again; nothing was charged.",
+    "ar": "ما قدرنا نسجّل طلبك هلّق. اضغطي \"أكّدي الطلب\" مرة ثانية، وما انخصم ولا إشي."
+  },
+  "v.pl_title2": {
+    "en": "bemyn handles it all at once.",
+    "ar": "bemyn بتعالج كلّه مع بعض."
   }
 }

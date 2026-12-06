@@ -34,6 +34,14 @@ export async function POST(req: Request) {
 
   const s = await ownedSession(b.sessionId);
   if (!s || !s.customer_id) return bad('Session not found', 404);
+
+  // A double tap, or the checkout retrying after a slow first answer, must not create a
+  // second order: return the one this Hair ID placed in the last few minutes.
+  const recent = await one<{ id: string; payment_provider: string }>(
+    `SELECT id, payment_provider FROM orders WHERE session_id = $1 AND created_at > now() - interval '3 minutes' ORDER BY created_at DESC LIMIT 1`,
+    [s.id],
+  );
+  if (recent && recent.payment_provider === 'cod') return json({ ok: true, orderId: recent.id, redirect: `/${s.locale}/order/${recent.id}` });
   const settings = await getSettings();
   if (!settings.cities.includes(b.shipping.city)) return bad('We do not deliver to that city yet.');
   const phone = normalizePhone(b.shipping.phone);
