@@ -3,14 +3,22 @@ import Checkout from '@/components/site/Checkout';
 import { getContent } from '@/lib/content';
 import { one, q } from '@/lib/db';
 import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
+import { ADD_ONS } from '@/lib/routine';
 import { Locale } from '@/lib/i18n';
 import { enabledProviders } from '@/lib/payments';
 import { getSettings } from '@/lib/settings';
 
 export const metadata = { robots: { index: false, follow: false } };
 
-export default async function CheckoutPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
+export default async function CheckoutPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams?: Promise<{ add?: string }>;
+}) {
   const { id } = await params;
+  const add = (await searchParams)?.add;
   const locale = (await params).locale as Locale;
   const s = await ownedSession(id);
   const hairId = s ? effectiveHairId(s) : null;
@@ -20,7 +28,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
     getSettings(),
     q<{ sku: string; kind: string; name_en: string; name_ar: string; price_jod: string }>(
       `SELECT sku, kind, name_en, name_ar, price_jod FROM products WHERE active AND sku = ANY($1::text[]) ORDER BY array_position(ARRAY['shampoo','conditioner','mask','leave_in','other','serum'], kind)`,
-      [s.recommended_skus],
+      [[...s.recommended_skus, ...ADD_ONS]],
     ),
     one<{ name: string | null; phone: string | null }>('SELECT name, phone FROM customers WHERE id = $1', [s.customer_id]),
   ]);
@@ -51,6 +59,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
           name: ar ? p.name_ar : p.name_en,
           price: Number(p.price_jod),
         }))}
+        initial={[...s.recommended_skus, ...(add && (ADD_ONS as readonly string[]).includes(add) ? [add] : [])]}
         providers={providers}
         cities={settings.cities}
         deliveryFee={settings.delivery_fee_jod}

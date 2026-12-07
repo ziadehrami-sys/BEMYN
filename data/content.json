@@ -1960,12 +1960,12 @@
     "ar": "ابدأي من جديد"
   },
   "offer.routine4": {
-    "en": "Full routine offer · 4 products for 70 JOD",
-    "ar": "عرض الروتين الكامل · ٤ منتجات بـ ٧٠ دينار"
+    "en": "Your routine · 4 products for 70 JOD",
+    "ar": "روتينك · ٤ منتجات بـ ٧٠ دينار"
   },
   "offer.routine5": {
-    "en": "Full routine with hijab care · 5 products for 80 JOD",
-    "ar": "الروتين الكامل مع عناية الحجاب · ٥ منتجات بـ ٨٠ دينار"
+    "en": "The full haircare journey · 80 JOD",
+    "ar": "رحلة العناية الكاملة · ٨٠ دينار"
   },
   "result.likely": {
     "en": "likely",
@@ -1992,12 +1992,12 @@
     "ar": "ضمن العرض"
   },
   "checkout.keep_offer4": {
-    "en": "Keep all four products to get your full routine for {price} JOD.",
-    "ar": "خلّي المنتجات الأربعة لتاخدي روتينك الكامل بـ {price} دينار."
+    "en": "Keep 4 products to get them for {price} JOD.",
+    "ar": "خلّي ٤ منتجات لتاخديهم بـ {price} دينار."
   },
   "checkout.keep_offer5": {
-    "en": "Keep all five products to get your full routine with hijab care for {price} JOD.",
-    "ar": "خلّي المنتجات الخمسة لتاخدي روتينك الكامل مع عناية الحجاب بـ {price} دينار."
+    "en": "Keep 5 or more products for the full haircare journey at {price} JOD.",
+    "ar": "خلّي ٥ منتجات أو أكثر لرحلة العناية الكاملة بـ {price} دينار."
   },
   "offer.label": {
     "en": "Routine offer",
@@ -2166,5 +2166,21 @@
   "account.sign_out": {
     "en": "Sign out",
     "ar": "تسجيل الخروج"
+  },
+  "offer.gift": {
+    "en": "Hijab scalp care · our gift",
+    "ar": "عناية فروة المحجبات · هدية منّا"
+  },
+  "result.gift": {
+    "en": "Free with your routine",
+    "ar": "مجاناً مع روتينك"
+  },
+  "checkout.gift": {
+    "en": "free gift",
+    "ar": "هدية مجانية"
+  },
+  "checkout.add_for": {
+    "en": "Add the {name}: {total} JOD in total",
+    "ar": "ضيفي {name}: المجموع {total} دينار"
   }
 }

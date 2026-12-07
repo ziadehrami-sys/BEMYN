@@ -322,6 +322,24 @@ export function answerToEvidence(q: Question, answer: string): Evidence[] {
       createdAt: now,
     });
   }
+  // Answers that set a reading outright: counted as a plain statement, so it settles that
+  // reading and is not asked again.
+  for (const [dim, cls] of Object.entries(opt.sets ?? {}) as [Dim, string][]) {
+    const likelihood = Object.fromEntries(DIM_CLASSES[dim].map((c) => [c, c === cls ? 1 : 1e-6]));
+    out.push({
+      id: `${q.id}:${optionId}:${dim}:sets`,
+      dim,
+      source: 'answer',
+      likelihood,
+      reliability: 1,
+      confirmed: true,
+      note_en: `You answered "${opt.label_en}" to "${q.prompt_en}"`,
+      note_ar: `جوابك "${opt.label_ar}" على سؤال "${q.prompt_ar}"`,
+      questionId: q.id,
+      optionId,
+      createdAt: now,
+    });
+  }
   return out;
 }
 

@@ -2685,3 +2685,34 @@ html[dir='rtl'] .r-story-text .r-story-open {
     display: none;
   }
 }
+/* "Add the mask: 70 JOD in total" */
+.r-upsell,
+.c-upsell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--a-plum);
+  background: var(--a-mist);
+  border: 1.5px dashed var(--a-plum);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.r-upsell:hover,
+.c-upsell:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+.r-upsell span,
+.c-upsell span {
+  font-size: 22px;
+  line-height: 1;
+}

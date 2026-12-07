@@ -79,6 +79,13 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
   const { reasons } = recommendRoutine({ hairId, mapped: products.filter((p) => p.kind === 'shampoo' || p.kind === 'conditioner'), answers: s.answers, goals });
   const basket = priceBasket(products.map((p) => ({ sku: p.sku, kind: p.kind, price: Number(p.price_jod) })));
   const inOffer = new Set(basket.bundle?.skus ?? []);
+  // With 3 products she is offered one more (mask first) for 70 JOD in total.
+  const upsellPick = basket.upsell
+    ? await one<{ sku: string; name_en: string; name_ar: string }>(
+        `SELECT sku, name_en, name_ar FROM products WHERE active AND sku = ANY($1::text[]) AND NOT (sku = ANY($2::text[])) ORDER BY array_position($1::text[], sku) LIMIT 1`,
+        [['MK-01', 'GT-01', 'LI-01'], s.recommended_skus],
+      )
+    : null;
   const pname = (sku: string) => {
     const p = products.find((x) => x.sku === sku);
     return p ? (ar ? p.name_ar : p.name_en) : sku;
@@ -254,6 +261,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
                     {Number(p.price_jod).toFixed(2)} JOD
                   </span>
                   {inOffer.has(p.sku) && <span className="r-in-offer">{t['result.in_offer']}</span>}
+                  {basket.gift?.sku === p.sku && <span className="r-in-offer">{t['result.gift']}</span>}
                 </div>
               </article>
             ))}
@@ -271,6 +279,12 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
                 <s>{basket.bundle.regular.toFixed(2)}</s> <b>{basket.bundle.price.toFixed(2)} JOD</b>
               </div>
             </div>
+          )}
+          {basket.upsell && upsellPick && (
+            <Link className="r-upsell" href={`/${locale}/checkout/${s.id}?add=${upsellPick.sku}`}>
+              {(t['checkout.add_for'] ?? '').replace('{name}', ar ? upsellPick.name_ar : upsellPick.name_en).replace('{total}', basket.upsell.total.toFixed(0))}
+              <span aria-hidden="true">+</span>
+            </Link>
           )}
           {basket.bundle && basket.extras.length > 0 && (
             <p className="r-extras">

@@ -13,6 +13,9 @@
 import { parseHairId } from './engine/engine';
 import type { AnswerRecord } from './engine/types';
 
+/** Products she can add to her routine in the cart (the shampoo and conditioner are hers alone). */
+export const ADD_ONS = ['MK-01', 'LI-01', 'GT-01'] as const;
+
 export const SKU = { mask: 'MK-01', leaveIn: 'LI-01', hijabi: 'HJ-01', serum: 'GT-01' } as const;
 
 export type Reason = { en: string; ar: string };
@@ -77,15 +80,16 @@ export function recommendRoutine(input: RoutineInput): Routine {
     };
   }
 
-  if (!hijab || mask) {
-    skus.push(SKU.leaveIn);
-    reasons[SKU.leaveIn] = { en: 'A light spray for your lengths between washes.', ar: 'سبراي خفيف لأطوالك بين الغسلات.' };
-  }
+  // Every routine has the leave-in for her lengths; with hijab, scalp care comes as well
+  // (free with 3 or more products, see bundles.ts).
+  skus.push(SKU.leaveIn);
+  reasons[SKU.leaveIn] = { en: 'A light spray for your lengths between washes.', ar: 'سبراي خفيف لأطوالك بين الغسلات.' };
   if (hijab) {
     skus.push(SKU.hijabi);
-    reasons[SKU.hijabi] = mask
-      ? { en: 'Care for your scalp, which spends the day under hijab. The leave-in looks after your lengths.', ar: 'عناية لفروتك اللي بتقضي يومها تحت الحجاب. والليف إن بيهتم بأطوالك.' }
-      : { en: 'Care for your scalp, which spends the day under hijab.', ar: 'عناية لفروتك اللي بتقضي يومها تحت الحجاب.' };
+    reasons[SKU.hijabi] = {
+      en: 'Care for your scalp, which spends the day under hijab. Our gift with your routine.',
+      ar: 'عناية لفروتك اللي بتقضي يومها تحت الحجاب. هدية منّا مع روتينك.',
+    };
   }
 
   const shed = sheddingSeen(input.answers);

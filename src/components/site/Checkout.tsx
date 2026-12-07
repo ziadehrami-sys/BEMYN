@@ -18,11 +18,13 @@ interface Props {
   subDiscountPct: number;
   intervalWeeks: number;
   prefill: { name: string; phone: string };
+  /** Ticked at the start: her routine (plus anything she chose to add on the result page). */
+  initial?: string[];
 }
 
 export default function Checkout(p: Props) {
   const { t } = p;
-  const [skus, setSkus] = useState<string[]>(p.products.map((x) => x.sku));
+  const [skus, setSkus] = useState<string[]>(p.initial ? p.products.map((x) => x.sku).filter((x) => p.initial!.includes(x)) : p.products.map((x) => x.sku));
   const [type, setType] = useState<'one_time' | 'subscription'>('one_time');
   const [provider, setProvider] = useState(p.providers[0]?.id ?? 'cod');
   const [ship, setShip] = useState({ name: p.prefill.name, phone: p.prefill.phone, city: p.cities[0] ?? '', area: '', email: '', notes: '' });
@@ -31,7 +33,7 @@ export default function Checkout(p: Props) {
   const [error, setError] = useState<string | null>(null);
 
   // Same offer rules as the result page and the order API: the totals follow every tick.
-  const full = useMemo(() => priceBasket(p.products.map((x) => ({ sku: x.sku, kind: x.kind, price: x.price }))), [p.products]);
+  const full = useMemo(() => priceBasket(p.products.filter((x) => !p.initial || p.initial.includes(x.sku)).map((x) => ({ sku: x.sku, kind: x.kind, price: x.price }))), [p.products, p.initial]);
   const totals = useMemo(() => {
     const basket = priceBasket(p.products.filter((x) => skus.includes(x.sku)).map((x) => ({ sku: x.sku, kind: x.kind, price: x.price })));
     const subtotal = basket.total;
@@ -41,7 +43,9 @@ export default function Checkout(p: Props) {
   }, [skus, type, p]);
   const inOffer = new Set(totals.basket.bundle?.skus ?? []);
   // She unticked something that the offer needs: say what it costs her, once, plainly.
-  const lostOffer = full.bundle && (!totals.basket.bundle || totals.basket.bundle.price < full.bundle.price) ? full.bundle : null;
+  // With 3 products: one tap adds the next product and the 4-product price (70 JOD) applies.
+  const nextAdd = totals.basket.upsell ? ['MK-01', 'GT-01', 'LI-01'].map((x) => p.products.find((y) => y.sku === x)).find((x) => x && !skus.includes(x.sku)) : undefined;
+  const lostOffer = !nextAdd && full.bundle && (!totals.basket.bundle || totals.basket.bundle.price < full.bundle.price) ? full.bundle : null;
 
   const fmt = (n: number) => `${n.toFixed(2)} JOD`;
   const set = (k: keyof typeof ship) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setShip((s) => ({ ...s, [k]: e.target.value }));
@@ -102,6 +106,7 @@ export default function Checkout(p: Props) {
                   <span className="c-price" dir="ltr">
                     {fmt(x.price)}
                     {on && inOffer.has(x.sku) && <small className="c-in-offer">{t['checkout.in_offer']}</small>}
+                    {on && totals.basket.gift?.sku === x.sku && <small className="c-in-offer">{t['checkout.gift']}</small>}
                   </span>
                 </label>
               </li>
@@ -124,6 +129,12 @@ export default function Checkout(p: Props) {
           </button>
         </div>
 
+        {nextAdd && totals.basket.upsell && (
+          <button type="button" className="c-upsell" onClick={() => setSkus((x) => [...x, nextAdd.sku])}>
+            {(t['checkout.add_for'] ?? '').replace('{name}', nextAdd.name).replace('{total}', totals.basket.upsell.total.toFixed(0))}
+            <span aria-hidden="true">+</span>
+          </button>
+        )}
         {lostOffer && (
           <p className="c-offer-hint" role="status">
             {(t[lostOffer.id === 'routine5' ? 'checkout.keep_offer5' : 'checkout.keep_offer4'] ?? '').replace('{price}', lostOffer.price.toFixed(0))}
@@ -137,7 +148,13 @@ export default function Checkout(p: Props) {
           {totals.basket.bundle && (
             <div className="c-offer">
               <dt>{t[`offer.${totals.basket.bundle.id}`]}</dt>
-              <dd dir="ltr">−{fmt(totals.basket.saving)}</dd>
+              <dd dir="ltr">−{fmt(totals.basket.bundle.regular - totals.basket.bundle.price)}</dd>
+            </div>
+          )}
+          {totals.basket.gift && (
+            <div className="c-offer">
+              <dt>{t['offer.gift']}</dt>
+              <dd dir="ltr">−{fmt(totals.basket.gift.price)}</dd>
             </div>
           )}
           {totals.discount > 0 && (

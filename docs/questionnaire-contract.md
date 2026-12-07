@@ -128,6 +128,14 @@ Fixture: `scripts/fixtures/question-bank.approved-2026-12-07-review.json` (migra
 6. Shedding: the yes/no gate is gone. Everyone is asked once: "When you wash or brush your hair, do you see full-length hairs or half hairs?" Full-length or both → Growth Serum.
 7. No scents, no free-text hair questions (her name stays). Checkout asks for email instead of street; the courier calls for the address.
 
+## Founder rules: treatments and prices (2026-12-07, night)
+
+- Bleach, relaxer, chemical straightening or keratin: never "no damage" (at least medium), whatever she answers next (migration 013).
+- "Yeah, I agree" (dryness, frizz, lost shine) after one of them: severe damage, and porosity is set to high outright (the option `sets: { porosity: '2' }`, a confirmed statement that also stops the porosity questions).
+- "Some of these": medium to severe, leaning severe. "No": medium, with the history kept.
+- Every routine includes the leave-in; with hijab the scalp care comes as well.
+- Prices (`src/lib/bundles.ts`): the hijab scalp care is a free gift with 3 or more other products and is not counted; 4 products cost 70 JOD; 5 or more cost 80 JOD (the full haircare journey); with 3 products she is offered one more for 70 JOD in total. Her order can hold only her own shampoo and conditioner plus the add-ons (mask, leave-in, serum).
+
 ## Proposals for review (not implemented)
 
 These would change the contract, so they are flagged instead of made:

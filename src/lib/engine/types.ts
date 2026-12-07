@@ -100,6 +100,8 @@ export interface QuestionOption {
    * can type intuitive weights.
    */
   likelihoods: Partial<Record<Dim, Dist>>;
+  /** This answer sets a reading outright (e.g. "yes" after bleach → high porosity). */
+  sets?: Partial<Record<Dim, string>>;
 }
 
 export interface Question {

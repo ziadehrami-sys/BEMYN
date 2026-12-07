@@ -36,14 +36,28 @@ function walk(pick: Record<string, string> = {}, extra: Evidence[] = []) {
 }
 
 // ── 1. Chemical treatment: history, then one question about how her hair is now ─────────
-for (const [opt, want] of [['all', '2'], ['some', '1'], ['none', '0']] as const) {
+for (const [opt, want] of [['all', '2'], ['some', '12'], ['none', '12']] as const) {
   const r = walk({ damage_chemical: 'bleach', damage_after_treatment: opt });
   const i = r.asked.indexOf('damage_chemical');
   const generic = r.asked.slice(i + 2).filter((id) => ['damage_ends', 'damage_heat', 'damage_breakage'].includes(id));
-  check(`treatment + "${opt}": follow-up asked right after, damage D${want}, no further general damage question`,
-    r.asked[i + 1] === 'damage_after_treatment' && r.state.best.damage === want && generic.length === 0,
+  check(`treatment + "${opt}": follow-up asked right after, damage ${want === '12' ? 'medium or severe' : 'severe'}, no further general damage question`,
+    r.asked[i + 1] === 'damage_after_treatment' && want.includes(r.state.best.damage) && generic.length === 0,
     `next=${r.asked[i + 1]} D${r.state.best.damage} later=${generic.join(',') || 'none'}`);
 }
+{
+  // Founder rule: harsh chemicals are never "no damage"; "yes" means severe damage and high porosity.
+  for (const opt of ['all', 'some', 'none'])
+    for (const ends of ['healthy', 'some', 'thin']) {
+      const r = walk({ damage_chemical: 'bleach', damage_after_treatment: opt, damage_ends: ends, porosity_wetting: 'resists', porosity_drying: 'slow' });
+      if (r.state.best.damage === '0') check(`bleach + "${opt}" + ends "${ends}" is never D0`, false);
+    }
+  check('bleach, relaxer, straightening or keratin + "no": still at least medium damage', ['bleach', 'relaxer', 'straightening', 'keratin'].every((c) => walk({ damage_chemical: c, damage_after_treatment: 'none', damage_ends: 'healthy' }).state.best.damage !== '0'));
+  const yes = walk({ damage_chemical: 'straightening', damage_after_treatment: 'all', porosity_wetting: 'resists', porosity_drying: 'slow' });
+  check('"Yeah, I agree" after a harsh chemical: severe damage and high porosity, even against low-porosity answers', yes.state.best.damage === '2' && yes.state.best.porosity === '2', `D${yes.state.best.damage} P${yes.state.best.porosity}`);
+  const henna = walk({ damage_chemical: 'henna', damage_ends: 'healthy', damage_breakage: 'no' });
+  check('henna alone is not treated as harsh', henna.state.best.damage === '0' && !henna.asked.includes('damage_after_treatment'));
+}
+
 // ── 1b. Founder review (2026-12-07): plainer questions ──────────────────────────────
 {
   const r = walk({});
@@ -82,10 +96,9 @@ for (const [opt, want] of [['all', '2'], ['some', '1'], ['none', '0']] as const)
     const rt = recommendRoutine({ hairId: w.hairId, mapped, answers: w.answers });
     check(`shedding "${p}": Growth Serum ${serum ? 'added' : 'not added'}`, rt.skus.includes(SKU.serum) === serum);
   }
-  const base = walk({ damage_ends: 'healthy', damage_chemical: 'nothing', shed_pattern: 'few' });
-  const short = walk({ damage_ends: 'healthy', damage_chemical: 'nothing', shed_pattern: 'short' });
-  check('half hairs that snapped lean the routine toward repair', short.state.posteriors.damage['2'] > base.state.posteriors.damage['2'],
-    `${base.state.posteriors.damage['2'].toFixed(2)} → ${short.state.posteriors.damage['2'].toFixed(2)}`);
+  const sq = Q.find((x) => x.id === 'shed_pattern')!;
+  const lr = (o: string) => { const l = answerToEvidence(sq, o)[0].likelihood; return l['2'] / l['0']; };
+  check('half hairs that snapped lean the routine toward repair', lr('short') > 1 && lr('short') > lr('few') * 5, `${lr('few').toFixed(2)} → ${lr('short').toFixed(2)}`);
   for (const g of ['length', 'volume']) {
     const rt = recommendRoutine({ hairId: 'B W1 P2 D1', mapped, goals: [g] });
     check(`goal "${g}" adds the Growth Serum, with no medical claim in its reason`,
@@ -150,12 +163,12 @@ for (const [opt, want] of [['all', '2'], ['some', '1'], ['none', '0']] as const)
     const ok =
       rt.skus.includes(SKU.mask) === mask &&
       rt.skus.includes(SKU.hijabi) === hijab &&
-      rt.skus.includes(SKU.leaveIn) === (!hijab || mask) &&
+      rt.skus.includes(SKU.leaveIn) &&
       new Set(rt.skus).size === rt.skus.length;
     if (!ok) bad++;
     n++;
   }
-  check('324 Hair IDs: mask for fine/curly/D2; one leave-in unless hijab + full routine; no duplicates', bad === 0, `${n - bad}/${n}`);
+  check('324 Hair IDs: mask for fine/curly/D2; leave-in always; hijab scalp care with hijab; no duplicates', bad === 0, `${n - bad}/${n}`);
 }
 
 // ── 5. Routine offers, from results through cart ───────────────────────────────────
@@ -165,19 +178,20 @@ for (const [opt, want] of [['all', '2'], ['some', '1'], ['none', '0']] as const)
   };
   const basket = (skus: string[], qty: Record<string, number> = {}) => priceBasket(skus.map((s) => ({ sku: s, kind: P[s][0], price: P[s][1], qty: qty[s] ?? 1 })));
   const four = ['SH-BN-G', 'CO-W2-L', SKU.mask, SKU.leaveIn];
-  const five = [...four, SKU.hijabi];
   const cases: [string, ReturnType<typeof basket>, number, string | null][] = [
-    ['4-product routine', basket(four), 70, 'routine4'],
-    ['5-product routine with Hijabi Leave-In', basket(five), 80, 'routine5'],
-    ['hijab, no mask (Hijabi Leave-In is her leave-in): catalog price', basket(['SH-BN-G', 'CO-W2-L', SKU.hijabi]), 63, null],
-    ['4 with the Hijabi Leave-In as her leave-in', basket(['SH-BN-G', 'CO-W2-L', SKU.mask, SKU.hijabi]), 70, 'routine4'],
-    ['4-product routine + Growth Serum at catalog price', basket([...four, SKU.serum]), 99, 'routine4'],
-    ['5-product routine + Growth Serum', basket([...five, SKU.serum]), 109, 'routine5'],
-    ['mask removed from the routine: back to catalog prices', basket(['SH-BN-G', 'CO-W2-L', SKU.leaveIn]), 63, null],
-    ['leave-in removed from the 5: still the 4-product offer', basket(['SH-BN-G', 'CO-W2-L', SKU.mask, SKU.hijabi]), 70, 'routine4'],
-    ['two shampoos in a 4-product routine: one in the offer, one at catalog price', basket(four, { 'SH-BN-G': 2 }), 93, 'routine4'],
+    ['4 products', basket(four), 70, 'routine4'],
+    ['4 products + hijab scalp care (free gift)', basket([...four, SKU.hijabi]), 70, 'routine4'],
+    ['5 products: the full haircare journey', basket([...four, SKU.serum]), 80, 'routine5'],
+    ['5 products + hijab scalp care (free gift)', basket([...four, SKU.serum, SKU.hijabi]), 80, 'routine5'],
+    ['3 products: catalog prices', basket(['SH-BN-G', 'CO-W2-L', SKU.leaveIn]), 63, null],
+    ['3 products + hijab scalp care: catalog prices, the scalp care free', basket(['SH-BN-G', 'CO-W2-L', SKU.leaveIn, SKU.hijabi]), 63, null],
+    ['2 products + hijab scalp care: no gift below 3', basket(['SH-BN-G', 'CO-W2-L', SKU.hijabi]), 63, null],
     ['shampoo and conditioner only', basket(['SH-BN-G', 'CO-W2-L']), 46, null],
+    ['two shampoos in a 4-product routine: one in the offer, one at catalog price', basket(four, { 'SH-BN-G': 2 }), 93, 'routine4'],
   ];
+  const up = basket(['SH-BN-G', 'CO-W2-L', SKU.leaveIn, SKU.hijabi]).upsell;
+  check('with 3 products she is offered one more for 70 JOD in total', up?.total === 70, JSON.stringify(up));
+  check('hijab scalp care is the gift with 3 or more products', basket(['SH-BN-G', 'CO-W2-L', SKU.leaveIn, SKU.hijabi]).gift?.sku === SKU.hijabi && !basket(['SH-BN-G', SKU.hijabi]).gift);
   for (const [name, r, total, id] of cases) check(`offer: ${name} = ${total} JOD`, r.total === total && (r.bundle?.id ?? null) === id, `${r.total} JOD, ${r.bundle?.id ?? 'no offer'}`);
 }
 

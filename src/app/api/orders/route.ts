@@ -6,6 +6,7 @@ import { normalizePhone } from '@/lib/otp';
 import { enabledProviders, PROVIDERS } from '@/lib/payments';
 import { rateLimit } from '@/lib/ratelimit';
 import { priceBasket } from '@/lib/bundles';
+import { ADD_ONS } from '@/lib/routine';
 import { getSettings } from '@/lib/settings';
 
 const Body = z.object({
@@ -53,32 +54,35 @@ export async function POST(req: Request) {
   const provider = providers.find((p) => p.id === b.provider);
   if (!provider) return bad('Payment method not available.');
 
-  // Prices always come from the database, never from the browser.
+  // Only her own formula plus the add-ons; prices always come from the database.
+  const allowed = new Set<string>([...(s.recommended_skus ?? []), ...ADD_ONS]);
+  if (b.skus.some((x) => !allowed.has(x))) return bad('No products selected.');
   const products = await q<{ sku: string; kind: string; name_en: string; name_ar: string; price_jod: string }>(
     'SELECT sku, kind, name_en, name_ar, price_jod FROM products WHERE active AND sku = ANY($1::text[])',
     [b.skus],
   );
   if (products.length === 0) return bad('No products selected.');
-  // The routine offers (70 / 80 JOD) are applied here, on the server, with the same rules the
+  // The routine offers (70 / 80 JOD, hijab scalp care free with 3+) are applied here, on the server, with the same rules the
   // result page and cart display. Bundled items carry their catalog price for display and a
   // proportional share of the package price, so a card payment charges exactly the total.
   const basket = priceBasket(products.map((p) => ({ sku: p.sku, kind: p.kind, price: Number(p.price_jod) })));
   const inBundle = new Set(basket.bundle?.skus ?? []);
   const items = products.map((p) => {
     const list = Number(p.price_jod);
-    const share = basket.bundle && inBundle.has(p.sku) ? r3((list * basket.bundle.price) / basket.bundle.regular) : list;
+    const gift = basket.gift?.sku === p.sku;
+    const share = gift ? 0 : basket.bundle && inBundle.has(p.sku) ? r3((list * basket.bundle.price) / basket.bundle.regular) : list;
     return {
       sku: p.sku,
       name: s.locale === 'ar' ? p.name_ar : p.name_en,
       qty: 1,
       unit_price: share,
       list_price: list,
-      offer: basket.bundle && inBundle.has(p.sku) ? basket.bundle.id : undefined,
+      offer: gift ? 'gift' : basket.bundle && inBundle.has(p.sku) ? basket.bundle.id : undefined,
     };
   });
   if (basket.bundle) {
     // Rounding: make the bundled shares add up to the package price exactly.
-    const bundled = items.filter((it) => it.offer);
+    const bundled = items.filter((it) => it.offer && it.offer !== 'gift');
     const drift = r3(basket.bundle.price - bundled.reduce((t, it) => t + it.unit_price, 0));
     bundled[bundled.length - 1].unit_price = r3(bundled[bundled.length - 1].unit_price + drift);
   }

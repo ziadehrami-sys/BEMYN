@@ -25,7 +25,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
     type: string;
     hair_id: string | null;
     bottle_name: string | null;
-    items: { name: string; unit_price: number; list_price?: number; offer?: 'routine4' | 'routine5' }[];
+    items: { name: string; unit_price: number; list_price?: number; offer?: 'routine4' | 'routine5' | 'gift' }[];
   }>(
     `SELECT o.order_number, o.session_id, o.total, o.discount, o.delivery_fee, o.status, o.payment_status, o.type, o.items,
             COALESCE(o.hair_id, s.final_hair_id, s.hair_id) AS hair_id, s.profile->>'name' AS bottle_name
@@ -59,14 +59,25 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
               </div>
             ))}
             {(() => {
-              const offer = order.items.find((it) => it.offer)?.offer;
-              const saving = order.items.reduce((t, it) => t + (it.offer ? Number(it.list_price ?? it.unit_price) - Number(it.unit_price) : 0), 0);
-              return offer && saving > 0.005 ? (
-                <div className="c-offer">
-                  <dt>{t[`offer.${offer}`]}</dt>
-                  <dd dir="ltr">−{saving.toFixed(2)} JOD</dd>
-                </div>
-              ) : null;
+              const offer = order.items.find((it) => it.offer && it.offer !== 'gift')?.offer;
+              const gift = order.items.find((it) => it.offer === 'gift');
+              const saving = order.items.reduce((t, it) => t + (it.offer && it.offer !== 'gift' ? Number(it.list_price ?? it.unit_price) - Number(it.unit_price) : 0), 0);
+              return (
+                <>
+                  {offer && saving > 0.005 && (
+                    <div className="c-offer">
+                      <dt>{t[`offer.${offer}`]}</dt>
+                      <dd dir="ltr">−{saving.toFixed(2)} JOD</dd>
+                    </div>
+                  )}
+                  {gift && (
+                    <div className="c-offer">
+                      <dt>{t['offer.gift']}</dt>
+                      <dd dir="ltr">−{Number(gift.list_price ?? 0).toFixed(2)} JOD</dd>
+                    </div>
+                  )}
+                </>
+              );
             })()}
             {Number(order.discount) > 0 && (
               <div>
