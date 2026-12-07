@@ -172,12 +172,12 @@
     "ar": "أسئلة اختيار بس"
   },
   "journey.voice_title": {
-    "en": "Tell us about your hair",
-    "ar": "احكيلنا عن شعرك"
+    "en": "Now tell us about your hair",
+    "ar": "هلأ احكيلنا عن شعرك"
   },
   "journey.voice_hint": {
-    "en": "30 to 90 seconds is perfect. Arabic, English or both.",
-    "ar": "من ٣٠ لـ ٩٠ ثانية ممتاز. عربي، إنجليزي أو الاثنين."
+    "en": "30 to 90 seconds is perfect. Arabic, English or both. Say it as plainly as you can.",
+    "ar": "من ٣٠ لـ ٩٠ ثانية بكفّي. عربي، إنجليزي أو الاثنين. احكي بوضوح قد ما بتقدري."
   },
   "journey.voice_prompts": {
     "en": "How your scalp feels the day after washing|Whether your hair dries straight, wavy or curly on its own|Colour, bleach, keratin or heat you use|Whether you wear hijab|What frustrates you most about your hair",
@@ -208,16 +208,16 @@
     "ar": "رجوع"
   },
   "journey.mic_denied": {
-    "en": "We could not reach your microphone. You can type instead.",
-    "ar": "ما قدرنا نوصل للمايك. بتقدري تكتبي بدلها."
+    "en": "We couldn't use your microphone, so you can type it instead.",
+    "ar": "ما قدرنا نستخدم المايك، فيكي تكتبي بداله."
   },
   "journey.photos_title": {
     "en": "Show us your hair",
     "ar": "ورجينا شعرك"
   },
   "journey.photos_hint": {
-    "en": "Natural light, hair down and dry. Photos are private and only used for your analysis.",
-    "ar": "ضو طبيعي، الشعر منزّل وناشف. الصور خاصة وبتنستخدم لتحليلك بس."
+    "en": "Natural light, hair down and dry. Photos help us read your curl pattern only. What you tell us always comes first.",
+    "ar": "ضو طبيعي، شعرك نازل وناشف. الصور بتساعدنا نقرأ شكل التموّج بس، وكلامك دايماً هو الأساس."
   },
   "journey.photo_add": {
     "en": "Take or upload",
@@ -336,12 +336,12 @@
     "ar": "ليش قرأناها هيك"
   },
   "result.formula": {
-    "en": "Your formula",
-    "ar": "تركيبتك"
+    "en": "Your routine",
+    "ar": "روتينك"
   },
   "result.buy": {
-    "en": "Get my formula",
-    "ar": "اطلبي تركيبتك"
+    "en": "Get my routine",
+    "ar": "اطلبي روتينك"
   },
   "result.share": {
     "en": "Download my Hair ID card",
@@ -852,20 +852,20 @@
     "ar": "سبراي خفيف بين الغسلات."
   },
   "at.p_hijabi": {
-    "en": "Hijabi spray",
-    "ar": "سبراي المحجبات"
+    "en": "Hijabi Leave-In",
+    "ar": "ليف إن للمحجبات"
   },
   "at.p_hijabi_d": {
-    "en": "A light mist for hair that spends the day under hijab.",
-    "ar": "رذاذ خفيف للشعر اللي بيقضي يومه تحت الحجاب."
+    "en": "A light leave-in for hair that spends the day under hijab.",
+    "ar": "ليف إن خفيف للشعر اللي بيقضي يومه تحت الحجاب."
   },
   "at.p_tonic": {
-    "en": "Growth tonic",
-    "ar": "تونك النمو"
+    "en": "Growth Serum",
+    "ar": "سيروم النمو"
   },
   "at.p_tonic_d": {
-    "en": "A light scalp tonic, part of your routine.",
-    "ar": "تونك خفيف للفروة، جزء من روتينك."
+    "en": "A light daily scalp serum for routines focused on length and fullness. Cosmetic care, not a hair-loss treatment.",
+    "ar": "سيروم خفيف يومي للفروة للروتينات اللي هدفها الطول والكثافة. عناية تجميلية، مش علاج للتساقط."
   },
   "at.from_price": {
     "en": "From 23 JOD",
@@ -925,7 +925,7 @@
   },
   "journey.heard_none": {
     "en": "Thank you. A few taps will settle the rest.",
-    "ar": "شكراً إلك. كم اختيار بيكمّلوا الباقي."
+    "ar": "شكراً إلك. كم كبسة وبنكمّل الباقي."
   },
   "journey.mic_unavailable": {
     "en": "We could not reach your microphone, so we will ask a few more questions instead.",
@@ -984,8 +984,8 @@
     "ar": "معمولة على كودك"
   },
   "result.formula_body": {
-    "en": "Shampoo and conditioner formulated for your Hair Identity, with your name on every bottle.",
-    "ar": "شامبو وبلسم بتركيبة على هويّة شعرك، واسمك على كل قنينة."
+    "en": "Shampoo and conditioner made to your Hair Identity, with your name on both bottles, plus only the extras your answers call for. Each one says why it is here.",
+    "ar": "شامبو وبلسم معمولين على هويّة شعرك واسمك على القنينتين، ومعهم بس الإضافات اللي إجاباتك بتطلبها. كل منتج مكتوب جنبه ليش موجود."
   },
   "result.for": {
     "en": "Made for",
@@ -1608,32 +1608,32 @@
     "ar": "لما تكمّلي، إنتِ موافقة على سياسة الخصوصية."
   },
   "journey.choice_title": {
-    "en": "Lovely to meet you, {name}. How would you like to start?",
-    "ar": "تشرّفنا يا {name}. كيف حابة نبلّش؟"
+    "en": "How would you like to find your Hair Identity, {name}?",
+    "ar": "كيف بتحبي نعرف هوية شعرك يا {name}؟"
   },
   "journey.choice_quiz": {
-    "en": "Let's chat",
-    "ar": "يلا ندردش"
+    "en": "Quick Hair Quiz",
+    "ar": "اختبار الشعر السريع"
   },
   "journey.choice_quiz_note": {
-    "en": "Quick questions, one at a time. The easiest way in.",
-    "ar": "أسئلة سريعة، وحدة وحدة. أسهل طريقة."
+    "en": "Answer a few simple questions.",
+    "ar": "جاوبي على كم سؤال بسيط."
   },
   "journey.choice_ai": {
-    "en": "Talk to us instead",
-    "ar": "بدي أحكي بدل ما أكبس"
+    "en": "Advanced AI Hair Analysis",
+    "ar": "تحليل الشعر المتقدّم بالذكاء الاصطناعي"
   },
   "journey.choice_ai_note": {
-    "en": "A one-minute voice note and a few photos, then only the questions we still need.",
-    "ar": "رسالة صوتية دقيقة وكم صورة، وبعدها بس الأسئلة اللي لسا بدنا إياها."
+    "en": "Use your voice and photos.",
+    "ar": "بصوتك وصورك."
   },
   "journey.ai_consent": {
-    "en": "I agree that bemyn can analyse my voice note and photos to create my Hair ID.",
-    "ar": "موافقة إنو bemyn يحلّل رسالتي الصوتية وصوري ليطلع هويّة شعري."
+    "en": "I agree that bemyn can analyse my photos and my voice note or typed words to create my Hair Identity. They stay private.",
+    "ar": "موافقة إنو bemyn تحلّل صوري وتسجيلي أو اللي كتبته عشان تطلع هوية شعري. كلها بتضل خاصة."
   },
   "journey.ai_go": {
-    "en": "Continue with voice and photos",
-    "ar": "كمّلي بالصوت والصور"
+    "en": "Start with my photos",
+    "ar": "ابدأي بالصور"
   },
   "journey.reactions": {
     "en": "Got it.|Good to know.|That helps a lot.|Noted.|Lovely.|Makes sense.|Thanks, {name}.|Perfect, {name}.",
@@ -1660,8 +1660,8 @@
     "ar": "اسمك"
   },
   "v.hero_eyebrow": {
-    "en": "Personal haircare",
-    "ar": "عناية شخصية بالشعر"
+    "en": "Personalised shampoo and conditioner",
+    "ar": "شامبو وبلسم مخصّصين إلك"
   },
   "v.hero_l1": {
     "en": "Your hair is not a type.",
@@ -1672,12 +1672,12 @@
     "ar": "شعرك هويّة."
   },
   "v.hero_body": {
-    "en": "Every woman's hair has its own identity. bemyn finds yours, then builds your shampoo and conditioner around it. Not adjusted. Not adapted. Built.",
-    "ar": "لكل وحدة شعر إله هويّته. bemyn بتلاقي هويّة شعرك، وبتبني الشامبو والبلسم تبعك عليها. مش معدّل، ومش مكيّف. مبني إلك."
+    "en": "Tell us about your scalp, your strands and your routine. bemyn turns your answers into your Hair Identity, then makes your shampoo and conditioner to match it, with your name on the bottle.",
+    "ar": "احكيلنا عن فروتك وشعرك وروتينك. bemyn بتحوّل إجاباتك لهويّة شعرك، وبتعمل الشامبو والبلسم تبعك عليها، واسمك على القنينة."
   },
   "v.hero_note": {
-    "en": "A few minutes of easy questions · Made with your name",
-    "ar": "كم دقيقة أسئلة سهلة · معمول باسمك"
+    "en": "About 3 minutes · Free delivery · Cash on delivery",
+    "ar": "حوالي ٣ دقايق · توصيل مجاني · الدفع عند الاستلام"
   },
   "v.hero_alt": {
     "en": "A woman with curly hair on one side and straight hair on the other",
@@ -1688,16 +1688,16 @@
     "ar": "الفرق"
   },
   "v.ps_title1": {
-    "en": "Others give you the least wrong option.",
-    "ar": "غيرنا بيعطيكِ الخيار الأقل غلط."
+    "en": "Shampoo for everyone.",
+    "ar": "شامبو للكل."
   },
   "v.ps_title2": {
-    "en": "bemyn gives you the right one.",
-    "ar": "bemyn بتعطيكِ الصح."
+    "en": "Haircare made for you.",
+    "ar": "عناية معمولة إلك."
   },
   "v.ps_body": {
-    "en": "Frizz that’s back by noon. Roots that get oily under the hijab while the ends stay thirsty. Curls that won’t hold. A shelf bottle is made for the widest possible crowd, so you settle for the least bad. bemyn starts from your hair and makes the one that fits it.",
-    "ar": "نفشة بترجع قبل الظهر. جذور بتدهّن تحت الحجاب والأطراف عطشانة. كيرلي ما بيثبت. قنينة الرف معمولة لأكبر عدد ممكن من الناس، فبترضي بالأقل سوءاً. bemyn بتبلّش من شعرك، وبتعمل اللي بيناسبه."
+    "en": "A shelf bottle is made to suit as many women as possible, so it fits none of them exactly. bemyn starts from your hair: your scalp, your strands, life under hijab, what your hair has been through. Then it makes the one that fits.",
+    "ar": "قنينة الرف معمولة لتناسب أكبر عدد من النساء، فما بتناسب ولا وحدة بالزبط. bemyn بتبلّش من شعرك: فروتك، شعرتك، حياة شعرك تحت الحجاب، واللي مرّ فيه شعرك. وبعدين بتعمل اللي بيناسبه."
   },
   "v.ps_alt": {
     "en": "A shelf of identical bottles for everyone, next to bottles with a name on each",
@@ -1822,5 +1822,233 @@
   "v.pl_title2": {
     "en": "bemyn handles it all at once.",
     "ar": "bemyn بتعالج كلّه مع بعض."
+  },
+  "journey.choice_ai_more": {
+    "en": "Photos help us read your curl pattern. Your words tell us the rest, and we only ask what is still missing.",
+    "ar": "الصور بتساعدنا نقرأ شكل التموّج، وكلامك بيحكيلنا الباقي، وما منسألك إلا اللي ناقص."
+  },
+  "journey.choice_ai_time": {
+    "en": "About 4 minutes",
+    "ar": "حوالي ٤ دقايق"
+  },
+  "journey.choice_quiz_more": {
+    "en": "One tap per question. No camera or microphone needed.",
+    "ar": "كبسة وحدة لكل سؤال. ما بدك كاميرا ولا مايك."
+  },
+  "journey.choice_quiz_time": {
+    "en": "About 3 minutes",
+    "ar": "حوالي ٣ دقايق"
+  },
+  "journey.consent_title": {
+    "en": "Here's how it works",
+    "ar": "هيك بتمشي"
+  },
+  "journey.consent_body": {
+    "en": "Three short steps. You can skip the photos or the voice note and type instead.",
+    "ar": "ثلاث خطوات قصيرة. فيكي تتخطّي الصور أو التسجيل وتكتبي بدالهم."
+  },
+  "journey.consent_s1": {
+    "en": "2 or 3 photos of your hair, in daylight",
+    "ar": "٢ أو ٣ صور لشعرك بضو النهار"
+  },
+  "journey.consent_s2": {
+    "en": "A short voice note, or a few typed lines, about your hair",
+    "ar": "تسجيل صوتي قصير، أو كم سطر مكتوب، عن شعرك"
+  },
+  "journey.consent_s3": {
+    "en": "Only the questions we still need, then your Hair Identity",
+    "ar": "بس الأسئلة اللي لسا محتاجينها، وبعدها هوية شعرك"
+  },
+  "journey.consent_quiz": {
+    "en": "I'd rather take the Quick Hair Quiz",
+    "ar": "بفضّل اختبار الشعر السريع"
+  },
+  "journey.skip_photos": {
+    "en": "Skip photos",
+    "ar": "تخطّي الصور"
+  },
+  "journey.type_hint": {
+    "en": "A few lines are enough. Write it the way you would say it.",
+    "ar": "كم سطر بكفّوا. اكتبي متل ما بتحكي."
+  },
+  "journey.type_instead": {
+    "en": "Prefer typing?",
+    "ar": "بتفضّلي تكتبي؟"
+  },
+  "journey.use_mic": {
+    "en": "Record a voice note instead",
+    "ar": "سجّلي صوتك بدل"
+  },
+  "journey.type_label": {
+    "en": "Tell us about your hair",
+    "ar": "احكيلنا عن شعرك"
+  },
+  "journey.type_ghost": {
+    "en": "e.g. My hair is wavy and fine. I had keratin last year and my ends feel dry.",
+    "ar": "مثلاً: شعري مموّج وشعرته رفيعة. عملت كيراتين السنة الماضية وأطرافه ناشفة."
+  },
+  "journey.type_go": {
+    "en": "Use what I wrote",
+    "ar": "استخدموا اللي كتبته"
+  },
+  "journey.skip_voice": {
+    "en": "Skip and answer questions instead",
+    "ar": "تخطّي وجاوبي على أسئلة"
+  },
+  "journey.summary_title": {
+    "en": "Here's what we understood, {name}",
+    "ar": "هذا اللي فهمناه يا {name}"
+  },
+  "journey.summary_check": {
+    "en": "we'll confirm this with you",
+    "ar": "رح نتأكد منك"
+  },
+  "journey.summary_left": {
+    "en": "Still to understand",
+    "ar": "لسا بدنا نفهم"
+  },
+  "journey.summary_none_left": {
+    "en": "Nothing major. A couple of quick checks and we're done.",
+    "ar": "ولا إشي أساسي. كم سؤال سريع وخلصنا."
+  },
+  "journey.summary_go": {
+    "en": "Answer the last few questions",
+    "ar": "جاوبي على آخر كم سؤال"
+  },
+  "journey.saving": {
+    "en": "Saving…",
+    "ar": "عم نحفظ…"
+  },
+  "journey.waking": {
+    "en": "Still working, one moment…",
+    "ar": "لحظة، قرّبنا…"
+  },
+  "journey.retry": {
+    "en": "Try again",
+    "ar": "جرّبي مرة ثانية"
+  },
+  "journey.restart": {
+    "en": "Start a new one",
+    "ar": "ابدأي من جديد"
+  },
+  "journey.err_lost": {
+    "en": "We can't find this fitting any more. Let's start a fresh one; it only takes a few minutes.",
+    "ar": "ما لقينا هاي الجلسة. خلينا نبدأ وحدة جديدة، بتاخد كم دقيقة بس."
+  },
+  "journey.err_network": {
+    "en": "We couldn't reach bemyn just now. Check your connection and try again; your answers so far are saved.",
+    "ar": "ما قدرنا نوصل لـ bemyn هلأ. تأكدي من الإنترنت وجرّبي مرة ثانية، إجاباتك محفوظة."
+  },
+  "journey.err_server": {
+    "en": "Something went wrong on our side. Please try again.",
+    "ar": "صار خطأ من عنّا. جرّبي مرة ثانية لو سمحتِ."
+  },
+  "journey.resume_title": {
+    "en": "Welcome back{name}",
+    "ar": "أهلاً فيكي من جديد{name}"
+  },
+  "journey.resume_body": {
+    "en": "You've answered {n} questions so far. Pick up where you left off?",
+    "ar": "جاوبتِ على {n} أسئلة لحد هلأ. بتحبي تكمّلي من وين وقفتِ؟"
+  },
+  "journey.resume_go": {
+    "en": "Continue my fitting",
+    "ar": "كمّلي"
+  },
+  "journey.resume_new": {
+    "en": "Start a new one",
+    "ar": "ابدأي من جديد"
+  },
+  "offer.routine4": {
+    "en": "Full routine offer · 4 products for 70 JOD",
+    "ar": "عرض الروتين الكامل · ٤ منتجات بـ ٧٠ دينار"
+  },
+  "offer.routine5": {
+    "en": "Full routine with hijab care · 5 products for 80 JOD",
+    "ar": "الروتين الكامل مع عناية الحجاب · ٥ منتجات بـ ٨٠ دينار"
+  },
+  "result.likely": {
+    "en": "likely",
+    "ar": "على الأرجح"
+  },
+  "result.in_offer": {
+    "en": "In your routine offer",
+    "ar": "ضمن عرض الروتين"
+  },
+  "result.extras": {
+    "en": "Added at the regular price:",
+    "ar": "مضاف بالسعر العادي:"
+  },
+  "result.saving": {
+    "en": "You save {n} JOD",
+    "ar": "بتوفّري {n} دينار"
+  },
+  "result.free_delivery": {
+    "en": "Free delivery · Cash on delivery",
+    "ar": "توصيل مجاني · الدفع عند الاستلام"
+  },
+  "checkout.in_offer": {
+    "en": "in your offer",
+    "ar": "ضمن العرض"
+  },
+  "checkout.keep_offer4": {
+    "en": "Keep all four products to get your full routine for {price} JOD.",
+    "ar": "خلّي المنتجات الأربعة لتاخدي روتينك الكامل بـ {price} دينار."
+  },
+  "checkout.keep_offer5": {
+    "en": "Keep all five products to get your full routine with hijab care for {price} JOD.",
+    "ar": "خلّي المنتجات الخمسة لتاخدي روتينك الكامل مع عناية الحجاب بـ {price} دينار."
+  },
+  "offer.label": {
+    "en": "Routine offer",
+    "ar": "عرض الروتين"
+  },
+  "v.hero_cta": {
+    "en": "Find my Hair Identity",
+    "ar": "اكتشفي هويّة شعرك"
+  },
+  "v.hid_eyebrow": {
+    "en": "What a Hair Identity is",
+    "ar": "شو يعني هويّة الشعر"
+  },
+  "v.hid_title": {
+    "en": "Six things about your hair, in one line.",
+    "ar": "ست أشياء عن شعرك، بسطر واحد."
+  },
+  "v.hid_body": {
+    "en": "Your answers describe your scalp, whether you wear hijab, your texture, how fine or thick each strand is, how fast your hair drinks water, and any damage. That line decides what goes into your bottles, and which extras you need. Nothing more.",
+    "ar": "إجاباتك بتوصف فروتك، إذا بتلبسي حجاب، شكل شعرك، قديش الشعرة رفيعة أو سميكة، قديش شعرك بيشرب مي، وإذا في ضرر. هالسطر بيقرّر شو بيدخل بقنانيكِ، وشو الإضافات اللي بتلزمك. ولا إشي زيادة."
+  },
+  "v.hid_example": {
+    "en": "For example, Sara",
+    "ar": "مثلاً، سارة"
+  },
+  "v.hid_code": {
+    "en": "B W1 P2 D1",
+    "ar": "B W1 P2 D1"
+  },
+  "v.hid_rows": {
+    "en": "B|Balanced scalp, not oily and not dry. No hijab, so no second digit.\nW1|Wavy hair with fine strands.\nP2|Drinks water fast: medium to high porosity.\nD1|Some wear at the ends.",
+    "ar": "B|فروة متوازنة، لا دهنية ولا ناشفة. ما بتلبس حجاب، فما في رقم ثاني.\nW1|شعر مموّج وشعرته رفيعة.\nP2|بيشرب المي بسرعة: مسامية متوسطة لعالية.\nD1|تعب خفيف بالأطراف."
+  },
+  "v.hid_routine_t": {
+    "en": "Her routine",
+    "ar": "روتينها"
+  },
+  "v.hid_routine": {
+    "en": "Gentle Shampoo · Daily\nWave Conditioner · Porosity 2 · Light\nHair Mask, once a week: fine strands need strength without weight\nLeave-in",
+    "ar": "شامبو لطيف · يومي\nبلسم للشعر المموّج · مسامية 2 · خفيف\nماسك الشعر، مرة بالأسبوع: الشعرة الرفيعة بدها قوة بدون ثقل\nليف إن"
+  },
+  "v.hid_price": {
+    "en": "4 products · 70 JOD",
+    "ar": "٤ منتجات · ٧٠ دينار"
+  },
+  "v.hid_was": {
+    "en": "89 JOD",
+    "ar": "٨٩ دينار"
+  },
+  "v.hid_note": {
+    "en": "An example built with the same rules as your fitting. Your line will be your own.",
+    "ar": "مثال مبني بنفس قواعد اختبارك. سطرك رح يكون إلك لحالك."
   }
 }

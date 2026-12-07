@@ -12,7 +12,8 @@ import { parseCsv } from '@/lib/csv';
 import { one, q } from '@/lib/db';
 import { parseHairId } from '@/lib/engine/engine';
 import { DIM_CLASSES, DIMS, Dim } from '@/lib/engine/types';
-import { resolveSkus } from '@/lib/mapping';
+import { routineSkus } from '@/lib/mapping';
+import type { AnswerRecord } from '@/lib/engine/types';
 import { looksLikeImage, saveMedia, validImage } from '@/lib/media';
 import { normalizePhone } from '@/lib/otp';
 import { clearSettingsCache, DEFAULT_SETTINGS } from '@/lib/settings';
@@ -104,13 +105,13 @@ export async function reviewSession(fd: FormData) {
   const finalId = s(fd, 'final_hair_id').replace(/\s+/g, ' ');
   const path = `/admin/sessions/${id}`;
   if (finalId && !parseHairId(finalId)) back(path, 'Hair ID format must look like "O1 C2 P1 D1"');
-  const before = await one<{ hair_id: string; final_hair_id: string | null; needs_review: boolean; recommended_skus: string[] }>(
-    'SELECT hair_id, final_hair_id, needs_review, recommended_skus FROM diagnosis_sessions WHERE id = $1',
+  const before = await one<{ hair_id: string; final_hair_id: string | null; needs_review: boolean; recommended_skus: string[]; answers: AnswerRecord[]; profile: { goals?: string[] } | null }>(
+    'SELECT hair_id, final_hair_id, needs_review, recommended_skus, answers, profile FROM diagnosis_sessions WHERE id = $1',
     [id],
   );
   if (!before) back('/admin/sessions', 'Session not found');
   const effective = finalId || before!.hair_id;
-  const skus = effective ? await resolveSkus(effective) : before!.recommended_skus;
+  const skus = effective ? await routineSkus(effective, before!.answers, before!.profile?.goals ?? []) : before!.recommended_skus;
   const after = { final_hair_id: finalId || null, needs_review: !b(fd, 'resolved'), recommended_skus: skus };
   await q(
     `UPDATE diagnosis_sessions SET final_hair_id=$2, needs_review=$3, recommended_skus=$4, reviewed_by=$5, reviewed_at=now(), updated_at=now() WHERE id=$1`,

@@ -105,6 +105,17 @@ and separately proves that nothing else moved.
    questions on average, readings right 87.2% → 85.9% (within simulation noise).
    Migration: `migrations/009_no_optional_tests.sql`.
 
+## Approved changes (founder, 2026-12-07)
+
+The baseline fixture is now `scripts/fixtures/question-bank.approved-2026-12-07.json`; `scripts/test-discovery.ts` covers the new rules.
+
+1. **Confidence threshold 0.85** (was 0.95, under which nobody finished early).
+2. **Clear vs tentative statements** (`src/lib/statements.ts`), EN and AR. A plain statement ("my hair is fine", "ما بلبس حجاب") is confirmed: it settles that reading, which is not asked again, and no photo can outvote it. A hedged one ("I think…", "يمكن…") is tentative and the reading is still asked. Negation is read only next to the words it negates, including "و/ف + ما/مش".
+3. **Chemical treatments.** Bleach, keratin, relaxer or chemical straightening (picked in `damage_chemical`, or mentioned in a voice note or typed note) leads to exactly one follow-up, `damage_after_treatment`: all → D2-leaning, some → D1, no → D0 with the history kept. No extra general damage question is asked after it. A treatment no longer sets porosity.
+4. **Porosity** is shown as Low or Medium to high. `porosity_humidity` (frizz) is off, so frizz alone never sets porosity. Below the threshold the result page marks the reading "likely".
+5. **Shedding.** Everyone is asked `shed_more` once, near the end. "Yes" leads to `shed_pattern`. Full-length strands or a mix (or a Length/Volume goal) adds the Growth Serum, explained as cosmetic care and never as diagnosing or treating hair loss. Short snapped pieces lean toward repair (damage).
+6. **Routine and offers** (`src/lib/routine.ts`, `src/lib/bundles.ts`). Mask for fine, curly or D2 hair. One leave-in, unless she wears hijab and needs the full routine: then the Hijabi Leave-In is the 5th product. Without a mask, the Hijabi Leave-In replaces the regular leave-in, so there is never a duplicate. 4 products = 70 JOD, 5 = 80 JOD, anything else at its catalog price. The same function prices the result page, the cart (live as items are unticked) and the order API.
+
 ## Proposals for review (not implemented)
 
 These would change the contract, so they are flagged instead of made:

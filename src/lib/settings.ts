@@ -35,7 +35,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  confidence_threshold: 0.95,
+  confidence_threshold: 0.85,
   soft_cap_questions: 0,
   retention_days: 90,
   delivery_fee_jod: 0,

@@ -6,7 +6,7 @@
 // adaptive engine can produce.
 
 import current from '../data/question-bank.json';
-import original from './fixtures/question-bank.approved-2026-12-06.json';
+import original from './fixtures/question-bank.approved-2026-12-07.json';
 import production from './fixtures/question-bank.production-2026-12-04.json';
 import { answerToEvidence, computeState, hairIdFromBest, isComplete, selectNextQuestion, STAGES } from '../src/lib/engine/engine';
 import { AnswerRecord, Evidence, Question } from '../src/lib/engine/types';
@@ -19,8 +19,9 @@ const check = (name: string, ok: boolean, info = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`);
 };
 
-// Baseline: the production bank plus the changes the founder approved on 2026-12-06
-// (hijab is yes or no). Everything else must match production exactly.
+// Baseline: the bank the founder approved on 2026-12-07 (hijab yes/no, no at-home tests,
+// treatment follow-up, shedding questions, porosity rules). Any later edit must match it
+// exactly unless it is approved and this fixture is updated with it.
 
 // 1. Contract fields
 const A = original as unknown as Bank;
@@ -99,7 +100,9 @@ for (let n = 0; n < N; n++) {
   if (a.id === b.id && a.path === b.path && a.skus === b.skus) same++;
 }
 check(`${N} simulated customers: same questions, same Hair ID, same products`, same === N, `${same}/${N} identical, ${ids.size} distinct Hair IDs`);
-check('simulation reached every question in the bank', visited.size === A.length, `${visited.size}/${A.length}`);
+// Follow-ups and ask-everyone questions are walked in test-discovery.ts, with nextQuestion.
+const adaptive = A.filter((q) => !(q as { requires?: unknown }).requires && !(q as { always?: boolean }).always);
+check('simulation reached every adaptive question in the bank', adaptive.every((q) => visited.has(q.id)), `${adaptive.filter((q) => visited.has(q.id)).length}/${adaptive.length}`);
 
 // 4. Back navigation: taking an answer back returns the same question, and a changed
 //    answer scores exactly as if it had been the first answer given.
@@ -145,9 +148,9 @@ check(`${M} customers who change answers with Back reach the same result as answ
     for (const q of production as unknown as Bank) answers[q.id] = q.options[Math.floor(rnd() * q.options.length)].id;
     if (answers.hijab_cover === 'sometimes') continue;
     total++;
-    if (run(production as unknown as Bank, answers).id === run(B, answers).id) ok++;
+    if (run(production as unknown as Bank, answers).id.split(' ')[0] === run(B, answers).id.split(' ')[0]) ok++;
   }
-  check('customers answering yes or no to hijab get the same Hair ID as in production', ok === total, `${ok}/${total}`);
+  check('customers answering yes or no to hijab get the same scalp and hijab reading as in production', ok === total, `${ok}/${total}`);
   const yes = run(B, { ...Object.fromEntries(B.map((q) => [q.id, q.options[0].id])), hijab_cover: 'daily' }).id;
   check('"Yes" to hijab gives a hijab Hair ID', /^[OBD]1 /.test(yes), yes);
 }
@@ -161,8 +164,8 @@ check(`${M} customers who change answers with Back reach the same result as answ
     const wantMask = th === '1' || t === 'C' || d === '2';
     if (!got.includes('LI-01') || got.includes('HJ-01') !== (h === '1') || got.includes('MK-01') !== wantMask || got.length !== 3 + (h ? 1 : 0) + (wantMask ? 1 : 0)) bad++;
   }
-  check('routine: leave-in for all, hijabi spray with hijab, mask for fine, curly or high damage (324 Hair IDs)', bad === 0, `${324 - bad}/324`);
+  check('mapping rules before the routine rules (see test-discovery.ts) (324 Hair IDs)', bad === 0, `${324 - bad}/324`);
 }
 
-console.log(failures ? `\n${failures} check(s) failed.` : '\nQuestionnaire is equivalent to production, plus the approved hijab change.');
+console.log(failures ? `\n${failures} check(s) failed.` : '\nQuestionnaire matches the approved bank (2026-12-07).');
 process.exit(failures ? 1 : 0);

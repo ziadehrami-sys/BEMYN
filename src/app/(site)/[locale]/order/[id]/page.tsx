@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { realBottleHtml } from '@/lib/real-bottle';
 import { getContent } from '@/lib/content';
 import { one } from '@/lib/db';
-import { SESSION_COOKIE } from '@/lib/diagnosis';
+import { ownedIds, SESSION_COOKIE } from '@/lib/diagnosis';
 import { Locale } from '@/lib/i18n';
 
 export const metadata = { robots: { index: false, follow: false } };
@@ -25,7 +25,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
     type: string;
     hair_id: string | null;
     bottle_name: string | null;
-    items: { name: string; unit_price: number }[];
+    items: { name: string; unit_price: number; list_price?: number; offer?: 'routine4' | 'routine5' }[];
   }>(
     `SELECT o.order_number, o.session_id, o.total, o.discount, o.delivery_fee, o.status, o.payment_status, o.type, o.items,
             COALESCE(o.hair_id, s.final_hair_id, s.hair_id) AS hair_id, s.profile->>'name' AS bottle_name
@@ -33,7 +33,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
       WHERE o.id = $1`,
     [id],
   );
-  if (!order || jar.get(SESSION_COOKIE)?.value !== order.session_id) notFound();
+  if (!order || !ownedIds(jar.get(SESSION_COOKIE)?.value).includes(order.session_id)) notFound();
   const t = await getContent(locale);
   const code = order.hair_id ? order.hair_id.split(' ').join(' · ') : '';
   const steps = [t['order.step1'], t['order.step2'], t['order.step3']];
@@ -55,9 +55,19 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
             {order.items.map((it, i) => (
               <div key={i}>
                 <dt>{it.name}</dt>
-                <dd dir="ltr">{Number(it.unit_price).toFixed(2)} JOD</dd>
+                <dd dir="ltr">{Number(it.list_price ?? it.unit_price).toFixed(2)} JOD</dd>
               </div>
             ))}
+            {(() => {
+              const offer = order.items.find((it) => it.offer)?.offer;
+              const saving = order.items.reduce((t, it) => t + (it.offer ? Number(it.list_price ?? it.unit_price) - Number(it.unit_price) : 0), 0);
+              return offer && saving > 0.005 ? (
+                <div className="c-offer">
+                  <dt>{t[`offer.${offer}`]}</dt>
+                  <dd dir="ltr">−{saving.toFixed(2)} JOD</dd>
+                </div>
+              ) : null;
+            })()}
             {Number(order.discount) > 0 && (
               <div>
                 <dt>{t['checkout.discount']}</dt>

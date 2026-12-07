@@ -8,6 +8,9 @@ import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
 import { parseHairId } from '@/lib/engine/engine';
 import { CLASS_LABELS, DIM_CLASSES, DIM_LABELS, Dim, Evidence } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
+import { priceBasket } from '@/lib/bundles';
+import { recommendRoutine } from '@/lib/routine';
+import { getSettings } from '@/lib/settings';
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -62,13 +65,23 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
   const ar = locale === 'ar';
   const L = ar ? 'ar' : 'en';
 
-  const [products, customer] = await Promise.all([
+  const [products, customer, settings] = await Promise.all([
     q<{ sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; price_jod: string; image_url: string | null }>(
       `SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod, image_url FROM products WHERE sku = ANY($1::text[]) AND active ORDER BY array_position(ARRAY['shampoo','conditioner','mask','leave_in','other','serum'], kind)`,
       [s.recommended_skus],
     ),
     one<{ referral_code: string | null }>('SELECT referral_code FROM customers WHERE id = $1', [s.customer_id]),
+    getSettings(),
   ]);
+  // Why each product is in her routine, and the routine offer she gets (same rules as the cart).
+  const goals = Array.isArray(s.profile?.goals) ? (s.profile.goals as string[]) : [];
+  const { reasons } = recommendRoutine({ hairId, mapped: products.filter((p) => p.kind === 'shampoo' || p.kind === 'conditioner'), answers: s.answers, goals });
+  const basket = priceBasket(products.map((p) => ({ sku: p.sku, kind: p.kind, price: Number(p.price_jod) })));
+  const inOffer = new Set(basket.bundle?.skus ?? []);
+  const pname = (sku: string) => {
+    const p = products.find((x) => x.sku === sku);
+    return p ? (ar ? p.name_ar : p.name_en) : sku;
+  };
 
   // For each dimension, show the evidence that supports the class we chose.
   const support = (dim: Dim): Evidence[] => {
@@ -85,7 +98,6 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
   const tokens = hairId.split(' ');
   const tokenLabels = [DIM_LABELS.scalp[L], DIM_LABELS.texture[L], DIM_LABELS.porosity[L], DIM_LABELS.damage[L]];
   const code = tokens.join(' · ');
-  const total = products.reduce((sum, p) => sum + Number(p.price_jod), 0);
 
   return (
     <div className="atelier r-page">
@@ -144,7 +156,10 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
                         </span>
                         <div>
                           <span className="r-dim-label">{DIM_LABELS[d][L]}</span>
-                          <strong>{CLASS_LABELS[d][parts[d]][L]}</strong>
+                          <strong>
+                            {CLASS_LABELS[d][parts[d]][L]}
+                            {typeof conf === 'number' && conf < settings.confidence_threshold && <small className="r-likely">{t['result.likely']}</small>}
+                          </strong>
                         </div>
                       </header>
                       {typeof conf === 'number' && (
@@ -212,21 +227,50 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
                     {p.sku}
                   </span>
                   <h3>{ar ? p.name_ar : p.name_en}</h3>
-                  {(ar ? p.description_ar : p.description_en) && <p>{ar ? p.description_ar : p.description_en}</p>}
+                  {reasons[p.sku] ? <p className="r-reason">{reasons[p.sku][L]}</p> : (ar ? p.description_ar : p.description_en) && <p>{ar ? p.description_ar : p.description_en}</p>}
                   {name && (p.kind === 'shampoo' || p.kind === 'conditioner') && (
                     <p className="r-made">
                       {t['result.for']} <b>{name}</b>
                     </p>
                   )}
-                  <span className="r-price" dir="ltr">{Number(p.price_jod).toFixed(2)} JOD</span>
+                  <span className="r-price" dir="ltr">
+                    {Number(p.price_jod).toFixed(2)} JOD
+                  </span>
+                  {inOffer.has(p.sku) && <span className="r-in-offer">{t['result.in_offer']}</span>}
                 </div>
               </article>
             ))}
           </div>
+          {basket.bundle && (
+            <div className="r-offer">
+              <div>
+                <span className="a-eyebrow">{t['offer.label']}</span>
+                <strong className="r-offer-name">{t[`offer.${basket.bundle.id}`]}</strong>
+                <p>
+                  {basket.bundle.skus.map(pname).join(' · ')}
+                </p>
+              </div>
+              <div className="r-offer-price" dir="ltr">
+                <s>{basket.bundle.regular.toFixed(2)}</s> <b>{basket.bundle.price.toFixed(2)} JOD</b>
+              </div>
+            </div>
+          )}
+          {basket.bundle && basket.extras.length > 0 && (
+            <p className="r-extras">
+              {t['result.extras']}{' '}
+              {basket.extras.map((x) => `${pname(x.sku)} ${x.price.toFixed(2)} JOD`).join(' · ')}
+            </p>
+          )}
           <div className="r-buy">
             <div>
-              <span className="r-mute">{t['checkout.subtotal']}</span>
-              <b dir="ltr">{total.toFixed(2)} JOD</b>
+              <span className="r-mute">{t['checkout.total']}</span>
+              <b dir="ltr">{basket.total.toFixed(2)} JOD</b>
+              {basket.saving > 0 && (
+                <span className="r-save">
+                  {(t['result.saving'] ?? '').replace('{n}', basket.saving.toFixed(0))}
+                </span>
+              )}
+              <span className="r-mute r-small">{t['result.free_delivery']}</span>
             </div>
             <Link className="a-btn" href={`/${locale}/checkout/${s.id}`}>
               {t['result.buy']} <span aria-hidden="true">↗</span>

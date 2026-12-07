@@ -11,7 +11,7 @@ export const DIM_CLASSES: Record<Dim, string[]> = {
   hijab: ['1', '0'], // 1 = wears hijab, 0 = does not
   texture: ['S', 'W', 'C'], // Straight · Wavy · Curly (coily is folded into C)
   thickness: ['1', '2', '3'], // Fine · Medium · Thick
-  porosity: ['1', '2'], // Low–medium · Medium–high
+  porosity: ['1', '2'], // Low · Medium to high
   damage: ['0', '1', '2'], // None · Low–medium · Medium–severe
 };
 
@@ -36,8 +36,8 @@ export const CLASS_LABELS: Record<Dim, Record<string, { en: string; ar: string }
     '3': { en: 'Thick strands', ar: 'شعرة سميكة' },
   },
   porosity: {
-    '1': { en: 'Low to medium porosity', ar: 'مسامية منخفضة إلى متوسطة' },
-    '2': { en: 'Medium to high porosity', ar: 'مسامية متوسطة إلى عالية' },
+    '1': { en: 'Low porosity', ar: 'مسامية منخفضة' },
+    '2': { en: 'Medium to high porosity', ar: 'مسامية متوسطة لعالية' },
   },
   damage: {
     '0': { en: 'No visible damage', ar: 'بدون تلف واضح' },
@@ -62,6 +62,7 @@ export type EvidenceSource =
   | 'voice' // spoken note, transcribed then read by the language model
   | 'text' // typed note, read by the language model
   | 'keywords' // keyword fallback when no AI key is configured
+  | 'statement' // something she said plainly, read by bemyn's own rules (statements.ts)
   | 'photo' // vision model reading the guided photos against the rubric
   | 'perfectcorp' // Perfect Corp hair-type API
   | 'answer' // answered question
@@ -84,6 +85,8 @@ export interface Evidence {
   quote?: string;
   questionId?: string;
   optionId?: string;
+  /** She said this plainly ("my hair is fine"), so the reading is settled and not asked again. */
+  confirmed?: boolean;
   createdAt: string;
 }
 
@@ -112,6 +115,12 @@ export interface Question {
   active: boolean;
   sort: number;
   options: QuestionOption[];
+  /** Ask only after this answer, and straight after it (a follow-up). */
+  requires?: { questionId: string; optionIds: string[] } | null;
+  /** Asked once of everyone near the end, even when every reading is already settled. */
+  always?: boolean;
+  /** Once answered, its reading is settled: no further general questions on that dimension. */
+  settles?: boolean;
 }
 
 export interface AnswerRecord {

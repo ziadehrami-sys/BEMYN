@@ -2060,6 +2060,7 @@ html[dir='rtl'] .j-field--big input {
 }
 .j-choice {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 12px;
   margin-top: 6px;
 }
@@ -2104,6 +2105,165 @@ html[dir='rtl'] .j-card b {
 }
 .j-card .a-btn {
   margin-top: 6px;
+}
+/* The two ways in: whole cards are buttons, equal in size, different in tone. */
+.j-card--ai,
+.j-card--quiz {
+  position: relative;
+  cursor: pointer;
+  gap: 6px;
+  padding: 22px 64px 22px 24px;
+  min-height: 132px;
+  height: 100%;
+  align-content: start;
+  transition: transform 0.2s var(--l-ease, ease), box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+html[dir='rtl'] .j-card--ai,
+html[dir='rtl'] .j-card--quiz {
+  padding: 22px 24px 22px 64px;
+}
+.j-card--ai {
+  background: var(--a-plum);
+  border-color: var(--a-plum);
+}
+.j-card.j-card--ai b,
+.j-card.j-card--ai .j-card-sub,
+.j-card.j-card--ai .j-card-go {
+  color: #fff;
+}
+.j-card.j-card--ai .j-card-more,
+.j-card.j-card--ai .j-card-tag {
+  color: rgba(255, 255, 255, 0.82);
+}
+.j-card--quiz {
+  background: #fff;
+  border: 1.5px solid rgba(88, 41, 50, 0.45);
+}
+.j-card--ai:hover,
+.j-card--quiz:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(35, 16, 20, 0.12);
+}
+.j-card--ai:hover {
+  background: var(--a-ink);
+}
+.j-card--quiz:hover {
+  border-color: var(--a-plum);
+}
+.j-card--ai:active,
+.j-card--quiz:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: none;
+}
+.j-card--ai:focus-visible,
+.j-card--quiz:focus-visible {
+  outline: 3px solid var(--a-rose);
+  outline-offset: 3px;
+}
+.j-card--ai:disabled,
+.j-card--quiz:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.j-card-tag {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(35, 16, 20, 0.6);
+}
+html[dir='rtl'] .j-card-tag {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+.j-card .j-card-sub {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--a-ink);
+}
+.j-card .j-card-more {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(35, 16, 20, 0.68);
+}
+.j-card-go {
+  position: absolute;
+  inset-inline-end: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: var(--a-plum);
+  transition: transform 0.2s;
+}
+.j-card--ai:hover .j-card-go,
+.j-card--quiz:hover .j-card-go {
+  transform: translate(4px, -50%);
+}
+html[dir='rtl'] .j-card--ai:hover .j-card-go,
+html[dir='rtl'] .j-card--quiz:hover .j-card-go {
+  transform: translate(-4px, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .j-card--ai,
+  .j-card--quiz,
+  .j-card-go {
+    transition: none;
+  }
+}
+.j-steps {
+  margin: 0;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.j-alert p {
+  margin: 0;
+}
+.j-alert-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.j-alert-acts .a-btn {
+  min-height: 44px;
+}
+.j-saving {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: rgba(35, 16, 20, 0.7);
+}
+.j-saving .j-spin {
+  width: 16px;
+  height: 16px;
+}
+.j-note {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--a-ivory);
+  border-inline-start: 3px solid var(--a-rose);
+  font-size: 15px;
+}
+.j-field textarea {
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  padding: 14px 16px;
+  border: 1px solid rgba(88, 41, 50, 0.3);
+  border-radius: 0;
+  background: #fff;
+  color: var(--a-brown);
+  resize: vertical;
+  min-height: 120px;
+}
+.j-field textarea:focus {
+  outline: none;
+  border-color: var(--a-plum);
+  box-shadow: 0 0 0 3px rgba(230, 198, 203, 0.7);
 }
 .j-chat {
   display: grid;
@@ -2752,4 +2912,145 @@ html[dir='rtl'] .v-split em {
   font-family: var(--a-ar);
   font-style: normal;
   font-weight: 700;
+}
+
+/* ── What a Hair Identity is: one worked example, decoded ─────────────────── */
+.v-hid {
+  padding: clamp(72px, 9vw, 140px) 0;
+  background: var(--a-ivory);
+}
+.v-hid-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 90px);
+  align-items: center;
+}
+.v-hid h2 {
+  font-size: clamp(34px, 3.8vw, 60px);
+  margin-bottom: 22px;
+}
+.v-hid-copy p {
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: rgba(35, 16, 20, 0.78);
+  max-width: 32em;
+  margin: 0 0 28px;
+}
+.v-hid-card {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--a-line);
+  padding: clamp(22px, 3vw, 36px);
+  display: grid;
+  gap: 18px;
+  box-shadow: 0 24px 60px rgba(35, 16, 20, 0.08);
+}
+.v-hid-card figcaption {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(35, 16, 20, 0.6);
+}
+html[dir='rtl'] .v-hid-card figcaption {
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.v-hid-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.v-hid-code b {
+  font-family: var(--a-head);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 700;
+  color: var(--a-plum);
+  background: var(--a-mist);
+  padding: 2px 14px;
+  line-height: 1.2;
+}
+.v-hid-rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.v-hid-rows div {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+.v-hid-rows dt {
+  font-weight: 700;
+  color: var(--a-plum);
+  font-size: 16px;
+}
+.v-hid-rows dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--a-ink);
+}
+.v-hid-routine {
+  border-top: 1px solid var(--a-line);
+  padding-top: 16px;
+}
+.v-hid-routine > span {
+  font-size: 13px;
+  color: rgba(35, 16, 20, 0.6);
+}
+.v-hid-routine ul {
+  margin: 8px 0 12px;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.v-hid-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.v-hid-price b {
+  font-family: var(--a-head);
+  font-size: 24px;
+  color: var(--a-plum);
+}
+html[dir='rtl'] .v-hid-price b {
+  font-family: var(--a-ar);
+}
+.v-hid-price s {
+  color: rgba(35, 16, 20, 0.5);
+}
+.v-hid-card > small {
+  font-size: 13px;
+  color: rgba(35, 16, 20, 0.6);
+}
+@media (max-width: 860px) {
+  .v-hid-grid {
+    grid-template-columns: 1fr;
+  }
+  .v-hid-copy .l-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* On phones the bottle band waits until the questions begin, so both ways in fit on screen. */
+@media (max-width: 860px) {
+  .a-journey:is([data-step='hello'], [data-step='choice'], [data-step='consent'], [data-step='photos'], [data-step='voice'], [data-step='summary']) .j-aside {
+    display: none;
+  }
+}
+/* Touch targets: every control in the fitting is at least 44px tall. */
+.j-back {
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.j-check {
+  min-height: 44px;
+  align-items: center;
 }

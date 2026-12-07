@@ -1,5 +1,6 @@
-import { addEvidence, ownedSession } from '@/lib/diagnosis';
+import { addEvidence, getSession, ownedSession, recordAnswer } from '@/lib/diagnosis';
 import { analyseNote } from '@/lib/ai/notes';
+import { treatmentNote } from '@/lib/statements';
 import { transcribe, transcriptionEnabled } from '@/lib/ai/transcribe';
 import { q } from '@/lib/db';
 import { bad, clientInfo, json } from '@/lib/http';
@@ -55,8 +56,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return json({ ok: true, transcript: '', understood: [], needsTyping: transcribeError });
   }
 
-  const { evidence, summary } = await analyseNote(transcript, source);
+  const { evidence, summary, treatments } = await analyseNote(transcript, source);
   await addEvidence(s.id, evidence);
+  // A chemical treatment she mentioned counts as her answer to the treatment question, so the
+  // one follow-up ("after that treatment…") is asked next and the general question is not repeated.
+  if (treatments.length && !s.answers.some((a) => a.questionId === 'damage_chemical')) {
+    const fresh = await getSession(s.id);
+    if (fresh) await recordAnswer(fresh, 'damage_chemical', 'bleach').catch(() => null);
+  }
   await q(
     `UPDATE diagnosis_sessions SET transcript = $2, voice_summary = $3, updated_at = now() WHERE id = $1`,
     [s.id, transcript.slice(0, 6000), summary ? JSON.stringify(summary) : null],
@@ -67,6 +74,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   return json({
     ok: true,
     transcript,
-    understood: evidence.map((e) => ({ dim: e.dim, note: s.locale === 'ar' ? e.note_ar ?? e.note_en : e.note_en })),
+    understood: [
+      ...evidence.map((e) => ({
+        dim: e.dim,
+        note: s.locale === 'ar' ? e.note_ar ?? e.note_en : e.note_en,
+        sure: e.confirmed === true,
+      })),
+      ...(treatments.length ? [treatmentNote(treatments, s.locale)] : []),
+    ],
+    treatments,
   });
 }

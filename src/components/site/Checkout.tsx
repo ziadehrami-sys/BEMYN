@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { priceBasket } from '@/lib/bundles';
 import { productArtHtml, realBottleHtml } from '@/lib/real-bottle';
 
 interface Props {
@@ -29,12 +30,18 @@ export default function Checkout(p: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Same offer rules as the result page and the order API: the totals follow every tick.
+  const full = useMemo(() => priceBasket(p.products.map((x) => ({ sku: x.sku, kind: x.kind, price: x.price }))), [p.products]);
   const totals = useMemo(() => {
-    const subtotal = p.products.filter((x) => skus.includes(x.sku)).reduce((s, x) => s + x.price, 0);
+    const basket = priceBasket(p.products.filter((x) => skus.includes(x.sku)).map((x) => ({ sku: x.sku, kind: x.kind, price: x.price })));
+    const subtotal = basket.total;
     const discount = type === 'subscription' ? (subtotal * p.subDiscountPct) / 100 : 0;
     const delivery = p.freeOver > 0 && subtotal - discount >= p.freeOver ? 0 : p.deliveryFee;
-    return { subtotal, discount, delivery, total: subtotal - discount + delivery };
+    return { basket, regular: basket.regular, subtotal, discount, delivery, total: subtotal - discount + delivery };
   }, [skus, type, p]);
+  const inOffer = new Set(totals.basket.bundle?.skus ?? []);
+  // She unticked something that the offer needs: say what it costs her, once, plainly.
+  const lostOffer = full.bundle && (!totals.basket.bundle || totals.basket.bundle.price < full.bundle.price) ? full.bundle : null;
 
   const fmt = (n: number) => `${n.toFixed(2)} JOD`;
   const set = (k: keyof typeof ship) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setShip((s) => ({ ...s, [k]: e.target.value }));
@@ -92,7 +99,10 @@ export default function Checkout(p: Props) {
                       </small>
                     )}
                   </span>
-                  <span className="c-price" dir="ltr">{fmt(x.price)}</span>
+                  <span className="c-price" dir="ltr">
+                    {fmt(x.price)}
+                    {on && inOffer.has(x.sku) && <small className="c-in-offer">{t['checkout.in_offer']}</small>}
+                  </span>
                 </label>
               </li>
             );
@@ -114,11 +124,22 @@ export default function Checkout(p: Props) {
           </button>
         </div>
 
+        {lostOffer && (
+          <p className="c-offer-hint" role="status">
+            {(t[lostOffer.id === 'routine5' ? 'checkout.keep_offer5' : 'checkout.keep_offer4'] ?? '').replace('{price}', lostOffer.price.toFixed(0))}
+          </p>
+        )}
         <dl className="c-totals">
           <div>
             <dt>{t['checkout.subtotal']}</dt>
-            <dd dir="ltr">{fmt(totals.subtotal)}</dd>
+            <dd dir="ltr">{fmt(totals.regular)}</dd>
           </div>
+          {totals.basket.bundle && (
+            <div className="c-offer">
+              <dt>{t[`offer.${totals.basket.bundle.id}`]}</dt>
+              <dd dir="ltr">−{fmt(totals.basket.saving)}</dd>
+            </div>
+          )}
           {totals.discount > 0 && (
             <div>
               <dt>{t['checkout.discount']}</dt>

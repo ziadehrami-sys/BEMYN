@@ -1,6 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { askJson, anthropicEnabled } from './anthropic';
+import { readStatements, statementEvidence } from '../statements';
 import { keywordEvidence } from './heuristics';
 import { RUBRIC } from './rubric';
 import { DIM_CLASSES, DIMS, Dim, Evidence } from '../engine/types';
@@ -42,12 +43,12 @@ When she did say something, return a probability distribution over the classes a
 
 Dimensions and classes:
 - scalp: O (oily), B (balanced), D (dry). Rubric: ${RUBRIC.scalp.cues}
-- hijab: 1 (covers her hair, including sometimes), 0 (does not). Only if she says so.
+- hijab: 1 (wears hijab), 0 (does not). Only if she says so.
 - texture: S (straight), W (wavy), C (curly or coily). Rubric: ${RUBRIC.texture.cues}
 - thickness: 1 (fine), 2 (medium), 3 (thick) — single-strand width, NOT how much hair she has.
-- porosity: 1 (low to medium), 2 (medium to high) — how hair takes in and holds water.
+- porosity: 1 (low), 2 (medium to high) — how hair takes in and holds water. Never infer porosity from chemical treatment or frizz alone.
 - damage: 0 (none), 1 (low to medium), 2 (medium to severe). Rubric: ${RUBRIC.damage.cues}
-  Bleach, balayage, keratin, relaxer or perm usually means 2; dye or regular heat usually means 1.
+  Treatment history alone is not damage: only use damage when she describes how her hair feels or looks now.
 
 Rules:
 - Distributions must reflect how specific she was. Vague statements stay close to uniform.
@@ -60,10 +61,16 @@ Return JSON only:
 export async function analyseNote(
   text: string,
   source: 'voice' | 'text',
-): Promise<{ evidence: Evidence[]; summary: NoteSummary | null }> {
+): Promise<{ evidence: Evidence[]; summary: NoteSummary | null; treatments: string[] }> {
   const clean = text.trim().slice(0, 6000);
-  if (!clean) return { evidence: [], summary: null };
-  if (!anthropicEnabled()) return { evidence: keywordEvidence(clean), summary: null };
+  if (!clean) return { evidence: [], summary: null, treatments: [] };
+  // What she says plainly is read by our own rules first and always wins for that reading;
+  // the language model (or the keyword fallback) only fills in what she did not say plainly.
+  const { statements, treatments } = readStatements(clean);
+  const said = statementEvidence(statements, source);
+  const saidDims = new Set(said.map((e) => e.dim));
+  const merge = (other: Evidence[]) => [...said, ...other.filter((e) => !saidDims.has(e.dim))];
+  if (!anthropicEnabled()) return { evidence: merge(keywordEvidence(clean)), summary: null, treatments };
 
   try {
     const raw = await askJson(SYSTEM, [{ type: 'text', text: `Customer note:\n"""${clean}"""` }]);
@@ -88,7 +95,8 @@ export async function analyseNote(
       });
     }
     return {
-      evidence,
+      evidence: merge(evidence),
+      treatments,
       summary: {
         summary_en: parsed.summary_en,
         summary_ar: parsed.summary_ar,
@@ -98,7 +106,7 @@ export async function analyseNote(
     };
   } catch (e) {
     console.error('[notes] AI analysis failed, using keywords', e);
-    return { evidence: keywordEvidence(clean), summary: null };
+    return { evidence: merge(keywordEvidence(clean)), summary: null, treatments };
   }
 }
 

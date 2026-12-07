@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { q } from '@/lib/db';
-import { ownedSession } from '@/lib/diagnosis';
+import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
+import { routineSkus } from '@/lib/mapping';
 import { bad, json } from '@/lib/http';
 import { AGE_GROUPS, GOALS, HORMONES, SCENTS } from '@/lib/personalize';
 
@@ -22,10 +23,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { hormones, ...rest } = parsed.data;
   // Health answers are stored apart from the public profile and only shown to the formulation team.
   const profile = { ...rest, sensitive: hormones.length ? { hormones } : undefined };
+  // Her goals can add to the routine (Length or Volume add the Growth Serum), so recalculate it.
+  const skus = await routineSkus(effectiveHairId(s) ?? s.hair_id, s.answers, rest.goals ?? []);
   await q(
-    `UPDATE diagnosis_sessions SET profile = $2, status = CASE WHEN customer_id IS NULL THEN 'verify' ELSE 'completed' END,
+    `UPDATE diagnosis_sessions SET profile = $2, recommended_skus = $3, status = CASE WHEN customer_id IS NULL THEN 'verify' ELSE 'completed' END,
             updated_at = now() WHERE id = $1`,
-    [s.id, JSON.stringify(profile)],
+    [s.id, JSON.stringify(profile), skus],
   );
   return json({ ok: true, verified: !!s.customer_id });
 }

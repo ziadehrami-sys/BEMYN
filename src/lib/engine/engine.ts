@@ -80,7 +80,9 @@ export function computeState(evidence: Evidence[], priors?: Partial<Record<Dim, 
 
   for (const dim of DIMS) {
     let p = priors?.[dim] ? normalize(dim, priors[dim]!) : uniform(dim);
-    const evs = evidence.filter((e) => e.dim === dim);
+    // When she has said something plainly about this reading, a photo cannot outvote her.
+    const said = evidence.some((e) => e.dim === dim && e.confirmed);
+    const evs = evidence.filter((e) => e.dim === dim && !(said && (e.source === 'photo' || e.source === 'perfectcorp')));
     for (const e of evs) p = update(dim, p, e);
     posteriors[dim] = p;
     const [b, conf] = argmax(p);
@@ -188,6 +190,61 @@ export function selectNextQuestion(
   return pickBest(questions, answered, state, open, opts.minGainBits ?? 0.02, false);
 }
 
+/**
+ * Readings she has settled herself: a clear statement (unless two clear statements disagree),
+ * or a follow-up answer marked `settles`. No more general questions are asked about them.
+ */
+export function closedDims(questions: Question[], answered: AnswerRecord[], evidence: Evidence[] = []): Set<Dim> {
+  const closed = new Set<Dim>();
+  for (const d of DIMS) {
+    const said = evidence.filter((e) => e.dim === d && e.confirmed);
+    const classes = new Set(said.map((e) => argmax(normalize(d, e.likelihood))[0]));
+    if (classes.size === 1) closed.add(d);
+  }
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  for (const a of answered) {
+    const q = byId.get(a.questionId);
+    if (q?.settles) closed.add(q.dimension);
+  }
+  return closed;
+}
+
+/**
+ * The next question to ask, in this order:
+ *   1. a follow-up whose condition was just met ("after that treatment…"),
+ *   2. the adaptive questions, for readings that are still open,
+ *   3. questions everyone answers once (e.g. shedding), then their follow-ups.
+ * Returns null when the fitting is complete.
+ */
+export function nextQuestion(
+  questions: Question[],
+  answered: AnswerRecord[],
+  state: EngineState,
+  opts: SelectOptions,
+  evidence: Evidence[] = [],
+): Selection | null {
+  const asked = new Set(answered.map((a) => a.questionId));
+  const chosen = new Map(answered.map((a) => [a.questionId, a.optionId]));
+  const eligible = (q: Question) =>
+    q.active && !asked.has(q.id) && (!q.requires || q.requires.optionIds.includes(chosen.get(q.requires.questionId) ?? ''));
+  const first = (list: Question[]) => list.sort((a, b) => a.sort - b.sort)[0];
+  const as = (q: Question): Selection => ({ question: q, score: Number.POSITIVE_INFINITY, gain: 0, targets: [q.dimension] });
+
+  const follow = first(questions.filter((q) => q.requires && eligible(q)));
+  if (follow) return as(follow);
+
+  const closed = closedDims(questions, answered, evidence);
+  const view: EngineState = { ...state, confidence: { ...state.confidence } };
+  for (const d of closed) view.confidence[d] = 1;
+  const core = questions.filter((q) => !q.requires && !q.always && eligible(q));
+  if (!isComplete(view, opts.threshold)) {
+    const sel = selectNextQuestion(core, answered, view, opts);
+    if (sel) return sel;
+  }
+  const always = first(questions.filter((q) => q.always && eligible(q)));
+  return always ? as(always) : null;
+}
+
 function pickBest(
   questions: Question[],
   answered: AnswerRecord[],
@@ -199,7 +256,7 @@ function pickBest(
   const askedIds = new Set(answered.map((a) => a.questionId));
   let best: Selection | null = null;
   for (const q of questions) {
-    if (!q.active || askedIds.has(q.id)) continue;
+    if (!q.active || askedIds.has(q.id) || q.requires || q.always) continue;
     let gain = 0;
     const targets: Dim[] = [];
     for (const d of open) {

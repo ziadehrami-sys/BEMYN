@@ -792,7 +792,8 @@
       }
     ],
     "help_en": "A hot, steamy bathroom counts too.",
-    "help_ar": "حتى الحمّام السخن والمبخّر بينحسب."
+    "help_ar": "حتى الحمّام السخن والمبخّر بينحسب.",
+    "active": false
   },
   {
     "id": "damage_chemical",
@@ -815,10 +816,6 @@
             "0": 0.8,
             "1": 0.15,
             "2": 0.03
-          },
-          "porosity": {
-            "1": 0.5,
-            "2": 0.25
           }
         }
       },
@@ -831,26 +828,18 @@
             "0": 0.12,
             "1": 0.55,
             "2": 0.25
-          },
-          "porosity": {
-            "1": 0.35,
-            "2": 0.4
           }
         }
       },
       {
         "id": "bleach",
-        "label_en": "Bleach, keratin, relaxer or perm",
-        "label_ar": "أكسجين، كيراتين، فرد أو تمويج",
+        "label_en": "Bleach, keratin, relaxer or chemical straightening",
+        "label_ar": "سحب لون، كيراتين، ريلاكسر أو فرد كيميائي",
         "likelihoods": {
           "damage": {
-            "0": 0.03,
-            "1": 0.25,
-            "2": 0.7
-          },
-          "porosity": {
-            "1": 0.15,
-            "2": 0.6
+            "0": 0.25,
+            "1": 0.35,
+            "2": 0.4
           }
         }
       }
@@ -997,6 +986,185 @@
             "0": 0.1,
             "1": 0.2,
             "2": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "effort_seconds": 5,
+    "decisive": true,
+    "is_microtest": false,
+    "active": true,
+    "help_en": null,
+    "help_ar": null,
+    "id": "damage_after_treatment",
+    "dimension": "damage",
+    "sort": 161,
+    "settles": true,
+    "requires": {
+      "questionId": "damage_chemical",
+      "optionIds": [
+        "bleach"
+      ]
+    },
+    "prompt_en": "Got it. After that treatment, have you noticed dryness, frizz, or less shine?",
+    "prompt_ar": "تمام. بعد هالعلاج، لاحظتِ نشفان، أو نفشة، أو إنّ اللمعة خفّت؟",
+    "options": [
+      {
+        "id": "all",
+        "label_en": "Yes, all of them",
+        "label_ar": "آه، كلهم",
+        "likelihoods": {
+          "damage": {
+            "0": 0.02,
+            "1": 0.13,
+            "2": 0.85
+          }
+        }
+      },
+      {
+        "id": "some",
+        "label_en": "Yes, some of them",
+        "label_ar": "آه، بعضهم",
+        "likelihoods": {
+          "damage": {
+            "0": 0.05,
+            "1": 0.88,
+            "2": 0.07
+          }
+        }
+      },
+      {
+        "id": "none",
+        "label_en": "No, it still feels smooth and looks shiny, and I haven't noticed extra frizz or breakage",
+        "label_ar": "لا، لسّا ناعم ولمّيع، وما لاحظت نفشة أو تكسّر زيادة",
+        "likelihoods": {
+          "damage": {
+            "0": 0.92,
+            "1": 0.06,
+            "2": 0.02
+          }
+        }
+      }
+    ]
+  },
+  {
+    "effort_seconds": 5,
+    "decisive": false,
+    "is_microtest": false,
+    "active": true,
+    "help_en": null,
+    "help_ar": null,
+    "id": "shed_more",
+    "dimension": "damage",
+    "sort": 950,
+    "always": true,
+    "prompt_en": "Have you noticed more hair coming out than usual, like in the shower or on your brush?",
+    "prompt_ar": "لاحظتِ إنّ شعرك عم بيوقع أكثر من العادة، بالدوش أو عالفرشاة؟",
+    "options": [
+      {
+        "id": "yes",
+        "label_en": "Yes",
+        "label_ar": "آه",
+        "likelihoods": {
+          "damage": {
+            "0": 1,
+            "1": 1,
+            "2": 1
+          }
+        }
+      },
+      {
+        "id": "no",
+        "label_en": "No",
+        "label_ar": "لا",
+        "likelihoods": {
+          "damage": {
+            "0": 1,
+            "1": 1,
+            "2": 1
+          }
+        }
+      },
+      {
+        "id": "unsure",
+        "label_en": "I'm not sure",
+        "label_ar": "مش متأكدة",
+        "likelihoods": {
+          "damage": {
+            "0": 1,
+            "1": 1,
+            "2": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "effort_seconds": 5,
+    "decisive": false,
+    "is_microtest": false,
+    "active": true,
+    "help_en": "Look at a few hairs from your brush or the shower.",
+    "help_ar": "اطّلعي على كم شعرة من الفرشاة أو من الدوش.",
+    "id": "shed_pattern",
+    "dimension": "damage",
+    "sort": 951,
+    "requires": {
+      "questionId": "shed_more",
+      "optionIds": [
+        "yes"
+      ]
+    },
+    "prompt_en": "What do you usually see?",
+    "prompt_ar": "شو اللي عادةً بتشوفيه؟",
+    "options": [
+      {
+        "id": "full",
+        "label_en": "Mostly full-length strands, sometimes with a tiny white tip at one end",
+        "label_ar": "غالباً شعرات كاملة الطول، أحياناً بآخرها رأس أبيض صغير",
+        "likelihoods": {
+          "damage": {
+            "0": 0.45,
+            "1": 0.35,
+            "2": 0.2
+          }
+        }
+      },
+      {
+        "id": "short",
+        "label_en": "Mostly shorter pieces that look like they snapped along the length",
+        "label_ar": "غالباً قطع أقصر، كأنها انكسرت بنص الشعرة",
+        "likelihoods": {
+          "damage": {
+            "0": 0.1,
+            "1": 0.25,
+            "2": 0.45
+          }
+        }
+      },
+      {
+        "id": "mix",
+        "label_en": "A mix of both",
+        "label_ar": "خليط من الثنتين",
+        "likelihoods": {
+          "damage": {
+            "0": 0.15,
+            "1": 0.2,
+            "2": 0.2
+          }
+        }
+      },
+      {
+        "id": "unsure",
+        "label_en": "I'm not sure",
+        "label_ar": "مش متأكدة",
+        "likelihoods": {
+          "damage": {
+            "0": 0.3,
+            "1": 0.2,
+            "2": 0.15
           }
         }
       }

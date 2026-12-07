@@ -4,6 +4,9 @@ import { CLASS_LABELS, DIM_LABELS, DIMS, Dim } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
 import { AGE_GROUPS, Choice, GOALS, HORMONES, SCENTS } from '@/lib/personalize';
 import { pageMetadata } from '@/lib/seo';
+import { anthropicEnabled } from '@/lib/ai/anthropic';
+import { perfectCorpEnabled } from '@/lib/ai/perfectcorp';
+import { transcriptionEnabled } from '@/lib/ai/transcribe';
 import { getSettings } from '@/lib/settings';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,11 +21,17 @@ export default async function HairIdPage({ params }: { params: Promise<{ locale:
   const notes = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith('lab.c_')).map(([k, v]) => [k.slice(6), v]));
   const ar = locale === 'ar';
   const choices = (list: Choice[]) => list.map((c) => ({ id: c.id, label: ar ? c.ar : c.en }));
+  // The Advanced AI Hair Analysis is offered only when something real stands behind it:
+  // a photo model for curl pattern, transcription for voice notes, or Claude to read her words.
+  const photo = settings.ai_photo_enabled && (anthropicEnabled() || (settings.perfectcorp_enabled && perfectCorpEnabled()));
+  const voice = settings.ai_voice_enabled && transcriptionEnabled();
+  const ai = photo || voice || anthropicEnabled() ? { photo, voice } : null;
   return (
     <Journey
       locale={locale}
       t={t}
       threshold={settings.confidence_threshold}
+      ai={ai}
       photoSlots={settings.photo_slots.map((s) => ({
         id: s.id,
         required: s.required,

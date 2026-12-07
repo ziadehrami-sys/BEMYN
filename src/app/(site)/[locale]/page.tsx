@@ -140,7 +140,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </p>
           <div className="v-hero-act" data-enter>
             <Link className="l-btn l-btn--plum" href={`/${locale}/hair-id`}>
-              {t['at.hero_cta']} <span aria-hidden="true">{ar ? '↖' : '↗'}</span>
+              {t['v.hero_cta'] ?? t['at.hero_cta']} <span aria-hidden="true">{ar ? '↖' : '↗'}</span>
             </Link>
             <small>{t['v.hero_note']}</small>
           </div>
@@ -158,6 +158,51 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </h2>
             <p>{t['v.ps_body']}</p>
           </div>
+        </div>
+      </section>
+
+      {/* 3 · What a Hair Identity is, with one worked example (same rules as the fitting) */}
+      <section className="v-hid" id="hair-identity" aria-labelledby="v-hid-title">
+        <div className="l-wrap v-hid-grid">
+          <div className="v-hid-copy" data-reveal>
+            <span className="l-eyebrow l-eyebrow--dark">{t['v.hid_eyebrow']}</span>
+            <h2 id="v-hid-title">{t['v.hid_title']}</h2>
+            <p>{t['v.hid_body']}</p>
+            <Link className="l-btn l-btn--plum" href={`/${locale}/hair-id`}>
+              {t['v.hero_cta'] ?? t['at.hero_cta']} <span aria-hidden="true">{ar ? '↖' : '↗'}</span>
+            </Link>
+          </div>
+          <figure className="v-hid-card" data-reveal>
+            <figcaption>{t['v.hid_example']}</figcaption>
+            <p className="v-hid-code" dir="ltr">
+              {t['v.hid_code'].split(' ').map((tok) => (
+                <b key={tok}>{tok}</b>
+              ))}
+            </p>
+            <dl className="v-hid-rows">
+              {t['v.hid_rows'].split('\n').map((row) => {
+                const [k, v] = row.split('|');
+                return (
+                  <div key={k}>
+                    <dt dir="ltr">{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <div className="v-hid-routine">
+              <span>{t['v.hid_routine_t']}</span>
+              <ul>
+                {t['v.hid_routine'].split('\n').map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <p className="v-hid-price">
+                <b>{t['v.hid_price']}</b> <s>{t['v.hid_was']}</s>
+              </p>
+            </div>
+            <small>{t['v.hid_note']}</small>
+          </figure>
         </div>
       </section>
 

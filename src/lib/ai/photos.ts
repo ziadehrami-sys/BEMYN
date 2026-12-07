@@ -5,6 +5,9 @@ import { sanitize } from './notes';
 import { RUBRIC } from './rubric';
 import { DIMS, Dim, Evidence } from '../engine/types';
 
+/** The only reading a phone photo is allowed to inform. */
+export const PHOTO_DIMS: Dim[] = ['texture'];
+
 // Reads the guided photos against the rubric. The model must describe the
 // visible cue behind every reading, which is what the customer and the admin see.
 
@@ -65,7 +68,10 @@ export async function analysePhotos(
   const evidence: Evidence[] = [];
   const styled = parsed.hair_styled || parsed.hair_wet;
   for (const dim of DIMS) {
-    if (dim === 'hijab') continue;
+    // Ordinary phone photos can support curl pattern only. Strand thickness, scalp oil, porosity
+    // and damage have no validated method for this kind of photo (see docs/photo-analysis.md),
+    // so the photo never sets them: her answers and her own words do.
+    if (!PHOTO_DIMS.includes(dim)) continue;
     const d = parsed.dimensions[dim as Exclude<Dim, 'hijab'>];
     if (!d) continue;
     const lik = sanitize(dim, d.distribution);

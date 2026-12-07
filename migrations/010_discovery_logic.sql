@@ -1,0 +1,27 @@
+-- 2026-12-07 (founder-approved brief): discovery logic.
+-- Follow-ups, questions everyone answers once, and answers that settle their reading.
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS requires jsonb;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS always boolean NOT NULL DEFAULT false;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS settles boolean NOT NULL DEFAULT false;
+
+-- Chemical treatment is history: it no longer sets porosity, and how her hair is now is asked next.
+UPDATE questions SET options = '[{"id": "nothing", "label_en": "Nothing, it''s natural", "label_ar": "ولا إشي، طبيعي", "likelihoods": {"damage": {"0": 0.8, "1": 0.15, "2": 0.03}}}, {"id": "colour", "label_en": "Colour, henna or highlights", "label_ar": "صبغة، حنّة أو هايلايت", "likelihoods": {"damage": {"0": 0.12, "1": 0.55, "2": 0.25}}}, {"id": "bleach", "label_en": "Bleach, keratin, relaxer or chemical straightening", "label_ar": "سحب لون، كيراتين، ريلاكسر أو فرد كيميائي", "likelihoods": {"damage": {"0": 0.25, "1": 0.35, "2": 0.4}}}]'::jsonb, updated_at = now() WHERE id = 'damage_chemical';
+-- Frizz alone never sets porosity.
+UPDATE questions SET active = false, updated_at = now() WHERE id = 'porosity_humidity';
+
+INSERT INTO questions (id, dimension, prompt_en, prompt_ar, help_en, help_ar, effort_seconds, decisive, is_microtest, active, sort, options, requires, always, settles)
+VALUES ('damage_after_treatment', 'damage', 'Got it. After that treatment, have you noticed dryness, frizz, or less shine?', 'تمام. بعد هالعلاج، لاحظتِ نشفان، أو نفشة، أو إنّ اللمعة خفّت؟', NULL, NULL, 5, true, false, true, 161, '[{"id": "all", "label_en": "Yes, all of them", "label_ar": "آه، كلهم", "likelihoods": {"damage": {"0": 0.02, "1": 0.13, "2": 0.85}}}, {"id": "some", "label_en": "Yes, some of them", "label_ar": "آه، بعضهم", "likelihoods": {"damage": {"0": 0.05, "1": 0.88, "2": 0.07}}}, {"id": "none", "label_en": "No, it still feels smooth and looks shiny, and I haven''t noticed extra frizz or breakage", "label_ar": "لا، لسّا ناعم ولمّيع، وما لاحظت نفشة أو تكسّر زيادة", "likelihoods": {"damage": {"0": 0.92, "1": 0.06, "2": 0.02}}}]'::jsonb, '{"questionId": "damage_chemical", "optionIds": ["bleach"]}'::jsonb, false, true)
+ON CONFLICT (id) DO UPDATE SET prompt_en = EXCLUDED.prompt_en, prompt_ar = EXCLUDED.prompt_ar, help_en = EXCLUDED.help_en, help_ar = EXCLUDED.help_ar,
+  options = EXCLUDED.options, requires = EXCLUDED.requires, always = EXCLUDED.always, settles = EXCLUDED.settles, decisive = EXCLUDED.decisive, sort = EXCLUDED.sort, updated_at = now();
+INSERT INTO questions (id, dimension, prompt_en, prompt_ar, help_en, help_ar, effort_seconds, decisive, is_microtest, active, sort, options, requires, always, settles)
+VALUES ('shed_more', 'damage', 'Have you noticed more hair coming out than usual, like in the shower or on your brush?', 'لاحظتِ إنّ شعرك عم بيوقع أكثر من العادة، بالدوش أو عالفرشاة؟', NULL, NULL, 5, false, false, true, 950, '[{"id": "yes", "label_en": "Yes", "label_ar": "آه", "likelihoods": {"damage": {"0": 1, "1": 1, "2": 1}}}, {"id": "no", "label_en": "No", "label_ar": "لا", "likelihoods": {"damage": {"0": 1, "1": 1, "2": 1}}}, {"id": "unsure", "label_en": "I''m not sure", "label_ar": "مش متأكدة", "likelihoods": {"damage": {"0": 1, "1": 1, "2": 1}}}]'::jsonb, NULL, true, false)
+ON CONFLICT (id) DO UPDATE SET prompt_en = EXCLUDED.prompt_en, prompt_ar = EXCLUDED.prompt_ar, help_en = EXCLUDED.help_en, help_ar = EXCLUDED.help_ar,
+  options = EXCLUDED.options, requires = EXCLUDED.requires, always = EXCLUDED.always, settles = EXCLUDED.settles, decisive = EXCLUDED.decisive, sort = EXCLUDED.sort, updated_at = now();
+INSERT INTO questions (id, dimension, prompt_en, prompt_ar, help_en, help_ar, effort_seconds, decisive, is_microtest, active, sort, options, requires, always, settles)
+VALUES ('shed_pattern', 'damage', 'What do you usually see?', 'شو اللي عادةً بتشوفيه؟', 'Look at a few hairs from your brush or the shower.', 'اطّلعي على كم شعرة من الفرشاة أو من الدوش.', 5, false, false, true, 951, '[{"id": "full", "label_en": "Mostly full-length strands, sometimes with a tiny white tip at one end", "label_ar": "غالباً شعرات كاملة الطول، أحياناً بآخرها رأس أبيض صغير", "likelihoods": {"damage": {"0": 0.45, "1": 0.35, "2": 0.2}}}, {"id": "short", "label_en": "Mostly shorter pieces that look like they snapped along the length", "label_ar": "غالباً قطع أقصر، كأنها انكسرت بنص الشعرة", "likelihoods": {"damage": {"0": 0.1, "1": 0.25, "2": 0.45}}}, {"id": "mix", "label_en": "A mix of both", "label_ar": "خليط من الثنتين", "likelihoods": {"damage": {"0": 0.15, "1": 0.2, "2": 0.2}}}, {"id": "unsure", "label_en": "I''m not sure", "label_ar": "مش متأكدة", "likelihoods": {"damage": {"0": 0.3, "1": 0.2, "2": 0.15}}}]'::jsonb, '{"questionId": "shed_more", "optionIds": ["yes"]}'::jsonb, false, false)
+ON CONFLICT (id) DO UPDATE SET prompt_en = EXCLUDED.prompt_en, prompt_ar = EXCLUDED.prompt_ar, help_en = EXCLUDED.help_en, help_ar = EXCLUDED.help_ar,
+  options = EXCLUDED.options, requires = EXCLUDED.requires, always = EXCLUDED.always, settles = EXCLUDED.settles, decisive = EXCLUDED.decisive, sort = EXCLUDED.sort, updated_at = now();
+
+-- Stop rule 95% -> 85%: same accuracy on 2,000 simulated customers, about 2 fewer questions.
+INSERT INTO settings (key, value) VALUES ('confidence_threshold', '0.85'::jsonb)
+ON CONFLICT (key) DO UPDATE SET value = '0.85'::jsonb, updated_at = now();

@@ -1,6 +1,8 @@
 // The Hair Identity fitting: a framework-free journey that the Next.js site and the
-// static preview both mount. Voice → photos → staged questions (Root, Strand, Story),
-// with a bemyn bottle that fills as confidence grows. No free-text answers.
+// static preview both mount. Two ways in: the Quick Hair Quiz (questions only) or the
+// Advanced AI Hair Analysis (photos → voice or typing → what we understood → only the
+// questions still needed). Then staged questions (Root, Strand, Story), with a bemyn
+// bottle that fills as confidence grows.
 
 import { dnaSvg, dnaTarget, DNA_DEFAULT } from '@/lib/dna';
 import { realBottleHtml, setRealBottle } from '@/lib/real-bottle';
@@ -37,10 +39,24 @@ export interface Progress {
 export interface Understood {
   dim: Dim;
   note: string;
+  /** She said it plainly (confirmed) rather than tentatively. */
+  sure?: boolean;
+  /** Overrides the dimension's name, e.g. "Chemical treatment" (history, not a reading). */
+  label?: string;
+}
+/** Thrown by adapters so the journey can explain a failure in her language. */
+interface KindedError {
+  kind?: 'lost' | 'network' | 'server';
 }
 export interface JourneyAdapter {
-  start(path: 'ai' | 'quiz', consentTraining: boolean): Promise<void>;
-  voice(audio: Blob): Promise<{ understood: Understood[] }>;
+  start(path: 'ai' | 'quiz', consentTraining: boolean, name?: string): Promise<void>;
+  voice(audio: Blob): Promise<{ understood: Understood[]; needsTyping?: boolean }>;
+  /** A typed note instead of a voice note. */
+  note(text: string): Promise<{ understood: Understood[] }>;
+  /** The fitting this browser was in the middle of, if any. */
+  resume(): Promise<{ id: string; name: string | null; answered: number } | null>;
+  /** Continue an existing fitting instead of starting a new one. */
+  use(id: string): void;
   photos(files: Record<string, Blob>): Promise<{ understood: Understood[] }>;
   next(): Promise<Progress>;
   answer(questionId: string, optionId: string): Promise<Progress>;
@@ -53,6 +69,8 @@ export interface JourneyAdapter {
 }
 export interface JourneyOptions {
   locale: 'en' | 'ar';
+  /** What the AI analysis can do here; null hides the Advanced AI Hair Analysis choice. */
+  ai?: { photo: boolean; voice: boolean } | null;
   t: Record<string, string>;
   threshold: number;
   dimLabels: Record<Dim, string>;
@@ -71,7 +89,7 @@ export interface JourneyOptions {
   adapter: JourneyAdapter;
 }
 
-type Step = 'hello' | 'choice' | 'voice' | 'photos' | 'analyzing' | 'questions' | 'story' | 'verify';
+type Step = 'hello' | 'choice' | 'consent' | 'photos' | 'voice' | 'summary' | 'analyzing' | 'questions' | 'story' | 'verify';
 interface Photo {
   blob: Blob;
   url: string;
@@ -160,6 +178,14 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   const ar = o.locale === 'ar';
   const S = {
     step: 'hello' as Step,
+    // a fitting she started earlier in this browser (e.g. before switching language)
+    resume: null as { id: string; name: string | null; answered: number } | null,
+    // what went wrong last, and how to try it again
+    errorKind: '' as '' | 'lost' | 'network' | 'server',
+    retry: null as null | (() => Promise<void>),
+    slow: false,
+    typed: '',
+    typing: false,
     consentA: false,
     age: '',
     history: [] as { q: string; a: string }[],
@@ -173,7 +199,6 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     error: '',
     progress: null as Progress | null,
     understood: [] as Understood[],
-    heardDone: false,
     micFailed: false,
     recording: false,
     seconds: 0,
@@ -322,52 +347,99 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   }
 
   function panel(): string {
-    const err = S.error ? `<div class="j-alert" role="alert">${esc(S.error)}</div>` : '';
+    const err = S.error
+      ? `<div class="j-alert" role="alert"><p>${esc(S.error)}</p>${
+          S.retry || S.errorKind === 'lost'
+            ? `<div class="j-alert-acts">${S.retry ? `<button class="a-btn a-btn--ghost" data-act="retry">${esc(t['journey.retry'])}</button>` : ''}${
+                S.errorKind === 'lost' ? `<button class="a-btn a-btn--ghost" data-act="restart">${esc(t['journey.restart'])}</button>` : ''
+              }</div>`
+            : ''
+        }</div>`
+      : '';
+    const wait = S.busy ? `<p class="j-saving" role="status"><span class="j-spin"></span><span data-wait>${esc(S.slow ? t['journey.waking'] : t['journey.saving'])}</span></p>` : '';
     switch (S.step) {
       case 'hello':
+        if (S.resume)
+          return `<span class="a-eyebrow">${esc(t['journey.fitting'])}</span>
+<h1 tabindex="-1">${esc((t['journey.resume_title'] ?? '').replace('{name}', S.resume.name ? ` ${S.resume.name}` : ''))}</h1>
+<p class="j-lede">${esc((t['journey.resume_body'] ?? '').replace('{n}', String(S.resume.answered)))}</p>${err}${wait}
+<div class="j-actions"><button class="a-btn" data-act="resume" ${S.busy ? 'disabled' : ''}>${esc(t['journey.resume_go'])} <span aria-hidden="true">↗</span></button>
+<button class="j-link" data-act="resume-new" ${S.busy ? 'disabled' : ''}>${esc(t['journey.resume_new'])}</button></div>`;
         return `<span class="a-eyebrow">${esc(t['journey.fitting'])}</span>
 <h1 tabindex="-1">${esc(t['journey.hello_title'])}</h1>
 <p class="j-lede">${esc(t['journey.hello_body'])}</p>${err}
 <label class="j-field j-field--big"><span>${esc(t['journey.name_label'])}</span><input type="text" data-field="name" maxlength="18" autocomplete="given-name" value="${esc(S.name)}" placeholder="${esc(t['journey.name_ghost'] ?? '')}"></label>
 <div class="j-actions"><button class="a-btn" data-act="hello" ${S.name.trim() ? '' : 'disabled'}>${esc(t['journey.hello_cta'])} <span aria-hidden="true">↗</span></button></div>
 <p class="j-mute j-small"><a href="/${o.locale}/privacy">${esc(t['journey.hello_privacy'])}</a></p>`;
+      case 'summary': {
+        const p = S.progress;
+        const left = p ? DIMS.filter((d) => (p.confidence[d] ?? 0) < o.threshold) : DIMS;
+        return `<span class="a-eyebrow">${esc(t['journey.choice_ai'])}</span>
+<h2 tabindex="-1">${esc((t['journey.summary_title'] ?? '').replace('{name}', S.name.trim()))}</h2>${err}
+${
+  S.understood.length
+    ? `<ul class="j-heard">${S.understood
+        .map((u) => `<li><b>${esc(u.label ?? o.dimLabels[u.dim])}</b> ${esc(u.note)}${u.sure === false ? ` <small class="j-mute">· ${esc(t['journey.summary_check'])}</small>` : ''}</li>`)
+        .join('')}</ul>`
+    : `<p class="j-lede">${esc(t['journey.heard_none'])}</p>`
+}
+<p class="j-label">${esc(t['journey.summary_left'])}</p>
+<p class="j-lede">${left.length ? esc(left.map((d) => o.dimLabels[d]).join(' · ')) : esc(t['journey.summary_none_left'])}</p>${wait}
+<div class="j-actions"><button class="a-btn" data-act="to-questions" ${S.busy ? 'disabled' : ''}>${esc(t['journey.summary_go'])} <span aria-hidden="true">↗</span></button></div>`;
+      }
+      case 'consent':
+        return `<span class="a-eyebrow">${esc(t['journey.choice_ai'])}</span>
+<h2 tabindex="-1">${esc(t['journey.consent_title'])}</h2><p class="j-lede">${esc(t['journey.consent_body'])}</p>${err}
+<ol class="j-steps"><li>${esc(t['journey.consent_s1'])}</li><li>${esc(t['journey.consent_s2'])}</li><li>${esc(t['journey.consent_s3'])}</li></ol>
+<label class="j-check"><input type="checkbox" data-consent="a" ${S.consentA ? 'checked' : ''}><span class="j-small">${esc(t['journey.ai_consent'])}</span></label>
+<label class="j-check"><input type="checkbox" data-consent="t" ${S.consentT ? 'checked' : ''}><span class="j-small j-mute">${esc(t['journey.consent_training'])}</span></label>${wait}
+<div class="j-actions"><button class="a-btn" data-act="start-ai" ${S.consentA && !S.busy ? '' : 'disabled'}>${esc(t['journey.ai_go'])} <span aria-hidden="true">↗</span></button>
+<button class="j-link" data-act="start-quiz" ${S.busy ? 'disabled' : ''}>${esc(t['journey.consent_quiz'])}</button></div>
+<div class="j-qnav"><button class="j-back" data-act="to-choice"><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button></div>`;
       case 'choice':
         return `<span class="a-eyebrow">${esc(t['journey.fitting'])}</span>
 <h2 tabindex="-1">${esc(t['journey.choice_title'].replace('{name}', S.name.trim()))}</h2>${err}
 <div class="j-choice">
-  <button class="j-card j-card--main" data-act="start-quiz" ${S.busy ? 'disabled' : ''}>
-    <b>${esc(t['journey.choice_quiz'])} <span aria-hidden="true">↗</span></b><span>${esc(t['journey.choice_quiz_note'])}</span>
+  ${
+    o.ai
+      ? `<button class="j-card j-card--ai" data-act="to-consent" ${S.busy ? 'disabled' : ''}>
+    <span class="j-card-tag">${esc(t['journey.choice_ai_time'])}</span>
+    <b>${esc(t['journey.choice_ai'])}</b><span class="j-card-sub">${esc(t['journey.choice_ai_note'])}</span>
+    <span class="j-card-more">${esc(t['journey.choice_ai_more'])}</span><span class="j-card-go" aria-hidden="true">${ar ? '←' : '→'}</span>
+  </button>`
+      : ''
+  }
+  <button class="j-card j-card--quiz" data-act="start-quiz" ${S.busy ? 'disabled' : ''}>
+    <span class="j-card-tag">${esc(t['journey.choice_quiz_time'])}</span>
+    <b>${esc(t['journey.choice_quiz'])}</b><span class="j-card-sub">${esc(t['journey.choice_quiz_note'])}</span>
+    <span class="j-card-more">${esc(t['journey.choice_quiz_more'])}</span><span class="j-card-go" aria-hidden="true">${ar ? '←' : '→'}</span>
   </button>
-  <div class="j-card">
-    <b>${esc(t['journey.choice_ai'])}</b><span>${esc(t['journey.choice_ai_note'])}</span>
-    <label class="j-check"><input type="checkbox" data-consent="a" ${S.consentA ? 'checked' : ''}><span class="j-small">${esc(t['journey.ai_consent'])}</span></label>
-    <label class="j-check"><input type="checkbox" data-consent="t" ${S.consentT ? 'checked' : ''}><span class="j-small j-mute">${esc(t['journey.consent_training'])}</span></label>
-    <button class="a-btn a-btn--ghost" data-act="start-ai" ${S.consentA && !S.busy ? '' : 'disabled'}>${esc(t['journey.ai_go'])}</button>
-  </div>
-</div>
+</div>${wait}
 <div class="j-qnav"><button class="j-back" data-act="to-hello"><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button></div>`;
       case 'voice': {
         const prompts = t['journey.voice_prompts'].split('|');
+        const mic = !!o.ai?.voice && !S.micFailed && !S.typing;
         if (S.busy)
-          return `<h2 tabindex="-1">${esc(t['journey.voice_title'])}</h2><div class="j-wait"><span class="j-spin"></span>${esc(t['journey.listening'])}</div>`;
-        if (S.heardDone)
-          return `<h2 tabindex="-1">${esc(t['journey.heard'])}</h2>${
-            S.understood.length
-              ? `<ul class="j-heard">${S.understood.map((u) => `<li><b>${esc(o.dimLabels[u.dim])}</b> ${esc(u.note)}</li>`).join('')}</ul>`
-              : `<p class="j-lede">${esc(S.micFailed ? t['journey.mic_unavailable'] : t['journey.heard_none'])}</p>`
-          }<div class="j-actions"><button class="a-btn" data-act="to-photos">${esc(t['journey.continue'])} <span aria-hidden="true">↗</span></button>
-${S.micFailed ? '' : `<button class="j-link" data-act="rerecord">${esc(t['journey.rerecord'])}</button>`}</div>`;
-        return `<span class="a-eyebrow">01 · ${esc(t['at.root_title'])} · ${esc(t['at.strand_title'])} · ${esc(t['at.story_title'])}</span>
-<h2 tabindex="-1">${esc(t['journey.voice_title'])}</h2><p class="j-lede">${esc(t['journey.voice_hint'])}</p>
+          return `<h2 tabindex="-1">${esc(t['journey.voice_title'])}</h2><div class="j-wait"><span class="j-spin"></span><span data-wait>${esc(S.slow ? t['journey.waking'] : t['journey.listening'])}</span></div>`;
+        return `<span class="a-eyebrow">${esc(t['journey.choice_ai'])} · ${o.ai?.photo ? '2' : '1'}/${o.ai?.photo ? '3' : '2'}</span>
+<h2 tabindex="-1">${esc(t['journey.voice_title'])}</h2><p class="j-lede">${esc(mic ? t['journey.voice_hint'] : t['journey.type_hint'])}</p>
 <ul class="j-prompts">${prompts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>${err}
-<div class="j-recorder"><button class="j-mic${S.recording ? ' rec' : ''}" data-act="${S.recording ? 'stop' : 'record'}" aria-pressed="${S.recording}" style="--lv:${S.level.toFixed(3)}">
+${S.micFailed ? `<p class="j-note" role="status">${esc(t['journey.mic_denied'])}</p>` : ''}
+${
+  mic
+    ? `<div class="j-recorder"><button class="j-mic${S.recording ? ' rec' : ''}" data-act="${S.recording ? 'stop' : 'record'}" aria-pressed="${S.recording}" style="--lv:${S.level.toFixed(3)}">
 <span class="j-mic-ring" aria-hidden="true"></span><span class="j-mic-label">${esc(S.recording ? t['journey.stop'] : t['journey.record'])}</span></button>
 <span class="j-timer">${Math.floor(S.seconds / 60)}:${String(S.seconds % 60).padStart(2, '0')} / 2:00</span></div>
-<div class="j-actions j-actions--end"><button class="j-link" data-act="skip-voice">${esc(t['journey.skip'])}</button></div>`;
+${S.recording ? '' : `<div class="j-actions"><button class="j-link" data-act="type">${esc(t['journey.type_instead'])}</button></div>`}`
+    : `<label class="j-field"><span>${esc(t['journey.type_label'])}</span><textarea data-field="typed" rows="4" maxlength="1200" placeholder="${esc(t['journey.type_ghost'])}">${esc(S.typed)}</textarea></label>
+<div class="j-actions"><button class="a-btn" data-act="send-typed" ${S.typed.trim().length > 3 ? '' : 'disabled'}>${esc(t['journey.type_go'])} <span aria-hidden="true">↗</span></button>
+${o.ai?.voice && !S.micFailed ? `<button class="j-link" data-act="use-mic">${esc(t['journey.use_mic'])}</button>` : ''}</div>`
+}
+<div class="j-actions j-actions--end"><button class="j-link" data-act="skip-voice">${esc(t['journey.skip_voice'])}</button></div>`;
       }
       case 'photos': {
         const ready = o.photoSlots.filter((s) => s.required).every((s) => S.photos[s.id]);
-        return `<span class="a-eyebrow">02</span><h2 tabindex="-1">${esc(t['journey.photos_title'])}</h2><p class="j-lede">${esc(t['journey.photos_hint'])}</p>${err}
+        return `<span class="a-eyebrow">${esc(t['journey.choice_ai'])} · 1/3</span><h2 tabindex="-1">${esc(t['journey.photos_title'])}</h2><p class="j-lede">${esc(t['journey.photos_hint'])}</p>${err}
 <div class="j-photos">${o.photoSlots
           .map((s) => {
             const p = S.photos[s.id];
@@ -376,7 +448,7 @@ ${p ? `<span class="j-qc ${p.dark || p.blurry ? 'warn' : 'ok'}">${esc(p.dark ? t
 <label class="a-btn a-btn--ghost j-file">${esc(p ? t['journey.photo_retake'] : t['journey.photo_add'])}<input type="file" accept="image/*" data-slot="${esc(s.id)}"></label></div>`;
           })
           .join('')}</div>
-<div class="j-actions"><button class="a-btn" data-act="photos" ${ready ? '' : 'disabled'}>${esc(t['journey.continue'])} <span aria-hidden="true">↗</span></button><button class="j-link" data-act="skip-photos">${esc(t['journey.skip'])}</button></div>`;
+${wait}<div class="j-actions"><button class="a-btn" data-act="photos" ${ready && !S.busy ? '' : 'disabled'}>${esc(t['journey.continue'])} <span aria-hidden="true">↗</span></button><button class="j-link" data-act="skip-photos" ${S.busy ? 'disabled' : ''}>${esc(t['journey.skip_photos'])}</button></div>`;
       }
       case 'analyzing':
         return `<div class="j-wait j-wait--big"><span class="j-spin"></span><h2 tabindex="-1">${esc(t['journey.analyzing'])}</h2><p class="j-lede">${esc(t['journey.analyzing_note'])}</p></div>`;
@@ -402,7 +474,7 @@ ${S.reaction ? `<p class="j-react">${esc(S.reaction)}</p>` : ''}
             }<span class="j-opt-l">${esc(op.label)}</span></button>`;
           })
           .join('')}</div>
-<div class="j-qnav">${S.history.length ? `<button class="j-back" data-act="back" ${S.busy ? 'disabled' : ''}><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button>` : '<span></span>'}
+${wait}<div class="j-qnav">${S.history.length || (S.progress?.answered ?? 0) > 0 ? `<button class="j-back" data-act="back" ${S.busy ? 'disabled' : ''}><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button>` : '<span></span>'}
 ${S.progress?.canBestEstimate ? `<button class="j-link" data-act="best">${esc(t['journey.best_estimate'])}</button>` : ''}</div>`;
       }
       case 'story':
@@ -430,6 +502,8 @@ ${
 
   function render(focus = false) {
     if (disposed) return;
+    // lets the stylesheet keep the first steps compact on phones (no bottle band before questions)
+    root.dataset.step = S.step;
     renderAside();
     $('[data-panel]').innerHTML = panel();
     if (focus) {
@@ -439,19 +513,46 @@ ${
   }
   const go = (step: Step) => {
     S.step = step;
-    S.error = '';
+    clearError();
     render(true);
   };
-  const fail = (e: unknown) => {
-    S.busy = false;
-    S.error = e instanceof Error ? e.message : String(e);
+  let slowTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Marks the journey busy; after a few seconds she is told it is still working. */
+  const busy = (on: boolean) => {
+    S.busy = on;
+    S.slow = false;
+    if (slowTimer) clearTimeout(slowTimer);
+    slowTimer = on
+      ? setTimeout(() => {
+          S.slow = true;
+          const w = root.querySelector('[data-wait]');
+          if (w) w.textContent = t['journey.waking'] ?? '';
+        }, 4000)
+      : null;
+  };
+  /** Explains a failure in her language and keeps a way forward: try again, or start again. */
+  const fail = (e: unknown, retry: null | (() => Promise<void>) = null) => {
+    busy(false);
+    const kind = (e as KindedError)?.kind ?? 'server';
+    S.errorKind = kind;
+    S.retry = kind === 'lost' ? null : retry;
+    // A refused request (wrong code, invalid number) carries its own reason; lost fittings and
+    // dropped connections are explained in her language.
+    S.error = kind === 'server' && e instanceof Error && e.message && e.message !== 'Something went wrong' ? e.message : t[`journey.err_${kind}`] ?? String(e);
+    console.error(e);
     render();
+  };
+  const clearError = () => {
+    S.error = '';
+    S.errorKind = '';
+    S.retry = null;
   };
 
   // ── Flow ─────────────────────────────────────────────
   async function loadNext() {
     const p = await adapter.next();
     S.progress = p;
+    busy(false);
     if (p.done) await finish(false);
     else go('questions');
   }
@@ -507,8 +608,9 @@ ${
       }, 1000);
       render();
     } catch {
+      // no microphone or permission refused: she types instead, nothing is lost
       S.micFailed = true;
-      S.heardDone = true;
+      S.typing = true;
       render(true);
     }
   }
@@ -518,24 +620,102 @@ ${
     S.recording = false;
     if (rec && rec.state !== 'inactive') rec.stop();
   }
+  /** After her photos and words: show what we understood and what is left to ask. */
+  async function toSummary() {
+    busy(true);
+    render();
+    S.progress = await adapter.next();
+    busy(false);
+    go('summary');
+  }
   async function submitVoice(blob: Blob) {
-    S.busy = true;
+    busy(true);
     render();
     try {
       const r = await adapter.voice(blob);
-      S.understood = r.understood;
-      S.progress = await adapter.next();
-      S.busy = false;
-      S.heardDone = true;
-      render(true);
+      busy(false);
+      if (r.needsTyping && !r.understood.length) {
+        // we could not make out the recording: she can type the same thing instead
+        S.micFailed = true;
+        S.typing = true;
+        render(true);
+        return;
+      }
+      S.understood = [...S.understood, ...r.understood];
+      await toSummary();
     } catch (e) {
-      S.busy = false;
-      S.heardDone = true;
-      S.understood = [];
-      S.error = '';
-      render(true);
-      console.error(e);
+      S.typing = true;
+      fail(e, () => submitVoice(blob));
     }
+  }
+  async function submitTyped() {
+    const text = S.typed.trim();
+    if (!text) return;
+    busy(true);
+    render();
+    try {
+      const r = await adapter.note(text);
+      S.understood = [...S.understood, ...r.understood];
+      busy(false);
+      await toSummary();
+    } catch (e) {
+      fail(e, submitTyped);
+    }
+  }
+  /** Records one answer. Her choice and the chat history change only once it is saved. */
+  async function answer(qid: string, oid: string) {
+    const asked = S.progress?.question;
+    const before = asked ? STAGE_OF[asked.dimension] : '';
+    const was = S.chosen[qid];
+    S.chosen[qid] = oid;
+    clearError();
+    busy(true);
+    render();
+    try {
+      S.progress = await adapter.answer(qid, oid);
+    } catch (e) {
+      if (was) S.chosen[qid] = was;
+      else delete S.chosen[qid];
+      fail(e, () => answer(qid, oid));
+      return;
+    }
+    if (asked) S.history.push({ q: asked.prompt, a: asked.options.find((x) => x.id === oid)?.label ?? '' });
+    const nextQ = S.progress.question;
+    const after = nextQ ? STAGE_OF[nextQ.dimension] : before;
+    const pool = (t['journey.reactions'] ?? '').split('|').filter(Boolean);
+    S.reaction =
+      after !== before && after === 'strand'
+        ? t['journey.to_strand'] ?? ''
+        : after !== before && after === 'story'
+          ? t['journey.to_story'] ?? ''
+          : pool.length
+            ? pool[(S.history.length * 7 + 3) % pool.length].replace('{name}', S.name.trim() || '')
+            : '';
+    busy(false);
+    if (S.progress.done) await finish(false);
+    else render(true);
+  }
+  async function undo() {
+    clearError();
+    busy(true);
+    render();
+    const r = await adapter.undo();
+    busy(false);
+    S.history.pop();
+    S.reaction = '';
+    S.progress = r;
+    if (r.previous) S.chosen[r.previous.questionId] = r.previous.optionId;
+    render(true);
+  }
+  async function start(path: 'ai' | 'quiz') {
+    clearError();
+    busy(true);
+    render();
+    await adapter.start(path, S.consentT, S.name);
+    S.progress = await adapter.next();
+    busy(false);
+    if (path === 'ai') go(o.ai?.photo ? 'photos' : 'voice');
+    else await loadNext();
   }
 
   const onClick = async (e: Event) => {
@@ -560,43 +740,87 @@ ${
         return render();
       }
       if (d.q && d.o) {
-        const asked = S.progress?.question;
-        const before = asked ? STAGE_OF[asked.dimension] : '';
-        if (asked) S.history.push({ q: asked.prompt, a: asked.options.find((x) => x.id === d.o)?.label ?? '' });
-        S.chosen[d.q] = d.o;
-        S.busy = true;
-        render();
-        S.progress = await adapter.answer(d.q, d.o);
-        const nextQ = S.progress.question;
-        const after = nextQ ? STAGE_OF[nextQ.dimension] : before;
-        const pool = (t['journey.reactions'] ?? '').split('|').filter(Boolean);
-        S.reaction =
-          after !== before && after === 'strand'
-            ? t['journey.to_strand'] ?? ''
-            : after !== before && after === 'story'
-              ? t['journey.to_story'] ?? ''
-              : pool.length
-                ? pool[(S.history.length * 7 + 3) % pool.length].replace('{name}', S.name.trim() || '')
-                : '';
-        S.busy = false;
-        if (S.progress.done) await finish(false);
-        else render(true);
+        if (S.busy) return;
+        await answer(d.q, d.o);
         return;
       }
       switch (d.act) {
         case 'back': {
-          if (!S.history.length) return;
-          S.busy = true;
-          render();
-          const r = await adapter.undo();
-          S.busy = false;
-          S.history.pop();
-          S.reaction = '';
-          S.progress = r;
-          if (r.previous) S.chosen[r.previous.questionId] = r.previous.optionId;
-          render(true);
+          if (!S.history.length && !(S.progress?.answered ?? 0)) return;
+          try {
+            await undo();
+          } catch (e) {
+            fail(e, undo);
+          }
           break;
         }
+        case 'retry': {
+          const again = S.retry;
+          clearError();
+          render();
+          if (again) await again();
+          break;
+        }
+        case 'restart':
+          S.resume = null;
+          S.history = [];
+          S.chosen = {};
+          S.understood = [];
+          S.progress = null;
+          go('choice');
+          break;
+        case 'resume': {
+          const r = S.resume;
+          if (!r) return;
+          const doResume = async () => {
+            busy(true);
+            render();
+            adapter.use(r.id);
+            if (r.name) S.name = r.name;
+            S.progress = await adapter.next();
+            busy(false);
+            S.resume = null;
+            if (S.progress.done) await finish(false);
+            else go('questions');
+          };
+          try {
+            await doResume();
+          } catch (e) {
+            S.resume = null;
+            fail(e, doResume);
+          }
+          break;
+        }
+        case 'resume-new':
+          S.resume = null;
+          render(true);
+          break;
+        case 'to-consent':
+          go('consent');
+          break;
+        case 'to-choice':
+          go('choice');
+          break;
+        case 'type':
+          S.typing = true;
+          render(true);
+          break;
+        case 'use-mic':
+          S.typing = false;
+          render(true);
+          break;
+        case 'send-typed':
+          await submitTyped();
+          break;
+        case 'to-questions':
+          try {
+            busy(true);
+            render();
+            await loadNext();
+          } catch (e) {
+            fail(e, () => loadNext());
+          }
+          break;
         case 'to-hello':
           go('hello');
           break;
@@ -605,43 +829,49 @@ ${
           go('choice');
           break;
         case 'start-ai':
-        case 'start-quiz':
-          S.busy = true;
-          render();
-          await adapter.start(d.act === 'start-ai' ? 'ai' : 'quiz', S.consentT);
-          S.busy = false;
-          S.progress = await adapter.next();
-          if (d.act === 'start-ai') go('voice');
-          else await loadNext();
+        case 'start-quiz': {
+          const path = d.act === 'start-ai' ? 'ai' : 'quiz';
+          if (path === 'ai' && !S.consentA) return;
+          try {
+            await start(path);
+          } catch (e) {
+            fail(e, () => start(path));
+          }
           break;
+        }
         case 'record':
           await startRecording();
           break;
         case 'stop':
           stopRecording();
           break;
-        case 'rerecord':
-          S.heardDone = false;
-          S.understood = [];
-          render(true);
-          break;
         case 'skip-voice':
-        case 'to-photos':
-          go('photos');
+          try {
+            await toSummary();
+          } catch (e) {
+            fail(e, toSummary);
+          }
           break;
-        case 'photos':
-          go('analyzing');
-          {
+        case 'photos': {
+          const send = async () => {
+            busy(true);
+            render();
             const files: Record<string, Blob> = {};
             for (const [k, p] of Object.entries(S.photos)) files[k] = p.blob;
             const r = await adapter.photos(files);
-            S.understood = [...S.understood, ...r.understood];
+            S.understood = [...S.understood.filter((u) => !r.understood.some((x) => x.dim === u.dim)), ...r.understood];
+            busy(false);
+            go('voice');
+          };
+          try {
+            await send();
+          } catch (e) {
+            fail(e, send);
           }
-          await loadNext();
           break;
+        }
         case 'skip-photos':
-          go('analyzing');
-          await loadNext();
+          go('voice');
           break;
         case 'best':
           await finish(true);
@@ -697,6 +927,10 @@ ${
       if (b) b.disabled = !(S.name.trim() && S.scent);
       const h = root.querySelector('[data-act="hello"]') as HTMLButtonElement | null;
       if (h) h.disabled = !S.name.trim();
+    } else if (f === 'typed') {
+      S.typed = el.value;
+      const b = root.querySelector('[data-act="send-typed"]') as HTMLButtonElement | null;
+      if (b) b.disabled = S.typed.trim().length <= 3;
     } else if (f === 'phone') S.phone = el.value;
     else if (f === 'code') S.code = el.value.replace(/\D/g, '');
   };
@@ -729,6 +963,16 @@ ${
   root.addEventListener('input', onInput);
   root.addEventListener('change', onChange);
   render();
+  // A fitting she was in the middle of (another tab, or before switching language) is offered back.
+  adapter
+    .resume()
+    .then((r) => {
+      if (r && !disposed && S.step === 'hello' && !S.name.trim()) {
+        S.resume = r;
+        render();
+      }
+    })
+    .catch(() => undefined);
 
   return () => {
     disposed = true;
@@ -737,6 +981,7 @@ ${
     root.removeEventListener('input', onInput);
     root.removeEventListener('change', onChange);
     if (timer) clearInterval(timer);
+    if (slowTimer) clearTimeout(slowTimer);
     cancelAnimationFrame(raf);
     rec?.stream.getTracks().forEach((tr) => tr.stop());
   };

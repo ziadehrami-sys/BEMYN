@@ -10,7 +10,8 @@ const RULES: { dim: Dim; cls: string; words: string[]; note_en: string; note_ar:
   { dim: 'texture', cls: 'C', words: ['curly', 'curls', 'coily', 'كيرلي', 'مجعد', 'مجعّد', 'كيرل', 'خشن ومجعد'], note_en: 'You described your hair as curly', note_ar: 'وصفتِ شعرك كيرلي' },
   { dim: 'texture', cls: 'W', words: ['wavy', 'waves', 'ويفي', 'مموج', 'مموّج', 'تموجات'], note_en: 'You described your hair as wavy', note_ar: 'وصفتِ شعرك مموّج' },
   { dim: 'texture', cls: 'S', words: ['straight', 'سترايت', 'ستريت', 'مسترسل', 'ناعم طبيعي', 'سايح'], note_en: 'You described your hair as straight', note_ar: 'وصفتِ شعرك ناعم مسترسل' },
-  { dim: 'damage', cls: '2', words: ['bleach', 'balayage', 'highlights', 'keratin', 'relaxer', 'perm', 'سحب لون', 'ديكلور', 'بالياج', 'هايلايت', 'كيراتين', 'بروتين', 'فرد', 'متقصف', 'بتكسر', 'تكسّر'], note_en: 'You mentioned bleach, keratin or breakage', note_ar: 'ذكرتِ سحب لون أو كيراتين أو تكسّر' },
+  // Treatment history (bleach, keratin…) is not damage by itself: it triggers a follow-up instead (statements.ts).
+  { dim: 'damage', cls: '2', words: ['breakage', 'breaks', 'snapping', 'متقصف', 'بتكسر', 'تكسّر', 'بيتقطع'], note_en: 'You mentioned breakage or split ends', note_ar: 'ذكرتِ تكسّر أو تقصّف' },
   { dim: 'damage', cls: '1', words: ['dye', 'colour', 'color', 'blow dry', 'straightener', 'صبغة', 'صابغة', 'سشوار', 'استشوار', 'مكواة', 'بيبي ليس', 'سيشوار'], note_en: 'You mentioned colour or heat styling', note_ar: 'ذكرتِ صبغة أو حرارة' },
 ];
 

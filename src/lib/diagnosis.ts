@@ -8,11 +8,11 @@ import {
   computeState,
   hairIdFromBest,
   isComplete,
-  selectNextQuestion,
+  nextQuestion,
   STAGES,
 } from './engine/engine';
 import { AnswerRecord, DIMS, Dim, EngineState, Evidence, Question } from './engine/types';
-import { resolveSkus } from './mapping';
+import { routineSkus } from './mapping';
 
 export const SESSION_COOKIE = 'bm_sid';
 
@@ -57,10 +57,22 @@ export async function getSession(id: string): Promise<SessionRow | null> {
   return one<SessionRow>('SELECT * FROM diagnosis_sessions WHERE id = $1', [id]);
 }
 
+/**
+ * The fittings this browser started, newest last. A browser can have several open (a second
+ * tab, a language switch, starting again), and each keeps working: starting a new one must
+ * never lock her out of the one she is still answering.
+ */
+export function ownedIds(cookieValue: string | undefined): string[] {
+  return (cookieValue ?? '').split('.').filter((x) => /^[0-9a-f-]{36}$/i.test(x));
+}
+export function withOwned(cookieValue: string | undefined, id: string): string {
+  return [...ownedIds(cookieValue).filter((x) => x !== id), id].slice(-5).join('.');
+}
+
 /** The session the current browser owns (cookie), checked against the id it asks for. */
 export async function ownedSession(id: string): Promise<SessionRow | null> {
   const jar = await cookies();
-  if (jar.get(SESSION_COOKIE)?.value !== id) return null;
+  if (!ownedIds(jar.get(SESSION_COOKIE)?.value).includes(id)) return null;
   return getSession(id);
 }
 
@@ -94,9 +106,7 @@ export async function progressFor(s: SessionRow): Promise<Progress> {
   const settings = await getSettings();
   const state = stateFor(s.evidence, settings);
   const questions = await loadQuestions();
-  const sel = isComplete(state, settings.confidence_threshold)
-    ? null
-    : selectNextQuestion(questions, s.answers, state, { threshold: settings.confidence_threshold, stages: STAGES.map((x) => x.dims) });
+  const sel = nextQuestion(questions, s.answers, state, { threshold: settings.confidence_threshold, stages: STAGES.map((x) => x.dims) }, s.evidence);
   const cap = settings.soft_cap_questions;
   return {
     done: !sel,
@@ -168,7 +178,7 @@ export async function finalizeDiagnosis(s: SessionRow): Promise<SessionRow> {
     if (state.confidence[d] < settings.confidence_threshold) reasons.push(`low_confidence:${d}:${state.confidence[d].toFixed(2)}`);
   }
   for (const d of state.conflicts) reasons.push(`conflict:${d}`);
-  const skus = await resolveSkus(hairId);
+  const skus = await routineSkus(hairId, s.answers, (s.profile as { goals?: string[] } | null)?.goals ?? []);
   if (skus.length === 0) reasons.push('no_sku_mapping');
   const row = await one<SessionRow>(
     `UPDATE diagnosis_sessions

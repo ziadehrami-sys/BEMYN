@@ -6,6 +6,8 @@ import { q } from './db';
 // "?" matches one character, "*" matches anything within a token.
 
 import { patternMatches } from './mapping-pure';
+import { recommendRoutine } from './routine';
+import type { AnswerRecord } from './engine/types';
 
 export { patternMatches };
 
@@ -29,4 +31,15 @@ export async function resolveSkus(hairId: string): Promise<string[]> {
     if (patternMatches(r.pattern, hairId)) chosen.set(r.product_kind, r.sku);
   }
   return [...chosen.values()];
+}
+
+/**
+ * The full routine for a Hair ID: the mapping's shampoo and conditioner, then the routine rules
+ * (mask, leave-in, Hijabi Leave-In, Growth Serum) from what she told us and her goals.
+ */
+export async function routineSkus(hairId: string, answers: AnswerRecord[] = [], goals: string[] = []): Promise<string[]> {
+  const mapped = (await resolveSkus(hairId))
+    .filter((sku) => sku.startsWith('SH-') || sku.startsWith('CO-'))
+    .map((sku) => ({ sku, kind: sku.startsWith('SH-') ? 'shampoo' : 'conditioner' }));
+  return recommendRoutine({ hairId, mapped, answers, goals }).skus;
 }
