@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ownedSession, progressFor, recordAnswer } from '@/lib/diagnosis';
 import { bad, json } from '@/lib/http';
 
-const Body = z.object({ questionId: z.string().min(1).max(80), optionId: z.string().min(1).max(80) });
+const Body = z.object({ questionId: z.string().min(1).max(80), optionId: z.string().min(1).max(200) });
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

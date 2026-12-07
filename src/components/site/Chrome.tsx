@@ -1,16 +1,18 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
+import MenuCloser from './MenuCloser';
 
+// The registered lockup: bemyn with LONDON beneath, as on the bottles.
 export function Wordmark({ locale, light = false, height = 40, dual = false }: { locale: Locale; light?: boolean; height?: number; dual?: boolean }) {
-  const w = Math.round(height * 2.406);
+  const w = Math.round(height * 1.955);
   return (
-    <Link href={`/${locale}`} className="wordmark" aria-label="bemyn">
+    <Link href={`/${locale}`} className="wordmark" aria-label="bemyn London">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="wm-main" src={light ? '/brand/logo-milk.png' : '/brand/logo-fig.png'} alt="bemyn" height={height} width={w} />
+      <img className="wm-main" src={light ? '/brand/logo-milk-london.png' : '/brand/logo-fig-london.png'} alt="bemyn London" height={height} width={w} />
       {dual && (
         // Light version shown while the header sits over the dark homepage hero.
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="wm-light" src="/brand/logo-milk.png" alt="" aria-hidden="true" height={height} width={w} />
+        <img className="wm-light" src="/brand/logo-milk-london.png" alt="" aria-hidden="true" height={height} width={w} />
       )}
     </Link>
   );
@@ -21,7 +23,7 @@ function NavLinks({ locale, t }: { locale: Locale; t: Record<string, string> }) 
     <>
       <Link href={`/${locale}#method`}>{t['nav.method']}</Link>
       <Link href={`/${locale}#identity`}>{t['nav.identity']}</Link>
-      <Link href={`/${locale}#range`}>{t['nav.range']}</Link>
+      <Link href={`/${locale}/range`}>{t['nav.range']}</Link>
       <Link href={`/${locale}#story`}>{t['nav.story']}</Link>
     </>
   );
@@ -40,6 +42,9 @@ export function Header({ locale, t }: { locale: Locale; t: Record<string, string
           <NavLinks locale={locale} t={t} />
         </nav>
         <div className="a-header-end">
+          <Link className="a-lang a-acct" href={`/${locale}/account`}>
+            {t['nav.account']}
+          </Link>
           <Link className="a-lang" href={`/${other}`} hrefLang={other} lang={other}>
             {t['nav.switch']}
           </Link>
@@ -52,8 +57,10 @@ export function Header({ locale, t }: { locale: Locale; t: Record<string, string
               <NavLinks locale={locale} t={t} />
               <Link href={`/${locale}/science`}>{t['nav.science']}</Link>
               <Link href={`/${locale}/faq`}>{t['nav.faq']}</Link>
+              <Link href={`/${locale}/account`}>{t['nav.account']}</Link>
             </nav>
           </details>
+          <MenuCloser />
         </div>
       </header>
     </>
@@ -80,7 +87,8 @@ export function Footer({
           <div>
             <h4>{t['footer.shop']}</h4>
             <Link href={`/${locale}/hair-id`}>{t['nav.start']}</Link>
-            <Link href={`/${locale}#range`}>{t['nav.range']}</Link>
+            <Link href={`/${locale}/range`}>{t['nav.range']}</Link>
+            <Link href={`/${locale}/account`}>{t['nav.account']}</Link>
           </div>
           <div>
             <h4>{t['footer.learn']}</h4>

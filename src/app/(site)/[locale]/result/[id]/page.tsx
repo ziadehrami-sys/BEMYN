@@ -9,6 +9,7 @@ import { parseHairId } from '@/lib/engine/engine';
 import { CLASS_LABELS, DIM_CLASSES, DIM_LABELS, Dim, Evidence } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
 import { priceBasket } from '@/lib/bundles';
+import { identityStory } from '@/lib/identity-story';
 import { recommendRoutine } from '@/lib/routine';
 import { getSettings } from '@/lib/settings';
 
@@ -129,6 +130,22 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
             <a className="r-link" href="#why">
               {t['result.why']}
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Her Hair Identity in plain words: what her hair is like and what it needs */}
+      <section className="r-story" aria-labelledby="r-story-title">
+        <div className="r-wrap r-story-grid">
+          <span className="a-eyebrow" id="r-story-title">
+            {t['result.story_eyebrow']}
+          </span>
+          <div className="r-story-text">
+            {identityStory(hairId, ar ? 'ar' : 'en', name).map((para, i) => (
+              <p key={i} className={i === 0 ? 'r-story-open' : undefined}>
+                {para}
+              </p>
+            ))}
           </div>
         </div>
       </section>

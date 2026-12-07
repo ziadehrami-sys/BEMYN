@@ -50,7 +50,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <aside>
         <Link href="/admin" className="wordmark" style={{ padding: '0 10px 18px' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-milk.png" alt="bemyn" height={30} width={72} />
+          <img src="/brand/logo-milk-london.png" alt="bemyn London" height={37} width={72} />
         </Link>
         <nav>
           {NAV.map((g) => {

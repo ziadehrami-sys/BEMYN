@@ -25,6 +25,8 @@ export interface PublicQuestion {
   prompt: string;
   help: string | null;
   is_microtest: boolean;
+  /** Choose all that apply, then Continue. */
+  multi?: boolean;
   options: { id: string; label: string }[];
 }
 export interface Progress {
@@ -63,7 +65,7 @@ export interface JourneyAdapter {
   /** Takes back the latest answer; the engine returns to the state before it. */
   undo(): Promise<Progress & { previous: { questionId: string; optionId: string } | null }>;
   finish(bestEstimate: boolean): Promise<{ hairId?: string }>;
-  profile(p: { name: string; age?: string; goals: string[]; scent: string; hormones: string[] }): Promise<{ verified: boolean; redirect?: string }>;
+  profile(p: { name: string; age?: string; goals: string[]; scent?: string; hormones: string[] }): Promise<{ verified: boolean; redirect?: string }>;
   sendCode(phone: string): Promise<{ skip?: boolean; demoCode?: string }>;
   verify(phone: string, code: string, marketing: boolean): Promise<{ redirect: string }>;
 }
@@ -186,6 +188,10 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     slow: false,
     typed: '',
     typing: false,
+    // ticks on a choose-all-that-apply question, before she presses Continue
+    multi: {} as Record<string, string[]>,
+    live: '',
+    heardBack: false,
     consentA: false,
     age: '',
     history: [] as { q: string; a: string }[],
@@ -231,7 +237,7 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   };
   const stagePct = () => {
     const avg = (ds: Dim[]) => ds.reduce((s, d) => s + dimProgress(d), 0) / ds.length;
-    const profile = (S.name.trim() ? 0.5 : 0) + (S.scent ? 0.5 : 0);
+    const profile = S.name.trim() ? 1 : 0;
     return {
       root: avg(['scalp', 'hijab']),
       strand: avg(['texture', 'thickness', 'porosity']),
@@ -322,6 +328,8 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     renderInsight();
     const lv = level();
     setRealBottle($('[data-bottle]'), { level: lv, name: S.name, code: S.progress || S.hairId ? code() : '', ghost: t['journey.name_ghost'] ?? '' });
+    // the name screen has its own big bottle, so she sees her name being written as she types
+    setRealBottle(root.querySelector('[data-hello-bottle]'), { level: 0.06, name: S.name, ghost: t['journey.name_ghost'] ?? '' });
     // The Brand Bible DNA lights up rung by rung as the Hair ID develops.
     $('[data-jdna]').innerHTML = dnaSvg(dnaTarget(DNA_DEFAULT), { lit: lv, phase: 0.4 + lv * 3 });
     $('[data-fill]').innerHTML = `<b>${Math.round(lv * 100)}%</b> <span>${esc(t['journey.full'])}</span>`;
@@ -368,7 +376,10 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
         return `<span class="a-eyebrow">${esc(t['journey.fitting'])}</span>
 <h1 tabindex="-1">${esc(t['journey.hello_title'])}</h1>
 <p class="j-lede">${esc(t['journey.hello_body'])}</p>${err}
+<div class="j-hello-grid">
 <label class="j-field j-field--big"><span>${esc(t['journey.name_label'])}</span><input type="text" data-field="name" maxlength="18" autocomplete="given-name" value="${esc(S.name)}" placeholder="${esc(t['journey.name_ghost'] ?? '')}"></label>
+<div class="j-hello-bottle" data-hello-bottle aria-hidden="true">${realBottleHtml({ level: 0.06, name: S.name, code: '', product: 'SHAMPOO', base: o.bottleBase, ghost: t['journey.name_ghost'] ?? '' })}</div>
+</div>
 <div class="j-actions"><button class="a-btn" data-act="hello" ${S.name.trim() ? '' : 'disabled'}>${esc(t['journey.hello_cta'])} <span aria-hidden="true">↗</span></button></div>
 <p class="j-mute j-small"><a href="/${o.locale}/privacy">${esc(t['journey.hello_privacy'])}</a></p>`;
       case 'summary': {
@@ -418,7 +429,7 @@ ${
 <div class="j-qnav"><button class="j-back" data-act="to-hello"><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button></div>`;
       case 'voice': {
         const prompts = t['journey.voice_prompts'].split('|');
-        const mic = !!o.ai?.voice && !S.micFailed && !S.typing;
+        const mic = !S.micFailed && !S.typing && (!!SRCtor || !!o.ai?.voice);
         if (S.busy)
           return `<h2 tabindex="-1">${esc(t['journey.voice_title'])}</h2><div class="j-wait"><span class="j-spin"></span><span data-wait>${esc(S.slow ? t['journey.waking'] : t['journey.listening'])}</span></div>`;
         return `<span class="a-eyebrow">${esc(t['journey.choice_ai'])} · ${o.ai?.photo ? '2' : '1'}/${o.ai?.photo ? '3' : '2'}</span>
@@ -430,10 +441,11 @@ ${
     ? `<div class="j-recorder"><button class="j-mic${S.recording ? ' rec' : ''}" data-act="${S.recording ? 'stop' : 'record'}" aria-pressed="${S.recording}" style="--lv:${S.level.toFixed(3)}">
 <span class="j-mic-ring" aria-hidden="true"></span><span class="j-mic-label">${esc(S.recording ? t['journey.stop'] : t['journey.record'])}</span></button>
 <span class="j-timer">${Math.floor(S.seconds / 60)}:${String(S.seconds % 60).padStart(2, '0')} / 2:00</span></div>
+${S.recording && SRCtor ? `<p class="j-live" data-live aria-live="polite">${esc(S.live)}</p>` : ''}
 ${S.recording ? '' : `<div class="j-actions"><button class="j-link" data-act="type">${esc(t['journey.type_instead'])}</button></div>`}`
-    : `<label class="j-field"><span>${esc(t['journey.type_label'])}</span><textarea data-field="typed" rows="4" maxlength="1200" placeholder="${esc(t['journey.type_ghost'])}">${esc(S.typed)}</textarea></label>
+    : `<label class="j-field"><span>${esc(S.heardBack ? t['journey.heard_back'] : t['journey.type_label'])}</span><textarea data-field="typed" rows="4" maxlength="1200" placeholder="${esc(t['journey.type_ghost'])}">${esc(S.typed)}</textarea></label>
 <div class="j-actions"><button class="a-btn" data-act="send-typed" ${S.typed.trim().length > 3 ? '' : 'disabled'}>${esc(t['journey.type_go'])} <span aria-hidden="true">↗</span></button>
-${o.ai?.voice && !S.micFailed ? `<button class="j-link" data-act="use-mic">${esc(t['journey.use_mic'])}</button>` : ''}</div>`
+${(SRCtor || o.ai?.voice) && !S.micFailed ? `<button class="j-link" data-act="use-mic">${esc(S.heardBack ? t['journey.record_again'] : t['journey.use_mic'])}</button>` : ''}</div>`
 }
 <div class="j-actions j-actions--end"><button class="j-link" data-act="skip-voice">${esc(t['journey.skip_voice'])}</button></div>`;
       }
@@ -467,13 +479,24 @@ ${S.reaction ? `<p class="j-react">${esc(S.reaction)}</p>` : ''}
 <h2 tabindex="-1" class="j-q">${esc(q.prompt)}</h2>${q.help ? `<p class="j-mute">${esc(q.help)}</p>` : ''}${err}
 <div class="j-options${VISUALS[q.id] ? ' j-options--visual' : ''}" role="group" aria-label="${esc(q.prompt)}">${q.options
           .map((op, i) => {
-            const on = S.chosen[q.id] === op.id;
+            const picked = (S.chosen[q.id] ?? '').split(',');
+            const on = q.multi ? (S.multi[q.id] ?? picked).includes(op.id) : S.chosen[q.id] === op.id;
             const art = VISUALS[q.id]?.[op.id];
-            return `<button class="j-option${on ? ' on' : ''}" aria-pressed="${on}" data-q="${esc(q.id)}" data-o="${esc(op.id)}" ${S.busy ? 'disabled' : ''}>${
-              art ? `<span class="j-opt-art" aria-hidden="true">${art}</span>` : `<span class="j-opt-n" aria-hidden="true">${String.fromCharCode(65 + i)}</span>`
+            return `<button class="j-option${on ? ' on' : ''}${q.multi ? ' j-option--multi' : ''}" aria-pressed="${on}" data-q="${esc(q.id)}" data-o="${esc(op.id)}"${
+              q.multi ? ' data-multi="1"' : ''
+            } ${S.busy ? 'disabled' : ''}>${
+              q.multi
+                ? `<span class="j-opt-box" aria-hidden="true"></span>`
+                : art
+                  ? `<span class="j-opt-art" aria-hidden="true">${art}</span>`
+                  : `<span class="j-opt-n" aria-hidden="true">${String.fromCharCode(65 + i)}</span>`
             }<span class="j-opt-l">${esc(op.label)}</span></button>`;
           })
-          .join('')}</div>
+          .join('')}</div>${
+          q.multi
+            ? `<div class="j-actions"><button class="a-btn" data-act="multi-go" ${(S.multi[q.id] ?? []).length && !S.busy ? '' : 'disabled'}>${esc(t['journey.continue'])} <span aria-hidden="true">↗</span></button></div>`
+            : ''
+        }
 ${wait}<div class="j-qnav">${S.history.length || (S.progress?.answered ?? 0) > 0 ? `<button class="j-back" data-act="back" ${S.busy ? 'disabled' : ''}><span aria-hidden="true">${ar ? '→' : '←'}</span> ${esc(t['journey.back'] ?? 'Back')}</button>` : '<span></span>'}
 ${S.progress?.canBestEstimate ? `<button class="j-link" data-act="best">${esc(t['journey.best_estimate'])}</button>` : ''}</div>`;
       }
@@ -482,9 +505,8 @@ ${S.progress?.canBestEstimate ? `<button class="j-link" data-act="best">${esc(t[
 <label class="j-field"><span>${esc(t['journey.name_label'])}</span><input type="text" data-field="name" maxlength="18" autocomplete="given-name" value="${esc(S.name)}"><small>${esc(t['journey.name_hint'])}</small></label>
 ${o.ages?.length ? `<p class="j-label">${esc(t['journey.age_label'] ?? '')}</p>${chips(o.ages, S.age, 'age')}` : ''}
 <p class="j-label">${esc(t['journey.goals_label'])}</p>${chips(o.goals, S.goals, 'goal')}
-<p class="j-label">${esc(t['journey.scent_label'])}</p>${chips(o.scents, S.scent, 'scent')}
 <p class="j-label">${esc(t['journey.hormones_label'])}</p>${chips(o.hormones, S.hormones, 'hormone')}<p class="j-mute j-small">${esc(t['journey.hormones_note'])}</p>
-<div class="j-actions"><button class="a-btn" data-act="profile" ${S.name.trim() && S.scent && !S.busy ? '' : 'disabled'}>${esc(t['journey.continue'])} <span aria-hidden="true">↗</span></button></div>`;
+<div class="j-actions"><button class="a-btn" data-act="profile" ${S.name.trim() && !S.busy ? '' : 'disabled'}>${esc(t['journey.continue'])} <span aria-hidden="true">↗</span></button></div>`;
       case 'verify':
         return `<span class="a-eyebrow">${esc(t['journey.ready_fill'])}</span><h2 tabindex="-1">${esc(t['journey.verify_title'])}</h2><p class="j-lede">${esc(t['journey.verify_body'])}</p>${err}
 <label class="j-field"><span>${esc(t['journey.phone_label'])}</span><input type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07X XXX XXXX" data-field="phone" value="${esc(S.phone)}" ${S.sent ? 'disabled' : ''}></label>
@@ -562,8 +584,81 @@ ${
     go('story');
   }
 
+  // The phone's own speech-to-text, when it has one (Chrome, Safari, Edge, Samsung). She sees
+  // her words appear as she talks, in Arabic or English, and can correct them before sending.
+  type SR = { lang: string; continuous: boolean; interimResults: boolean; start(): void; stop(): void; onresult: ((e: any) => void) | null; onend: (() => void) | null; onerror: ((e: any) => void) | null };
+  const SRCtor = (typeof window !== 'undefined' && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) as (new () => SR) | undefined;
+  let sr: SR | null = null;
+  let finalText = '';
+  function startListening(): boolean {
+    if (!SRCtor) return false;
+    try {
+      sr = new SRCtor();
+      sr.lang = ar ? 'ar-JO' : 'en-US';
+      sr.continuous = true;
+      sr.interimResults = true;
+      finalText = '';
+      sr.onresult = (e: any) => {
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const r = e.results[i];
+          if (r.isFinal) finalText += r[0].transcript + ' ';
+          else interim += r[0].transcript;
+        }
+        S.live = (finalText + interim).trim();
+        const el = root.querySelector('[data-live]');
+        if (el) el.textContent = S.live;
+        const btn = root.querySelector('.j-mic') as HTMLElement | null;
+        btn?.style.setProperty('--lv', String(0.35 + Math.random() * 0.5));
+      };
+      sr.onerror = (e: any) => {
+        if (e?.error === 'not-allowed' || e?.error === 'service-not-allowed') {
+          S.micFailed = true;
+          S.typing = true;
+        }
+      };
+      sr.onend = () => {
+        if (timer) clearInterval(timer);
+        timer = null;
+        const was = S.recording;
+        S.recording = false;
+        sr = null;
+        if (!was && !S.micFailed) return;
+        // what we heard goes into the text box, so she can fix a word before we read it
+        S.typed = (finalText || S.live).trim();
+        S.typing = true;
+        S.heardBack = !!S.typed;
+        if (!S.typed && !S.micFailed) S.micFailed = true;
+        render(true);
+      };
+      sr.start();
+      S.recording = true;
+      S.live = '';
+      S.seconds = 0;
+      timer = setInterval(() => {
+        S.seconds++;
+        const el = root.querySelector('.j-timer');
+        if (el) el.textContent = `${Math.floor(S.seconds / 60)}:${String(S.seconds % 60).padStart(2, '0')} / 2:00`;
+        if (S.seconds >= 120) stopRecording();
+      }, 1000);
+      render();
+      return true;
+    } catch {
+      sr = null;
+      return false;
+    }
+  }
+
   async function startRecording() {
     S.error = '';
+    if (startListening()) return;
+    if (!o.ai?.voice) {
+      // no speech-to-text here: she types instead, nothing is lost
+      S.micFailed = true;
+      S.typing = true;
+      render(true);
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
@@ -615,6 +710,11 @@ ${
     }
   }
   function stopRecording() {
+    if (sr) {
+      // onend collects the words and shows them for checking
+      sr.stop();
+      return;
+    }
     if (timer) clearInterval(timer);
     timer = null;
     S.recording = false;
@@ -679,7 +779,15 @@ ${
       fail(e, () => answer(qid, oid));
       return;
     }
-    if (asked) S.history.push({ q: asked.prompt, a: asked.options.find((x) => x.id === oid)?.label ?? '' });
+    if (asked)
+      S.history.push({
+        q: asked.prompt,
+        a: oid
+          .split(',')
+          .map((x) => asked.options.find((y) => y.id === x)?.label ?? '')
+          .filter(Boolean)
+          .join(ar ? '، ' : ', '),
+      });
     const nextQ = S.progress.question;
     const after = nextQ ? STAGE_OF[nextQ.dimension] : before;
     const pool = (t['journey.reactions'] ?? '').split('|').filter(Boolean);
@@ -741,6 +849,16 @@ ${
       }
       if (d.q && d.o) {
         if (S.busy) return;
+        if (d.multi) {
+          // "Nothing" stands alone; anything else clears it
+          const cur = new Set(S.multi[d.q] ?? []);
+          if (cur.has(d.o)) cur.delete(d.o);
+          else if (d.o === 'nothing') cur.clear(), cur.add('nothing');
+          else cur.delete('nothing'), cur.add(d.o);
+          S.multi[d.q] = [...cur];
+          render();
+          return;
+        }
         await answer(d.q, d.o);
         return;
       }
@@ -752,6 +870,12 @@ ${
           } catch (e) {
             fail(e, undo);
           }
+          break;
+        }
+        case 'multi-go': {
+          const q = S.progress?.question;
+          const picked = q ? S.multi[q.id] ?? [] : [];
+          if (q && picked.length) await answer(q.id, picked.join(','));
           break;
         }
         case 'retry': {
@@ -807,6 +931,7 @@ ${
           break;
         case 'use-mic':
           S.typing = false;
+          S.heardBack = false;
           render(true);
           break;
         case 'send-typed':
@@ -879,7 +1004,7 @@ ${
         case 'profile': {
           S.busy = true;
           render();
-          const r = await adapter.profile({ name: S.name.trim(), age: S.age || undefined, goals: S.goals, scent: S.scent, hormones: S.hormones });
+          const r = await adapter.profile({ name: S.name.trim(), age: S.age || undefined, goals: S.goals, hormones: S.hormones });
           S.busy = false;
           if (r.verified && r.redirect) window.location.href = r.redirect;
           else go('verify');
@@ -924,7 +1049,7 @@ ${
       S.name = el.value;
       renderAside();
       const b = root.querySelector('[data-act="profile"]') as HTMLButtonElement | null;
-      if (b) b.disabled = !(S.name.trim() && S.scent);
+      if (b) b.disabled = !S.name.trim();
       const h = root.querySelector('[data-act="hello"]') as HTMLButtonElement | null;
       if (h) h.disabled = !S.name.trim();
     } else if (f === 'typed') {

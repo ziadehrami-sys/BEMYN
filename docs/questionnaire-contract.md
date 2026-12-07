@@ -116,6 +116,18 @@ The baseline fixture is now `scripts/fixtures/question-bank.approved-2026-12-07.
 5. **Shedding.** Everyone is asked `shed_more` once, near the end. "Yes" leads to `shed_pattern`. Full-length strands or a mix (or a Length/Volume goal) adds the Growth Serum, explained as cosmetic care and never as diagnosing or treating hair loss. Short snapped pieces lean toward repair (damage).
 6. **Routine and offers** (`src/lib/routine.ts`, `src/lib/bundles.ts`). Mask for fine, curly or D2 hair. One leave-in, unless she wears hijab and needs the full routine: then the Hijabi Leave-In is the 5th product. Without a mask, the Hijabi Leave-In replaces the regular leave-in, so there is never a duplicate. 4 products = 70 JOD, 5 = 80 JOD, anything else at its catalog price. The same function prices the result page, the cart (live as items are unticked) and the order API.
 
+## Founder review (2026-12-07, evening)
+
+Fixture: `scripts/fixtures/question-bank.approved-2026-12-07-review.json` (migration 012).
+
+1. Hijab is asked after a scalp question, never first (`after: scalp`).
+2. Scalp: one plain question ("The day after washing, how does your scalp feel?"). The dry-shampoo question is off.
+3. Porosity: the two easiest questions (water in the shower, how it dries). The water-spray test is off.
+4. "Do you see short broken hairs on your brush or clothes?"
+5. Treatments: choose all that apply (colour, highlights, henna, bleach, keratin, relaxer, chemical straightening). The strongest one counts. Bleach, keratin, relaxer or straightening leads to one human follow-up: "Mm, OK. Hair that's been through that often gets dry and frizzy, and loses its shine. Sound familiar?" Yes → damaged (high), some → moderate, no → healthy with the history kept. Colour, highlights or bleach leads to "What colour is your hair now?", which is kept for our records and changes no reading.
+6. Shedding: the yes/no gate is gone. Everyone is asked once: "When you wash or brush your hair, do you see full-length hairs or half hairs?" Full-length or both → Growth Serum.
+7. No scents, no free-text hair questions (her name stays). Checkout asks for email instead of street; the courier calls for the address.
+
 ## Proposals for review (not implemented)
 
 These would change the contract, so they are flagged instead of made:

@@ -30,9 +30,9 @@ export interface Routine {
   reasons: Record<string, Reason>;
 }
 
-export function sheddingSeen(answers: AnswerRecord[] = []): 'full' | 'short' | 'mix' | 'unsure' | null {
+export function sheddingSeen(answers: AnswerRecord[] = []): 'full' | 'short' | 'mix' | 'few' | null {
   const a = answers.find((x) => x.questionId === 'shed_pattern')?.optionId;
-  return a === 'full' || a === 'short' || a === 'mix' || a === 'unsure' ? a : null;
+  return a === 'full' || a === 'short' || a === 'mix' || a === 'few' ? a : null;
 }
 
 export function recommendRoutine(input: RoutineInput): Routine {
@@ -84,8 +84,8 @@ export function recommendRoutine(input: RoutineInput): Routine {
   if (hijab) {
     skus.push(SKU.hijabi);
     reasons[SKU.hijabi] = mask
-      ? { en: 'For the hair under your hijab, alongside the leave-in for your lengths.', ar: 'للشعر اللي تحت الحجاب، مع الليف إن لأطوالك.' }
-      : { en: 'Your leave-in, made for hair that spends the day under hijab.', ar: 'الليف إن تبعك، معمول للشعر اللي بيقضي يومه تحت الحجاب.' };
+      ? { en: 'Care for your scalp, which spends the day under hijab. The leave-in looks after your lengths.', ar: 'عناية لفروتك اللي بتقضي يومها تحت الحجاب. والليف إن بيهتم بأطوالك.' }
+      : { en: 'Care for your scalp, which spends the day under hijab.', ar: 'عناية لفروتك اللي بتقضي يومها تحت الحجاب.' };
   }
 
   const shed = sheddingSeen(input.answers);
@@ -99,8 +99,8 @@ export function recommendRoutine(input: RoutineInput): Routine {
     if (goalHit.length)
       why.push({ en: `you chose ${goalHit.map((g) => (g === 'length' ? 'Length' : 'Volume')).join(' and ')} as a goal`, ar: `اخترتِ ${goalHit.map((g) => (g === 'length' ? 'الطول' : 'الكثافة والحجم')).join(' و')} كهدف` });
     reasons[SKU.serum] = {
-      en: `A light daily scalp serum we add to routines focused on length and fullness, because ${why.map((w) => w.en).join(' and ')}. It is a cosmetic product, not a treatment for hair loss; if shedding is sudden or heavy, please see a doctor.`,
-      ar: `سيروم خفيف يومي للفروة منضيفه للروتينات اللي هدفها الطول والكثافة، لأنّك ${why.map((w) => w.ar).join(' و')}. هو منتج تجميلي ومش علاج لتساقط الشعر؛ إذا التساقط مفاجئ أو كثير، راجعي طبيب.`,
+      en: `A light daily scalp serum we add to routines focused on length and fullness, because ${why.map((w) => w.en).join(' and ')}..`.replace('..', '.'),
+      ar: `سيروم خفيف يومي للفروة منضيفه للروتينات اللي هدفها الطول والكثافة، لأنّك ${why.map((w) => w.ar).join(' و')}.`,
     };
   }
   return { skus, reasons };

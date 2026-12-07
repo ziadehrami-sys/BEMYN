@@ -9,7 +9,8 @@ const Body = z.object({
   name: z.string().trim().min(1).max(24),
   age: z.enum(AGE_GROUPS.map((a) => a.id) as [string, ...string[]]).optional(),
   goals: z.array(z.enum(GOALS.map((g) => g.id) as [string, ...string[]])).max(5).default([]),
-  scent: z.enum(SCENTS.map((s) => s.id) as [string, ...string[]]),
+  // scents are no longer offered; older clients may still send one
+  scent: z.enum(SCENTS.map((s) => s.id) as [string, ...string[]]).optional(),
   hormones: z.array(z.enum(HORMONES.map((h) => h.id) as [string, ...string[]])).max(6).default([]),
 });
 

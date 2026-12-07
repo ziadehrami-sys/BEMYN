@@ -25,7 +25,7 @@ export default function Checkout(p: Props) {
   const [skus, setSkus] = useState<string[]>(p.products.map((x) => x.sku));
   const [type, setType] = useState<'one_time' | 'subscription'>('one_time');
   const [provider, setProvider] = useState(p.providers[0]?.id ?? 'cod');
-  const [ship, setShip] = useState({ name: p.prefill.name, phone: p.prefill.phone, city: p.cities[0] ?? '', area: '', address: '', notes: '' });
+  const [ship, setShip] = useState({ name: p.prefill.name, phone: p.prefill.phone, city: p.cities[0] ?? '', area: '', email: '', notes: '' });
   const [referral, setReferral] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,7 +71,7 @@ export default function Checkout(p: Props) {
     }
   }
 
-  const valid = skus.length > 0 && ship.name.trim().length > 1 && ship.phone.replace(/\D/g, '').length > 7 && ship.area.trim() && ship.address.trim().length > 3;
+  const valid = skus.length > 0 && ship.name.trim().length > 1 && ship.phone.replace(/\D/g, '').length > 7 && ship.area.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ship.email.trim());
 
   return (
     <div className="c-grid">
@@ -184,8 +184,9 @@ export default function Checkout(p: Props) {
             <input type="text" value={ship.area} onChange={set('area')} />
           </label>
           <label className="j-field c-wide">
-            <span>{t['checkout.address']}</span>
-            <input type="text" value={ship.address} onChange={set('address')} autoComplete="street-address" />
+            <span>{t['checkout.email']}</span>
+            <input type="email" inputMode="email" value={ship.email} onChange={set('email')} autoComplete="email" dir="ltr" />
+            <small className="j-mute">{t['checkout.email_hint']}</small>
           </label>
           <label className="j-field c-wide">
             <span>{t['checkout.notes']}</span>

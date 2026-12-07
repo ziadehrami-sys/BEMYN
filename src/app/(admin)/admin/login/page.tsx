@@ -13,7 +13,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <form className="card" action={loginAction}>
         <div className="wordmark" style={{ marginBottom: 18, display: 'flex', alignItems: 'end', gap: 10 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-fig.png" alt="bemyn" height={34} width={82} />
+          <img src="/brand/logo-fig-london.png" alt="bemyn London" height={42} width={82} />
           <span className="muted small">admin</span>
         </div>
         {e && ERRORS[e] && <div className="alert err">{ERRORS[e]}</div>}

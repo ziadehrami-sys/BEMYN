@@ -19,7 +19,9 @@ const Body = z.object({
     phone: z.string().min(6).max(25),
     city: z.string().min(2).max(40),
     area: z.string().trim().min(2).max(80),
-    address: z.string().trim().min(4).max(200),
+    // no street needed: the courier calls her for the exact address
+    email: z.string().trim().toLowerCase().email().max(160),
+    address: z.string().trim().max(200).optional().default(''),
     notes: z.string().max(300).optional().default(''),
   }),
 });
@@ -123,12 +125,13 @@ export async function POST(req: Request) {
     ],
   );
   if (b.shipping.name) {
-    await q(`UPDATE customers SET name = COALESCE(name, $2), city = $3, stage = $4, referred_by = COALESCE(referred_by, $5), updated_at = now() WHERE id = $1`, [
+    await q(`UPDATE customers SET name = COALESCE(name, $2), city = $3, stage = $4, referred_by = COALESCE(referred_by, $5), email = COALESCE($6, email), updated_at = now() WHERE id = $1`, [
       s.customer_id,
       b.shipping.name,
       b.shipping.city,
       b.type === 'subscription' ? 'subscriber' : 'customer',
       referral,
+      b.shipping.email || null,
     ]);
   }
 

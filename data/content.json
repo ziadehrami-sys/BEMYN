@@ -824,24 +824,24 @@
     "ar": "شامبو"
   },
   "at.p_shampoo_d": {
-    "en": "Balanced to your scalp, and to life under hijab.",
-    "ar": "موزون حسب فروتك وحسب حياة شعرك تحت الحجاب."
+    "en": "Made for your scalp, your texture and the thickness of your strands, with life under hijab built in when you wear one.",
+    "ar": "معمول لفروتك، لشكل شعرك ولسماكة شعرتك، ومعه عناية الحجاب إذا بتلبسيه."
   },
   "at.p_conditioner": {
     "en": "Conditioner",
     "ar": "بلسم"
   },
   "at.p_conditioner_d": {
-    "en": "Weighted to your texture, thickness and porosity.",
-    "ar": "وزنه حسب شكل شعرك وسماكته ومساميته."
+    "en": "Tuned to your porosity and to the damage your hair has been through, weighted to your texture and thickness.",
+    "ar": "مظبوط على مسامية شعرك وعلى التعب اللي مرّ فيه، ووزنه حسب شكل شعرك وسماكته."
   },
   "at.p_mask": {
     "en": "Hair mask",
     "ar": "ماسك الشعر"
   },
   "at.p_mask_d": {
-    "en": "A weekly treatment for your lengths.",
-    "ar": "علاج أسبوعي لأطوال شعرك."
+    "en": "Your formula, your way.",
+    "ar": "تركيبتك، على طريقتك."
   },
   "at.p_leavein": {
     "en": "Leave-in",
@@ -856,16 +856,16 @@
     "ar": "ليف إن للمحجبات"
   },
   "at.p_hijabi_d": {
-    "en": "A light leave-in for hair that spends the day under hijab.",
-    "ar": "ليف إن خفيف للشعر اللي بيقضي يومه تحت الحجاب."
+    "en": "Care for a scalp that spends the day under hijab.",
+    "ar": "عناية لفروة بتقضي يومها تحت الحجاب."
   },
   "at.p_tonic": {
     "en": "Growth Serum",
     "ar": "سيروم النمو"
   },
   "at.p_tonic_d": {
-    "en": "A light daily scalp serum for routines focused on length and fullness. Cosmetic care, not a hair-loss treatment.",
-    "ar": "سيروم خفيف يومي للفروة للروتينات اللي هدفها الطول والكثافة. عناية تجميلية، مش علاج للتساقط."
+    "en": "A light daily scalp serum for routines focused on length and fullness.",
+    "ar": "سيروم خفيف يومي للفروة للروتينات اللي هدفها الطول والكثافة."
   },
   "at.from_price": {
     "en": "From 23 JOD",
@@ -1308,16 +1308,16 @@
     "ar": "الشعر الناعم والمموّج والكيرلي بيمسكوا الرطوبة وبيتعاملوا مع الهيشان بطرق مختلفة."
   },
   "lab.c_texture": {
-    "en": "Shapes your conditioner.",
-    "ar": "بتشكّل البلسم تبعك."
+    "en": "Shapes your shampoo and your conditioner.",
+    "ar": "بيشكّل الشامبو والبلسم تبعك."
   },
   "lab.w_thickness": {
     "en": "Fine strands are easily weighed down; thick strands want more moisture and control.",
     "ar": "الشعرة الرفيعة بتثقل بسرعة، والسميكة بدها ترطيب وتحكّم أكثر."
   },
   "lab.c_thickness": {
-    "en": "Fine strands get a lighter conditioner, so nothing weighs them down.",
-    "ar": "الشعرة الرفيعة بتاخد بلسم أخف، عشان ما يثقّلها."
+    "en": "Fine strands get lighter formulas, so nothing weighs them down.",
+    "ar": "الشعرة الرفيعة بتاخد تركيبات أخف، عشان ما يثقّلها إشي."
   },
   "lab.w_porosity": {
     "en": "Porosity is how well hair takes in and holds water. It decides whether care feels like enough or too much.",
@@ -1332,8 +1332,8 @@
     "ar": "الصبغة والأكسجين والحرارة بيغيّروا بنية الشعرة وبيخلّوها أضعف."
   },
   "lab.c_damage": {
-    "en": "High damage builds repair into your shampoo.",
-    "ar": "التلف العالي بيبني ترميم جوّا الشامبو تبعك."
+    "en": "Damage builds repair into your conditioner.",
+    "ar": "التعب بيبني ترميم جوّا البلسم تبعك."
   },
   "lab.h_eyebrow": {
     "en": "Hijab",
@@ -1460,8 +1460,8 @@
     "ar": "البلسم تبعك بياخد الغنى اللي بتتحمّله شعرتك."
   },
   "lab.c_damage_other": {
-    "en": "Your shampoo stays gentle for everyday washing.",
-    "ar": "الشامبو تبعك بيضل لطيف للغسيل اليومي."
+    "en": "Your conditioner stays light for everyday care.",
+    "ar": "البلسم تبعك بيضل خفيف للعناية اليومية."
   },
   "journey.match_title": {
     "en": "What this means for your formula",
@@ -1796,16 +1796,16 @@
     "ar": "مصنوعة بالأردن بترخيص من Amka UK."
   },
   "v.who_mask": {
-    "en": "For fine, curly or very damaged hair",
-    "ar": "للشعرة الرفيعة، وللكيرلي، وللشعر المتضرر كثير"
+    "en": "Made to your Hair ID",
+    "ar": "معمول على هويّة شعرك"
   },
   "v.who_leavein": {
     "en": "In every routine",
     "ar": "بكل روتين"
   },
   "v.who_hijabi": {
-    "en": "When you wear hijab",
-    "ar": "إذا بتلبسي حجاب"
+    "en": "For your scalp, when you wear hijab",
+    "ar": "لفروتك، إذا بتلبسي حجاب"
   },
   "v.who_tonic": {
     "en": "Add it if you'd like",
@@ -2050,5 +2050,121 @@
   "v.hid_note": {
     "en": "An example built with the same rules as your fitting. Your line will be your own.",
     "ar": "مثال مبني بنفس قواعد اختبارك. سطرك رح يكون إلك لحالك."
+  },
+  "nav.account": {
+    "en": "My account",
+    "ar": "حسابي"
+  },
+  "journey.heard_back": {
+    "en": "Here's what we heard. Fix any word, then continue.",
+    "ar": "هذا اللي سمعناه. صلّحي أي كلمة، وبعدين كمّلي."
+  },
+  "journey.record_again": {
+    "en": "Record again",
+    "ar": "سجّلي مرة ثانية"
+  },
+  "checkout.email": {
+    "en": "Email",
+    "ar": "الإيميل"
+  },
+  "checkout.email_hint": {
+    "en": "For your order confirmation. Our courier will call you for the exact address.",
+    "ar": "لتأكيد طلبك. مندوب التوصيل رح يتصل فيكي ياخد العنوان بالزبط."
+  },
+  "result.story_eyebrow": {
+    "en": "Your hair, in words",
+    "ar": "شعرك، بالكلام"
+  },
+  "account.eyebrow": {
+    "en": "My account",
+    "ar": "حسابي"
+  },
+  "account.title": {
+    "en": "My account",
+    "ar": "حسابي"
+  },
+  "account.hello": {
+    "en": "Welcome back, {name}",
+    "ar": "أهلاً فيكي يا {name}"
+  },
+  "account.lede": {
+    "en": "Enter your mobile number to see your Hair Identity, reorder your routine or reformulate it.",
+    "ar": "دخّلي رقم موبايلك لتشوفي هويّة شعرك، تعيدي طلب روتينك أو تعدّلي تركيبتك."
+  },
+  "account.phone": {
+    "en": "Mobile number",
+    "ar": "رقم الموبايل"
+  },
+  "account.send": {
+    "en": "Send me a code",
+    "ar": "ابعتولي كود"
+  },
+  "account.sent": {
+    "en": "If this number has a bemyn fitting, we've texted it a 6-digit code.",
+    "ar": "إذا هالرقم إله اختبار عند bemyn، بعتناله كود من ٦ أرقام."
+  },
+  "account.verify": {
+    "en": "Open my account",
+    "ar": "افتحي حسابي"
+  },
+  "account.change_number": {
+    "en": "Use another number",
+    "ar": "استخدمي رقم ثاني"
+  },
+  "account.tab_identity": {
+    "en": "My Hair Identity",
+    "ar": "هويّة شعري"
+  },
+  "account.tab_reorder": {
+    "en": "Reorder",
+    "ar": "إعادة الطلب"
+  },
+  "account.tab_reformulate": {
+    "en": "Reformulate",
+    "ar": "تعديل التركيبة"
+  },
+  "account.your_routine": {
+    "en": "Your routine",
+    "ar": "روتينك"
+  },
+  "account.full_result": {
+    "en": "See my full result",
+    "ar": "شوفي نتيجتي كاملة"
+  },
+  "account.no_identity": {
+    "en": "You haven't finished a fitting yet. It takes about 3 minutes.",
+    "ar": "لسا ما خلّصتِ اختبار. بياخد حوالي ٣ دقايق."
+  },
+  "account.last_order": {
+    "en": "Last order",
+    "ar": "آخر طلب"
+  },
+  "account.no_orders": {
+    "en": "No orders yet. Your routine is ready whenever you are.",
+    "ar": "لسا ما في طلبات. روتينك جاهز وقت ما بدّك."
+  },
+  "account.reorder_go": {
+    "en": "Reorder my routine",
+    "ar": "أعيدي طلب روتيني"
+  },
+  "account.reorder_note": {
+    "en": "Same formula, same name on the bottles. You can untick anything before paying.",
+    "ar": "نفس التركيبة، ونفس الاسم على القناني. فيكي تشيلي أي منتج قبل الدفع."
+  },
+  "account.reformulate_title": {
+    "en": "Has your hair changed?",
+    "ar": "شعرك تغيّر؟"
+  },
+  "account.reformulate_body": {
+    "en": "A new season, a new treatment, a new colour, or it just feels different. Take the fitting again and we'll update your formula. Your old one stays in your account.",
+    "ar": "فصل جديد، علاج جديد، لون جديد، أو بس حاسّة إنه صار غير. أعيدي الاختبار ومنحدّث تركيبتك. القديمة بتضل بحسابك."
+  },
+  "account.reformulate_go": {
+    "en": "Update my formula",
+    "ar": "حدّثي تركيبتي"
+  },
+  "account.sign_out": {
+    "en": "Sign out",
+    "ar": "تسجيل الخروج"
   }
 }

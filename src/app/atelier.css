@@ -177,7 +177,7 @@ html[dir='rtl'] .a-navcta span {
 }
 .a-header .wordmark img {
   display: block;
-  height: 40px;
+  height: 50px;
   width: auto;
 }
 .a-nav {
@@ -856,7 +856,7 @@ html[dir='rtl'] .a-closing::after {
   gap: 40px;
 }
 .a-footer .wordmark img {
-  height: 44px;
+  height: 56px;
   width: auto;
   display: block;
 }
@@ -949,7 +949,7 @@ html[dir='rtl'] .a-closing::after {
     grid-template-columns: auto 1fr;
   }
   .a-header .wordmark img {
-    height: 37px;
+    height: 44px;
   }
   .a-nav {
     display: none;
@@ -2565,5 +2565,123 @@ html[dir='rtl'] .f-q {
   }
   .f-item p {
     padding-inline-start: 0;
+  }
+}
+
+/* Her Hair Identity in words */
+.r-story {
+  padding: clamp(48px, 7vw, 96px) 0;
+  background: var(--a-ivory);
+}
+.r-story-grid {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr);
+  gap: 24px 48px;
+  align-items: start;
+}
+.r-story-text {
+  display: grid;
+  gap: 16px;
+  max-width: 40em;
+}
+.r-story-text p {
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.65;
+  color: var(--a-ink);
+}
+.r-story-text .r-story-open {
+  font-family: var(--a-head);
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.25;
+  color: var(--a-plum);
+}
+html[dir='rtl'] .r-story-text .r-story-open {
+  font-family: var(--a-ar);
+}
+@media (max-width: 760px) {
+  .r-story-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── My account ─────────────────────────────────────────────────────────── */
+.acct-head {
+  padding: clamp(56px, 8vw, 110px) 0 24px;
+  background: var(--a-ivory);
+}
+.acct-head h1 {
+  font-size: clamp(34px, 4vw, 56px);
+  margin: 10px 0 12px;
+}
+.acct-body {
+  padding: 28px 0 clamp(64px, 8vw, 120px);
+}
+.acct-login {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+}
+.acct {
+  display: grid;
+  gap: 24px;
+}
+.acct-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--a-line);
+  overflow-x: auto;
+}
+.acct-tabs button {
+  min-height: 48px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 16px;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: rgba(39, 19, 18, 0.65);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.acct-tabs button.on {
+  color: var(--a-plum);
+  border-bottom-color: var(--a-plum);
+  font-weight: 600;
+}
+.acct-tabs button:focus-visible {
+  outline: 3px solid var(--a-rose);
+  outline-offset: -3px;
+}
+.acct-panel {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+.acct-panel h3 {
+  margin: 8px 0 0;
+  font-size: 22px;
+}
+.acct-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+.acct-card {
+  padding: 20px 22px;
+  border: 1px solid var(--a-line);
+  background: #fff;
+  display: grid;
+  gap: 12px;
+}
+.acct-out {
+  justify-self: start;
+}
+/* "My account" sits in the header on wide screens; on phones it is in the menu */
+@media (max-width: 860px) {
+  .a-header .a-acct {
+    display: none;
   }
 }

@@ -6,7 +6,7 @@
 // adaptive engine can produce.
 
 import current from '../data/question-bank.json';
-import original from './fixtures/question-bank.approved-2026-12-07.json';
+import original from './fixtures/question-bank.approved-2026-12-07-review.json';
 import production from './fixtures/question-bank.production-2026-12-04.json';
 import { answerToEvidence, computeState, hairIdFromBest, isComplete, selectNextQuestion, STAGES } from '../src/lib/engine/engine';
 import { AnswerRecord, Evidence, Question } from '../src/lib/engine/types';

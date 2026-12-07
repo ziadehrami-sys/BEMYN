@@ -44,6 +44,25 @@ for (const [opt, want] of [['all', '2'], ['some', '1'], ['none', '0']] as const)
     r.asked[i + 1] === 'damage_after_treatment' && r.state.best.damage === want && generic.length === 0,
     `next=${r.asked[i + 1]} D${r.state.best.damage} later=${generic.join(',') || 'none'}`);
 }
+// ── 1b. Founder review (2026-12-07): plainer questions ──────────────────────────────
+{
+  const r = walk({});
+  const scalpFirst = r.asked.findIndex((id) => Q.find((q) => q.id === id)!.dimension === 'scalp');
+  check('hijab is never the first question: it comes after a scalp question', r.asked[0] !== 'hijab_cover' && r.asked.indexOf('hijab_cover') > scalpFirst, r.asked.slice(0, 4).join(','));
+  check('no dry-shampoo question, no water-spray test', !r.asked.includes('scalp_greasy_when') && !r.asked.includes('porosity_spray_test'));
+  check('porosity: only the two easy questions remain', Q.filter((q) => q.dimension === 'porosity' && q.active).map((q) => q.id).join(',') === 'porosity_wetting,porosity_drying');
+  for (const [pick, follow, colour] of [['keratin,colour', true, true], ['henna', false, false], ['highlights', false, true], ['bleach,keratin', true, true], ['nothing', false, false]] as const) {
+    const w = walk({ damage_chemical: pick, damage_after_treatment: 'some' });
+    check(`treatments "${pick}" (choose several): follow-up ${follow ? 'asked' : 'not asked'}, hair colour ${colour ? 'asked' : 'not asked'}`,
+      w.asked.includes('damage_after_treatment') === follow && w.asked.includes('hair_colour') === colour, w.asked.filter((x) => /chemical|after_t|colour/.test(x)).join(','));
+  }
+  const withColour = walk({ damage_chemical: 'colour', hair_colour: 'blonde' });
+  const noColourQ = walk({ damage_chemical: 'colour' });
+  check('hair colour is for our records only: it changes no reading', withColour.hairId === noColourQ.hairId);
+  const kb = walk({ damage_chemical: 'bleach,keratin' });
+  const b1 = walk({ damage_chemical: 'bleach' });
+  check('several treatments count as the strongest one', kb.state.posteriors.damage['2'].toFixed(3) === b1.state.posteriors.damage['2'].toFixed(3));
+}
 {
   const q = Q.find((x) => x.id === 'damage_chemical')!;
   check('chemical treatment never sets porosity', q.options.every((o) => !o.likelihoods.porosity));
@@ -52,26 +71,25 @@ for (const [opt, want] of [['all', '2'], ['some', '1'], ['none', '0']] as const)
   check('no treatment: no follow-up', !r.asked.includes('damage_after_treatment'));
 }
 
-// ── 2. Shedding branch ─────────────────────────────────────────────────────────────
+// ── 2. Shedding: one plain question everyone answers ──────────────────────────────────
 {
-  const no = walk({ shed_more: 'no' });
-  check('everyone is asked about shedding once, near the end', no.asked.filter((x) => x === 'shed_more').length === 1 && !no.asked.includes('shed_pattern'));
-  const yes = walk({ shed_more: 'yes', shed_pattern: 'full' });
-  check('"yes" is followed straight away by what she sees', yes.asked[yes.asked.indexOf('shed_more') + 1] === 'shed_pattern');
+  const r = walk({});
+  check('the yes/no shedding gate is gone; everyone is asked full vs half hairs once, near the end',
+    !r.asked.includes('shed_more') && r.asked.filter((x) => x === 'shed_pattern').length === 1 && r.asked.indexOf('shed_pattern') >= r.asked.length - 3, r.asked.slice(-3).join(','));
   const mapped = [{ sku: 'SH-BN-G', kind: 'shampoo' }, { sku: 'CO-W2-L', kind: 'conditioner' }];
-  for (const [p, serum] of [['full', true], ['mix', true], ['short', false], ['unsure', false]] as const) {
-    const r = walk({ shed_more: 'yes', shed_pattern: p });
-    const rt = recommendRoutine({ hairId: r.hairId, mapped, answers: r.answers });
+  for (const [p, serum] of [['full', true], ['mix', true], ['short', false], ['few', false]] as const) {
+    const w = walk({ shed_pattern: p });
+    const rt = recommendRoutine({ hairId: w.hairId, mapped, answers: w.answers });
     check(`shedding "${p}": Growth Serum ${serum ? 'added' : 'not added'}`, rt.skus.includes(SKU.serum) === serum);
   }
-  const base = walk({ damage_ends: 'healthy', damage_chemical: 'nothing', shed_more: 'no' });
-  const short = walk({ damage_ends: 'healthy', damage_chemical: 'nothing', shed_more: 'yes', shed_pattern: 'short' });
-  check('short broken pieces lean the routine toward repair', short.state.posteriors.damage['2'] > base.state.posteriors.damage['2'],
+  const base = walk({ damage_ends: 'healthy', damage_chemical: 'nothing', shed_pattern: 'few' });
+  const short = walk({ damage_ends: 'healthy', damage_chemical: 'nothing', shed_pattern: 'short' });
+  check('half hairs that snapped lean the routine toward repair', short.state.posteriors.damage['2'] > base.state.posteriors.damage['2'],
     `${base.state.posteriors.damage['2'].toFixed(2)} → ${short.state.posteriors.damage['2'].toFixed(2)}`);
   for (const g of ['length', 'volume']) {
     const rt = recommendRoutine({ hairId: 'B W1 P2 D1', mapped, goals: [g] });
-    check(`goal "${g}" adds the Growth Serum, with a cosmetic (not medical) reason`,
-      rt.skus.includes(SKU.serum) && /not a treatment for hair loss/.test(rt.reasons[SKU.serum].en));
+    check(`goal "${g}" adds the Growth Serum, with no medical claim in its reason`,
+      rt.skus.includes(SKU.serum) && !/\b(treat|cure|heal|stop|prevent)/i.test(rt.reasons[SKU.serum].en));
   }
 }
 

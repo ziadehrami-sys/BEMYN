@@ -224,16 +224,26 @@ export function nextQuestion(
   evidence: Evidence[] = [],
 ): Selection | null {
   const asked = new Set(answered.map((a) => a.questionId));
-  const chosen = new Map(answered.map((a) => [a.questionId, a.optionId]));
+  const chosen = new Map(answered.map((a) => [a.questionId, a.optionId.split(',')]));
+  const closed = closedDims(questions, answered, evidence);
+  const dimOf = new Map(questions.map((q) => [q.id, q.dimension]));
+  // "after": e.g. hijab only once her scalp has been asked about or is already settled
+  const afterOk = (q: Question) =>
+    !q.after ||
+    closed.has(q.after) ||
+    state.confidence[q.after] >= opts.threshold ||
+    answered.some((a) => dimOf.get(a.questionId) === q.after);
   const eligible = (q: Question) =>
-    q.active && !asked.has(q.id) && (!q.requires || q.requires.optionIds.includes(chosen.get(q.requires.questionId) ?? ''));
+    q.active &&
+    !asked.has(q.id) &&
+    afterOk(q) &&
+    (!q.requires || (chosen.get(q.requires.questionId) ?? []).some((o) => q.requires!.optionIds.includes(o)));
   const first = (list: Question[]) => list.sort((a, b) => a.sort - b.sort)[0];
   const as = (q: Question): Selection => ({ question: q, score: Number.POSITIVE_INFINITY, gain: 0, targets: [q.dimension] });
 
   const follow = first(questions.filter((q) => q.requires && eligible(q)));
   if (follow) return as(follow);
 
-  const closed = closedDims(questions, answered, evidence);
   const view: EngineState = { ...state, confidence: { ...state.confidence } };
   for (const d of closed) view.confidence[d] = 1;
   const core = questions.filter((q) => !q.requires && !q.always && eligible(q));
@@ -275,7 +285,23 @@ function pickBest(
   return best;
 }
 
-export function answerToEvidence(q: Question, optionId: string): Evidence[] {
+/** For a multi-choice answer ("colour,bleach"), the option that says most about damage counts. */
+export function strongestOption(q: Question, optionId: string): string {
+  const ids = optionId.split(',').filter(Boolean);
+  if (ids.length <= 1) return optionId;
+  const score = (id: string) => {
+    const l = q.options.find((o) => o.id === id)?.likelihoods[q.dimension] as Record<string, number> | undefined;
+    if (!l) return -Infinity;
+    const vals = Object.values(l);
+    const last = l[Object.keys(l).sort().at(-1)!] ?? 0;
+    return last / Math.max(1e-6, vals.reduce((a, b) => a + b, 0));
+  };
+  return ids.reduce((best, id) => (score(id) > score(best) ? id : best), ids[0]);
+}
+
+export function answerToEvidence(q: Question, answer: string): Evidence[] {
+  if (q.data_only) return [];
+  const optionId = strongestOption(q, answer);
   const opt = q.options.find((o) => o.id === optionId);
   if (!opt) throw new Error(`Unknown option ${optionId} for question ${q.id}`);
   const out: Evidence[] = [];

@@ -33,13 +33,14 @@
           }
         }
       }
-    ]
+    ],
+    "after": "scalp"
   },
   {
     "id": "scalp_day_after",
     "dimension": "scalp",
-    "prompt_en": "The day after washing, your scalp feels…",
-    "prompt_ar": "تاني يوم بعد الغسيل، فروتك…",
+    "prompt_en": "The day after washing, how does your scalp feel?",
+    "prompt_ar": "تاني يوم بعد ما تغسلي شعرك، كيف بتحسّي فروتك؟",
     "help_en": "Think of a normal week, not right after an oil mask.",
     "help_ar": "فكّري بأسبوع عادي، مش بعد ماسك زيت.",
     "effort_seconds": 8,
@@ -155,7 +156,8 @@
           }
         }
       }
-    ]
+    ],
+    "active": false
   },
   {
     "id": "scalp_tissue_test",
@@ -745,7 +747,8 @@
           }
         }
       }
-    ]
+    ],
+    "active": false
   },
   {
     "id": "porosity_humidity",
@@ -798,10 +801,10 @@
   {
     "id": "damage_chemical",
     "dimension": "damage",
-    "prompt_en": "In the last six months, your hair has had…",
-    "prompt_ar": "بآخر ست شهور، شعرك…",
-    "help_en": "Plans for the next few weeks count too.",
-    "help_ar": "حتى اللي ناوية تعمليه قريباً بينحسب.",
+    "prompt_en": "In the last six months, what has your hair had? Choose all that apply.",
+    "prompt_ar": "بآخر ست شهور، شو عملتِ لشعرك؟ اختاري كل اللي بينطبق.",
+    "help_en": "Pick as many as you like.",
+    "help_ar": "فيكي تختاري أكثر من وحدة.",
     "effort_seconds": 8,
     "decisive": false,
     "is_microtest": false,
@@ -821,8 +824,8 @@
       },
       {
         "id": "colour",
-        "label_en": "Colour, henna or highlights",
-        "label_ar": "صبغة، حنّة أو هايلايت",
+        "label_en": "Hair colour",
+        "label_ar": "صبغة",
         "likelihoods": {
           "damage": {
             "0": 0.12,
@@ -832,9 +835,69 @@
         }
       },
       {
+        "id": "highlights",
+        "label_en": "Highlights",
+        "label_ar": "هايلايت",
+        "likelihoods": {
+          "damage": {
+            "0": 0.12,
+            "1": 0.5,
+            "2": 0.3
+          }
+        }
+      },
+      {
+        "id": "henna",
+        "label_en": "Henna",
+        "label_ar": "حنّة",
+        "likelihoods": {
+          "damage": {
+            "0": 0.4,
+            "1": 0.45,
+            "2": 0.15
+          }
+        }
+      },
+      {
         "id": "bleach",
-        "label_en": "Bleach, keratin, relaxer or chemical straightening",
-        "label_ar": "سحب لون، كيراتين، ريلاكسر أو فرد كيميائي",
+        "label_en": "Bleach",
+        "label_ar": "سحب لون",
+        "likelihoods": {
+          "damage": {
+            "0": 0.15,
+            "1": 0.35,
+            "2": 0.5
+          }
+        }
+      },
+      {
+        "id": "keratin",
+        "label_en": "Keratin",
+        "label_ar": "كيراتين",
+        "likelihoods": {
+          "damage": {
+            "0": 0.25,
+            "1": 0.35,
+            "2": 0.4
+          }
+        }
+      },
+      {
+        "id": "relaxer",
+        "label_en": "Relaxer",
+        "label_ar": "ريلاكسر",
+        "likelihoods": {
+          "damage": {
+            "0": 0.25,
+            "1": 0.35,
+            "2": 0.4
+          }
+        }
+      },
+      {
+        "id": "straightening",
+        "label_en": "Chemical straightening",
+        "label_ar": "فرد كيميائي",
         "likelihoods": {
           "damage": {
             "0": 0.25,
@@ -843,7 +906,8 @@
           }
         }
       }
-    ]
+    ],
+    "multi": true
   },
   {
     "id": "damage_heat",
@@ -946,8 +1010,8 @@
   {
     "id": "damage_breakage",
     "dimension": "damage",
-    "prompt_en": "Short broken hairs on your brush or clothes?",
-    "prompt_ar": "شعرات قصيرة مكسورة على الفرشاة أو الأواعي؟",
+    "prompt_en": "Do you see short broken hairs on your brush or clothes?",
+    "prompt_ar": "بتشوفي شعرات قصيرة مقصوفة على الفرشاة أو على أواعيكِ؟",
     "effort_seconds": 5,
     "decisive": false,
     "is_microtest": false,
@@ -1005,16 +1069,19 @@
     "requires": {
       "questionId": "damage_chemical",
       "optionIds": [
-        "bleach"
+        "bleach",
+        "keratin",
+        "relaxer",
+        "straightening"
       ]
     },
-    "prompt_en": "Got it. After that treatment, have you noticed dryness, frizz, or less shine?",
-    "prompt_ar": "تمام. بعد هالعلاج، لاحظتِ نشفان، أو نفشة، أو إنّ اللمعة خفّت؟",
+    "prompt_en": "Mm, OK. Hair that's been through that often gets dry and frizzy, and loses its shine. Sound familiar?",
+    "prompt_ar": "آه تمام. الشعر اللي مرّ بهيك إشي غالباً بصير ناشف ومنفوش وبيخسر لمعته. بتحسّي هيك؟",
     "options": [
       {
         "id": "all",
-        "label_en": "Yes, all of them",
-        "label_ar": "آه، كلهم",
+        "label_en": "Yeah, I agree",
+        "label_ar": "آه، صح",
         "likelihoods": {
           "damage": {
             "0": 0.02,
@@ -1025,8 +1092,8 @@
       },
       {
         "id": "some",
-        "label_en": "Yes, some of them",
-        "label_ar": "آه، بعضهم",
+        "label_en": "Yes, I have some of these",
+        "label_ar": "آه، عندي شوي من هدول",
         "likelihoods": {
           "damage": {
             "0": 0.05,
@@ -1037,8 +1104,8 @@
       },
       {
         "id": "none",
-        "label_en": "No, it still feels smooth and looks shiny, and I haven't noticed extra frizz or breakage",
-        "label_ar": "لا، لسّا ناعم ولمّيع، وما لاحظت نفشة أو تكسّر زيادة",
+        "label_en": "No, my hair is shiny with no frizz",
+        "label_ar": "لا، شعري لامع وما فيه نفشة",
         "likelihoods": {
           "damage": {
             "0": 0.92,
@@ -1053,7 +1120,7 @@
     "effort_seconds": 5,
     "decisive": false,
     "is_microtest": false,
-    "active": true,
+    "active": false,
     "help_en": null,
     "help_ar": null,
     "id": "shed_more",
@@ -1106,24 +1173,19 @@
     "decisive": false,
     "is_microtest": false,
     "active": true,
-    "help_en": "Look at a few hairs from your brush or the shower.",
-    "help_ar": "اطّلعي على كم شعرة من الفرشاة أو من الدوش.",
+    "help_en": null,
+    "help_ar": null,
     "id": "shed_pattern",
     "dimension": "damage",
-    "sort": 951,
-    "requires": {
-      "questionId": "shed_more",
-      "optionIds": [
-        "yes"
-      ]
-    },
-    "prompt_en": "What do you usually see?",
-    "prompt_ar": "شو اللي عادةً بتشوفيه؟",
+    "sort": 950,
+    "requires": null,
+    "prompt_en": "When you wash or brush your hair, do you see full-length hairs or half hairs?",
+    "prompt_ar": "لما تغسلي أو تمشطي شعرك، بتشوفي شعرات كاملة الطول ولا أنصاص شعرات؟",
     "options": [
       {
         "id": "full",
-        "label_en": "Mostly full-length strands, sometimes with a tiny white tip at one end",
-        "label_ar": "غالباً شعرات كاملة الطول، أحياناً بآخرها رأس أبيض صغير",
+        "label_en": "Mostly full-length hairs",
+        "label_ar": "غالباً شعرات كاملة الطول",
         "likelihoods": {
           "damage": {
             "0": 0.45,
@@ -1134,8 +1196,8 @@
       },
       {
         "id": "short",
-        "label_en": "Mostly shorter pieces that look like they snapped along the length",
-        "label_ar": "غالباً قطع أقصر، كأنها انكسرت بنص الشعرة",
+        "label_en": "Mostly half hairs that snapped",
+        "label_ar": "غالباً أنصاص شعرات مقصوفة",
         "likelihoods": {
           "damage": {
             "0": 0.1,
@@ -1146,8 +1208,8 @@
       },
       {
         "id": "mix",
-        "label_en": "A mix of both",
-        "label_ar": "خليط من الثنتين",
+        "label_en": "Both",
+        "label_ar": "الاثنين",
         "likelihoods": {
           "damage": {
             "0": 0.15,
@@ -1157,16 +1219,85 @@
         }
       },
       {
-        "id": "unsure",
-        "label_en": "I'm not sure",
-        "label_ar": "مش متأكدة",
+        "id": "few",
+        "label_en": "Very few, nothing unusual",
+        "label_ar": "قليل كثير، ما في إشي غريب",
         "likelihoods": {
           "damage": {
-            "0": 0.3,
-            "1": 0.2,
+            "0": 0.5,
+            "1": 0.3,
             "2": 0.15
           }
         }
+      }
+    ],
+    "always": true
+  },
+  {
+    "id": "hair_colour",
+    "dimension": "damage",
+    "prompt_en": "What colour is your hair now?",
+    "prompt_ar": "شو لون شعرك هلأ؟",
+    "help_en": null,
+    "help_ar": null,
+    "effort_seconds": 4,
+    "decisive": false,
+    "is_microtest": false,
+    "sort": 162,
+    "active": true,
+    "requires": {
+      "questionId": "damage_chemical",
+      "optionIds": [
+        "colour",
+        "highlights",
+        "bleach"
+      ]
+    },
+    "always": false,
+    "settles": false,
+    "data_only": true,
+    "options": [
+      {
+        "id": "black",
+        "label_en": "Black",
+        "label_ar": "أسود",
+        "likelihoods": {}
+      },
+      {
+        "id": "dark_brown",
+        "label_en": "Dark brown",
+        "label_ar": "بني غامق",
+        "likelihoods": {}
+      },
+      {
+        "id": "light_brown",
+        "label_en": "Light or medium brown",
+        "label_ar": "بني فاتح أو وسط",
+        "likelihoods": {}
+      },
+      {
+        "id": "blonde",
+        "label_en": "Blonde",
+        "label_ar": "أشقر",
+        "likelihoods": {}
+      },
+      {
+        "id": "red",
+        "label_en": "Red or copper",
+        "label_ar": "أحمر أو نحاسي",
+        "likelihoods": {}
+      },
+      {
+        "id": "fashion",
+        "label_en": "A bold colour (pink, blue…)",
+        "label_ar": "لون جريء (زهري، أزرق…)",
+        "likelihoods": {}
+      },
+      {
+        "id": "grey",
+        "label_en": "I colour to cover greys",
+        "label_ar": "بصبغ لأغطّي الشيب",
+        "likelihoods": {}
       }
     ]
   }

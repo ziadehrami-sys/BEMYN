@@ -17,7 +17,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<R
   const rows = await q<{
     id: string; order_number: string; created_at: string; status: string; payment_status: string; payment_provider: string; type: string;
     interval_weeks: number | null; next_delivery_at: string | null; hair_id: string | null; total: string; items: { sku: string; name: string }[];
-    shipping: { name: string; phone: string; city: string; area: string; address: string; notes?: string };
+    shipping: { name: string; phone: string; city: string; area: string; address?: string; email?: string; notes?: string };
   }>(
     `SELECT * FROM orders
       WHERE ($1 = '' OR status = $1)
@@ -51,7 +51,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<R
               <td>
                 {o.shipping.name}
                 <div className="mono small">{o.shipping.phone}</div>
-                <div className="muted small">{o.shipping.city} · {o.shipping.area} · {o.shipping.address}{o.shipping.notes ? ` · ${o.shipping.notes}` : ''}</div>
+                <div className="muted small">{o.shipping.city} · {o.shipping.area}{o.shipping.address ? ` · ${o.shipping.address}` : ''}{o.shipping.email ? ` · ${o.shipping.email}` : ''}{o.shipping.notes ? ` · ${o.shipping.notes}` : ''}</div>
               </td>
               <td><span className="mono">{o.hair_id}</span><div className="small">{o.items.map((i) => i.sku).join(' + ')}</div></td>
               <td>{o.type === 'subscription' ? <>sub · {o.interval_weeks}w<div className="small muted">next {o.next_delivery_at ? new Date(o.next_delivery_at).toISOString().slice(0, 10) : '—'}</div></> : 'one-time'}</td>

@@ -121,6 +121,12 @@ export interface Question {
   always?: boolean;
   /** Once answered, its reading is settled: no further general questions on that dimension. */
   settles?: boolean;
+  /** Several options may be chosen; the answer is stored as "a,b". The strongest one counts. */
+  multi?: boolean;
+  /** Not asked until this reading has been asked about (or is already settled). */
+  after?: Dim | null;
+  /** Asked for our records only: changes no reading. */
+  data_only?: boolean;
 }
 
 export interface AnswerRecord {

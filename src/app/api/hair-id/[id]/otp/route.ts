@@ -5,6 +5,7 @@ import { ownedSession } from '@/lib/diagnosis';
 import { bad, clientInfo, json } from '@/lib/http';
 import { checkOtp, normalizePhone, otpMode, sendOtp } from '@/lib/otp';
 import { rateLimit } from '@/lib/ratelimit';
+import { signIn } from '@/lib/account';
 
 const Send = z.object({ action: z.literal('send'), phone: z.string().min(6).max(25) });
 const Verify = z.object({
@@ -71,5 +72,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     `UPDATE diagnosis_sessions SET customer_id = $2, status = 'completed', completed_at = now(), updated_at = now() WHERE id = $1`,
     [s.id, customer!.id],
   );
+  // a confirmed number opens her account on this phone straight away
+  if (mode !== 'off') await signIn(customer!.id);
   return json({ ok: true, redirect: `/${s.locale}/result/${s.id}` });
 }

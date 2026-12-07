@@ -1,6 +1,6 @@
 import { addEvidence, getSession, ownedSession, recordAnswer } from '@/lib/diagnosis';
 import { analyseNote } from '@/lib/ai/notes';
-import { treatmentNote } from '@/lib/statements';
+import { treatmentAnswer, treatmentNote } from '@/lib/statements';
 import { transcribe, transcriptionEnabled } from '@/lib/ai/transcribe';
 import { q } from '@/lib/db';
 import { bad, clientInfo, json } from '@/lib/http';
@@ -62,7 +62,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   // one follow-up ("after that treatment…") is asked next and the general question is not repeated.
   if (treatments.length && !s.answers.some((a) => a.questionId === 'damage_chemical')) {
     const fresh = await getSession(s.id);
-    if (fresh) await recordAnswer(fresh, 'damage_chemical', 'bleach').catch(() => null);
+    if (fresh) await recordAnswer(fresh, 'damage_chemical', treatmentAnswer(treatments)).catch(() => null);
   }
   await q(
     `UPDATE diagnosis_sessions SET transcript = $2, voice_summary = $3, updated_at = now() WHERE id = $1`,

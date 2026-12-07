@@ -49,12 +49,12 @@ function Photo({
 
 // Every woman is different: illustrative Hair IDs, never a diagnosis of the person shown.
 const FACES = [
-  { src: 'red-curls-p', code: 'B C3 P2 D1' },
-  { src: 'amira-p', code: 'O1 W2 P2 D0' },
-  { src: 'waves-light-p', code: 'D W1 P1 D2' },
   { src: 'portrait-straight-800', code: 'O S2 P2 D0' },
   { src: 'hijab-light-p', code: 'B1 S1 P1 D1' },
   { src: 'yasmeen-p', code: 'D W3 P2 D1' },
+  { src: 'red-curls-p', code: 'B C3 P2 D1' },
+  { src: 'hijab-plum-p', code: 'O1 W2 P2 D0' },
+  { src: 'waves-light-p', code: 'D W1 P1 D2' },
 ];
 
 const LAB_DIMS: { dim: Dim; options: string[] }[] = [
@@ -64,17 +64,6 @@ const LAB_DIMS: { dim: Dim; options: string[] }[] = [
   { dim: 'thickness', options: ['1', '2', '3'] },
   { dim: 'porosity', options: ['1', '2'] },
   { dim: 'damage', options: ['0', '1', '2'] },
-];
-
-// Pin positions (percent) on the collection photograph.
-// Prices in JOD, as in the products table (migrations/007_routine_and_prices.sql).
-const PRODUCTS: { key: string; named: boolean; price: number; x: number; y: number }[] = [
-  { key: 'shampoo', named: true, price: 23, x: 20.5, y: 27 },
-  { key: 'conditioner', named: true, price: 23, x: 37, y: 27 },
-  { key: 'mask', named: false, price: 26, x: 56, y: 64 },
-  { key: 'leavein', named: false, price: 17, x: 60.7, y: 22 },
-  { key: 'hijabi', named: false, price: 17, x: 73.3, y: 22 },
-  { key: 'tonic', named: false, price: 29, x: 85.7, y: 30 },
 ];
 
 const TRUST_ICONS: Record<number, string> = {
@@ -197,9 +186,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <p className="v-hid-price">
-                <b>{t['v.hid_price']}</b> <s>{t['v.hid_was']}</s>
-              </p>
             </div>
             <small>{t['v.hid_note']}</small>
           </figure>
@@ -496,49 +482,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           )}
           <Link className="l-link" href={`/${locale}/science`}>
             {t['lab.s_more']} <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* 8 · Collection */}
-      <section className="l-coll" id="collection" aria-labelledby="l-coll-title" data-scene="collection">
-        <div className="l-coll-hero">
-          <div className="l-coll-stage">
-            <Photo name="range-lineup" alt={t['lab.c_title']} className="l-coll-photo" />
-            {PRODUCTS.map((p, i) => (
-              <a
-                key={p.key}
-                className="l-pin"
-                href={`#p-${p.key}`}
-                style={{ left: `${p.x}%`, top: `${p.y}%`, transitionDelay: `${400 + i * 90}ms` }}
-                aria-label={t[`at.p_${p.key}`]}
-              >
-                {i + 1}
-              </a>
-            ))}
-          </div>
-          <div className="l-coll-title">
-            <span className="l-eyebrow">{t['lab.c_eyebrow']}</span>
-            <h2 id="l-coll-title">{t['lab.c_title']}</h2>
-            <p>{t['lab.c_body']}</p>
-          </div>
-        </div>
-        <ul className="l-wrap l-products" id="range">
-          {PRODUCTS.map((p, i) => (
-            <li key={p.key} id={`p-${p.key}`} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-              <span className="l-product-n">0{i + 1}</span>
-              <h3>{t[`at.p_${p.key}`]}</h3>
-              <p>{t[`at.p_${p.key}_d`]}</p>
-              <span className="l-badge">{p.named ? t['lab.c_named'] : t[`v.who_${p.key}`]}</span>
-              <span className="l-price">
-                <b dir="ltr">{p.price}</b> {t['v.jod']}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <div className="l-wrap l-coll-foot">
-          <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
-            {t['at.hero_cta']} <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>

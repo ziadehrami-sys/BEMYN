@@ -183,3 +183,9 @@ export function treatmentNote(treatments: string[], locale: string): { dim: Dim;
     sure: true,
   };
 }
+
+/** The treatment question's option ids for what she said, e.g. "keratin,bleach". */
+export function treatmentAnswer(treatments: string[]): string {
+  const id: Record<string, string> = { bleach: 'bleach', keratin: 'keratin', relaxer: 'relaxer', 'chemical straightening': 'straightening' };
+  return [...new Set(treatments.map((x) => id[x]).filter(Boolean))].join(',') || 'bleach';
+}

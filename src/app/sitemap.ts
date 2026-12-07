@@ -3,7 +3,7 @@ import { LOCALES, siteUrl } from '@/lib/i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const paths = ['', '/hair-id', '/science', '/faq', '/privacy'];
+  const paths = ['', '/hair-id', '/range', '/science', '/faq', '/privacy'];
   return paths.flatMap((p) =>
     LOCALES.map((l) => ({
       url: `${base}/${l}${p}`,

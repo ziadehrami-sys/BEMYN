@@ -45,6 +45,7 @@ export interface PublicQuestion {
   prompt: string;
   help: string | null;
   is_microtest: boolean;
+  multi?: boolean;
   options: { id: string; label: string }[];
 }
 
@@ -88,6 +89,7 @@ export function toPublic(qn: Question, locale: string): PublicQuestion {
     prompt: ar ? qn.prompt_ar : qn.prompt_en,
     help: (ar ? qn.help_ar : qn.help_en) ?? null,
     is_microtest: qn.is_microtest,
+    multi: qn.multi === true,
     options: qn.options.map((o) => ({ id: o.id, label: ar ? o.label_ar : o.label_en })),
   };
 }
@@ -139,6 +141,11 @@ export async function recordAnswer(s: SessionRow, questionId: string, optionId: 
   const questions = await loadQuestions();
   const qn = questions.find((x) => x.id === questionId);
   if (!qn) throw new Error('Unknown question');
+  // A multi-choice answer is "a,b"; "nothing"-style options stand alone.
+  const ids = [...new Set(optionId.split(',').filter(Boolean))];
+  if (!ids.length || (ids.length > 1 && !qn.multi) || ids.some((x) => !qn.options.some((o) => o.id === x))) throw new Error('Unknown option');
+  if (ids.length > 1 && ids.includes('nothing')) ids.splice(ids.indexOf('nothing'), 1);
+  optionId = ids.join(',');
   const evs = answerToEvidence(qn, optionId);
   const answers = [...s.answers.filter((a) => a.questionId !== questionId), { questionId, optionId, at: new Date().toISOString() }];
   const evidence = [...s.evidence.filter((e) => e.questionId !== questionId), ...evs];

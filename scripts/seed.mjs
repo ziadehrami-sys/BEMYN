@@ -22,16 +22,18 @@ await db.connect();
 const bank = JSON.parse(readFileSync(join(root, 'data/question-bank.json'), 'utf8'));
 let qCount = 0;
 for (const qn of bank) {
-  const sql = `INSERT INTO questions (id, dimension, prompt_en, prompt_ar, help_en, help_ar, effort_seconds, decisive, is_microtest, active, sort, options, requires, always, settles)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$12,$10,$11,$13,$14,$15)
+  const sql = `INSERT INTO questions (id, dimension, prompt_en, prompt_ar, help_en, help_ar, effort_seconds, decisive, is_microtest, active, sort, options, requires, always, settles, multi, after, data_only)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$12,$10,$11,$13,$14,$15,$16,$17,$18)
      ON CONFLICT (id) DO ${forceQuestions ? `UPDATE SET dimension=EXCLUDED.dimension, prompt_en=EXCLUDED.prompt_en, prompt_ar=EXCLUDED.prompt_ar,
         help_en=EXCLUDED.help_en, help_ar=EXCLUDED.help_ar, effort_seconds=EXCLUDED.effort_seconds, decisive=EXCLUDED.decisive,
         is_microtest=EXCLUDED.is_microtest, active=EXCLUDED.active, sort=EXCLUDED.sort, options=EXCLUDED.options,
-        requires=EXCLUDED.requires, always=EXCLUDED.always, settles=EXCLUDED.settles, updated_at=now()` : 'NOTHING'}`;
+        requires=EXCLUDED.requires, always=EXCLUDED.always, settles=EXCLUDED.settles, multi=EXCLUDED.multi,
+        after=EXCLUDED.after, data_only=EXCLUDED.data_only, updated_at=now()` : 'NOTHING'}`;
   const r = await db.query(sql, [
     qn.id, qn.dimension, qn.prompt_en, qn.prompt_ar, qn.help_en ?? null, qn.help_ar ?? null,
     qn.effort_seconds, qn.decisive, qn.is_microtest, qn.sort, JSON.stringify(qn.options), qn.active !== false,
     qn.requires ? JSON.stringify(qn.requires) : null, qn.always === true, qn.settles === true,
+    qn.multi === true, qn.after ?? null, qn.data_only === true,
   ]);
   qCount += r.rowCount;
 }

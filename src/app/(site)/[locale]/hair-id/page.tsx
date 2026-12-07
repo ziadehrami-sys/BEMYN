@@ -21,11 +21,14 @@ export default async function HairIdPage({ params }: { params: Promise<{ locale:
   const notes = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith('lab.c_')).map(([k, v]) => [k.slice(6), v]));
   const ar = locale === 'ar';
   const choices = (list: Choice[]) => list.map((c) => ({ id: c.id, label: ar ? c.ar : c.en }));
-  // The Advanced AI Hair Analysis is offered only when something real stands behind it:
-  // a photo model for curl pattern, transcription for voice notes, or Claude to read her words.
-  const photo = settings.ai_photo_enabled && (anthropicEnabled() || (settings.perfectcorp_enabled && perfectCorpEnabled()));
+  // The Advanced AI Hair Analysis is always offered. Her words are read by the statement rules
+  // (and Claude, when its key is set); voice uses the phone's own speech-to-text, or server
+  // transcription when set. The photo step is always shown; photos are read for curl pattern
+  // only when a photo model is configured (see docs/photo-analysis.md).
   const voice = settings.ai_voice_enabled && transcriptionEnabled();
-  const ai = photo || voice || anthropicEnabled() ? { photo, voice } : null;
+  const photoModel = settings.ai_photo_enabled && (anthropicEnabled() || (settings.perfectcorp_enabled && perfectCorpEnabled()));
+  void photoModel;
+  const ai = { photo: true, voice };
   return (
     <Journey
       locale={locale}

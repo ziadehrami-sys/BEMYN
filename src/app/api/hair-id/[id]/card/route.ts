@@ -35,7 +35,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const ar = s.locale === 'ar';
   const L = ar ? 'ar' : 'en';
   const rawName = String(s.profile?.name ?? '').slice(0, 18);
-  const [logoFig, logoMilk] = await Promise.all([dataUri('brand/logo-fig.png'), dataUri('brand/logo-milk.png')]);
+  // the bottle drawing prints LONDON itself, so it gets the plain logo; the card's own mark is the lockup
+  const [logoFig, logoMilk] = await Promise.all([dataUri('brand/logo-fig.png'), dataUri('brand/logo-milk-london.png')]);
 
   const tokens = hairId.split(' ');
   const labels = [DIM_LABELS.scalp[L], DIM_LABELS.texture[L], DIM_LABELS.porosity[L], DIM_LABELS.damage[L]];
@@ -84,7 +85,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       return `<text x="${x}" y="${1178 + row * 46}" text-anchor="${ar ? 'end' : 'start'}" font-family="${sans}" font-size="28" fill="#FEF5EE" fill-opacity="0.9">${esc(m)}</text>`;
     })
     .join('\n  ')}
-  ${logoMilk ? `<image href="${logoMilk}" x="${ar ? 860 : 100}" y="1268" width="120" height="50"/>` : `<text x="${ar ? 980 : 100}" y="1306" text-anchor="${ar ? 'end' : 'start'}" font-family="${serif}" font-size="40" fill="#FEF5EE">bemyn</text>`}
+  ${logoMilk ? `<image href="${logoMilk}" x="${ar ? 860 : 100}" y="1262" width="110" height="56"/>` : `<text x="${ar ? 980 : 100}" y="1306" text-anchor="${ar ? 'end' : 'start'}" font-family="${serif}" font-size="40" fill="#FEF5EE">bemyn</text>`}
   ${cust?.referral_code ? `<text x="${ar ? 100 : 980}" y="1302" text-anchor="${ar ? 'start' : 'end'}" font-family="${sans}" font-size="24" fill="#E6C6CB">${ar ? 'كود الإحالة' : 'Referral code'} · <tspan direction="ltr" font-weight="600" fill="#FEF5EE">${esc(cust.referral_code)}</tspan></text>` : ''}
 </svg>`;
   return new Response(svg, { headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'private, no-store' } });

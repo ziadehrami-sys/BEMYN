@@ -698,7 +698,7 @@ html[dir='rtl'] .l-hijab-product b {
   grid-column: 1 / -1;
   margin-bottom: 0;
 }
-.l-coll-title h2 {
+.l-coll-title :is(h1, h2) {
   color: #fff;
 }
 .l-coll-title p {
@@ -727,7 +727,7 @@ html[dir='rtl'] .l-hijab-product b {
   font-size: 13px;
   color: var(--a-rose);
 }
-.l-products h3 {
+.l-products :is(h2, h3) {
   color: #fff;
   font-size: clamp(26px, 2.4vw, 36px);
   margin: 10px 0 10px;
@@ -3053,4 +3053,83 @@ html[dir='rtl'] .v-hid-price b {
 .j-check {
   min-height: 44px;
   align-items: center;
+}
+
+/* ── Name screen: a big bottle that writes her name as she types ─────────── */
+.j-hello-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+.j-hello-bottle {
+  width: clamp(150px, 16vw, 210px);
+  filter: drop-shadow(0 18px 28px rgba(35, 16, 20, 0.16));
+}
+.j-hello-bottle .rb {
+  width: 100%;
+}
+/* on wide screens the sidebar already shows the bottle large */
+@media (min-width: 861px) {
+  .a-journey[data-step='hello'] .j-hello-grid {
+    grid-template-columns: 1fr;
+  }
+  .a-journey[data-step='hello'] .j-hello-bottle {
+    display: none;
+  }
+  .a-journey[data-step='hello'] .j-bottle .bottle,
+  .a-journey[data-step='hello'] .j-bottle .rb {
+    max-height: 64vh;
+  }
+}
+@media (max-width: 860px) {
+  /* side by side, so the name box and the bottle both stay above the keyboard */
+  .j-hello-grid {
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 14px;
+    align-items: end;
+  }
+  .j-hello-bottle {
+    width: 128px;
+  }
+}
+
+/* ── Live words while she speaks ─────────────────────────────────────────── */
+.j-live {
+  min-height: 3.2em;
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--a-ivory);
+  border-inline-start: 3px solid var(--a-rose);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--a-ink);
+}
+.j-live:empty::before {
+  content: '…';
+  color: rgba(35, 16, 20, 0.4);
+}
+
+/* ── Choose all that apply ───────────────────────────────────────────────── */
+.j-opt-box {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 1.5px solid currentColor;
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+}
+.j-option--multi.on .j-opt-box {
+  background: var(--a-plum);
+  border-color: var(--a-plum);
+  opacity: 1;
+}
+.j-option--multi.on .j-opt-box::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
 }

@@ -19,7 +19,7 @@ const EXPORTS: Record<string, { perm: Permission; sql: string; columns: string[]
     sql: `SELECT o.order_number, o.id, o.created_at, o.status, o.payment_provider, o.payment_status, o.type, o.interval_weeks,
                  o.next_delivery_at, o.hair_id, o.subtotal, o.discount, o.delivery_fee, o.total, o.currency, o.referral_code,
                  o.shipping->>'name' AS name, o.shipping->>'phone' AS phone, o.shipping->>'city' AS city,
-                 o.shipping->>'area' AS area, o.shipping->>'address' AS address, o.shipping->>'notes' AS notes,
+                 o.shipping->>'area' AS area, o.shipping->>'address' AS address, o.shipping->>'email' AS email, o.shipping->>'notes' AS notes,
                  (SELECT string_agg(i->>'sku', ' + ') FROM jsonb_array_elements(o.items) i) AS skus
             FROM orders o ORDER BY o.created_at DESC`,
     columns: ['order_number', 'id', 'created_at', 'status', 'payment_provider', 'payment_status', 'type', 'interval_weeks', 'next_delivery_at', 'hair_id', 'skus', 'subtotal', 'discount', 'delivery_fee', 'total', 'currency', 'referral_code', 'name', 'phone', 'city', 'area', 'address', 'notes'],
