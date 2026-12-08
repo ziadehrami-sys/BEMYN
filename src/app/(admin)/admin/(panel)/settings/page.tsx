@@ -13,7 +13,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const sp = await searchParams;
   const settings = await getSettings();
   const status: [string, boolean, string][] = [
-    ['Vision + language AI (Anthropic)', anthropicEnabled(), 'ANTHROPIC_API_KEY'],
+    ['Vision + language AI (Anthropic)', anthropicEnabled(), 'ANTHROPIC_API_KEY or Replit AI integration'],
     ['Speech-to-text (OpenAI)', transcriptionEnabled(), 'OPENAI_API_KEY'],
     ['Hair-type model (Perfect Corp)', perfectCorpEnabled(), 'PERFECTCORP_API_KEY'],
     [`SMS codes (Twilio) — mode: ${otpMode()}`, otpMode() === 'sms', 'TWILIO_*'],

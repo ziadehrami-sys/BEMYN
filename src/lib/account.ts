@@ -1,4 +1,5 @@
 import 'server-only';
+import { appSecret } from './secret';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { q } from './db';
@@ -10,7 +11,7 @@ export const ACCOUNT_COOKIE = 'bm_cust';
 const DAYS = 90;
 
 function secret(): string {
-  return process.env.APP_SECRET || 'bemyn-dev-secret';
+  return appSecret();
 }
 function sign(payload: string): string {
   return createHmac('sha256', secret()).update(payload).digest('base64url');

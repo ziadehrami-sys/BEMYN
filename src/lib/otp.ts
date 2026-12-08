@@ -1,6 +1,7 @@
 import 'server-only';
 import { createHash, randomInt } from 'node:crypto';
 import { one, q } from './db';
+import { appSecret } from './secret';
 
 /**
  * sms  — Twilio configured, real codes by SMS.
@@ -30,7 +31,7 @@ export function normalizePhone(input: string): string | null {
 }
 
 function hash(code: string, phone: string) {
-  return createHash('sha256').update(`${phone}:${code}:${process.env.APP_SECRET ?? ''}`).digest('hex');
+  return createHash('sha256').update(`${phone}:${code}:${appSecret()}`).digest('hex');
 }
 
 export async function sendOtp(phone: string, sessionId: string | null, locale: string): Promise<{ demoCode?: string }> {
