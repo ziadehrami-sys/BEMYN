@@ -8,7 +8,7 @@
 **Product category:** Personalised haircare (shelf she searches on: shampoo, conditioner, "shampoo for oily scalp", "shampoo for curly hair", "شامبو للشعر الكيرلي").
 **Product type:** Direct-to-consumer e-commerce, Jordan first (MENA next). Cash on delivery, free delivery.
 **Business model:** Per-order purchase; subscription option exists in checkout.
-**Prices (JOD):** shampoo 23, conditioner 23, hair mask 26, leave-in 17, hijabi leave-in 17, growth serum 29. Routine offers: 4-product routine (shampoo, conditioner, mask, leave-in) 70; 5-product routine with the hijabi leave-in 80.
+**Prices (JOD):** shampoo 23, conditioner 23, hair mask 26, leave-in 17, Hijab Scalp Care 17, growth serum 29. Routine offers: 4-product routine (shampoo, conditioner, mask, leave-in) 70; 5-product routine with the hijabi leave-in 80.
 
 ## Target Audience
 **Who:** Women in Jordan and the region, 22 to 55, Arabic and English speaking, many wearing hijab.
@@ -44,6 +44,7 @@
 - Hijab is part of the formula, not an afterthought.
 - Her name on the bottle: the formula belongs to no one else.
 - Formulated in the UK, made in Jordan under licence from Amka UK.
+- Built by pharmacists (founder-approved wording; do not name a city or a person).
 **How we do it differently:** We read her scalp, hijab, texture, strand thickness, porosity and damage together, so fixing one thing never costs another.
 **Why customers choose us:** Certainty instead of guessing; it feels made for her because it is.
 
@@ -85,6 +86,7 @@
 **Personality:** Honest, attentive, precise, quietly confident, respectful of privacy.
 
 ## Proof Points
+**Routine length:** on average about 2 months (founder: 1.5 to 2; we count 2 for cost per day).
 **Metrics:** 324 possible Hair Identities; 71 ingredient molecules in the formulation library not found on Jordanian shelves; formulated in the UK, made in Jordan under licence from Amka UK.
 **Customers / testimonials:** None yet. Do not invent any. Collect from first orders.
 **Value themes:**

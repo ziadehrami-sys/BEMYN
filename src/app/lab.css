@@ -3271,3 +3271,58 @@ html[dir='rtl'] .v-hid-price b {
   justify-content: center;
   padding-block: 32px 80px;
 }
+/* The reveal: her Hair ID before she is asked for her number */
+.j-reveal {
+  margin: 18px 0 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--a-rose);
+  background: rgba(230, 198, 203, 0.16);
+}
+.j-reveal-code {
+  margin: 0;
+  font-family: var(--a-head);
+  font-size: clamp(30px, 6vw, 44px);
+  letter-spacing: 0.04em;
+  color: var(--a-plum);
+}
+.j-reveal-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.j-reveal-list li {
+  padding: 4px 10px;
+  border: 1px solid rgba(80, 30, 40, 0.22);
+  background: #fff;
+}
+.l-quick-link {
+  display: inline-block;
+  margin-inline-start: 18px;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.l-quick-link:hover {
+  opacity: 0.8;
+}
+@media (max-width: 600px) {
+  .l-quick-link {
+    display: block;
+    margin: 10px 0 0;
+  }
+}
+.l-close-note {
+  margin: 12px 0 0;
+  font-size: 15px;
+  opacity: 0.85;
+}

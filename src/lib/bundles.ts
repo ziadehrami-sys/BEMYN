@@ -76,3 +76,6 @@ export function priceBasket(lines: PriceLine[]): Priced {
   const upsell = n === 3 ? { total: round(ROUTINE_PRICES.routine4 + (extraTotal - counted.reduce((t, s) => t + (unit.get(s)?.price ?? 0), 0))) } : null;
   return { bundle, gift, extras, total, regular, saving: round(regular - total), upsell };
 }
+
+/** On average a routine lasts 1.5 to 2 months; the founder asked us to count 2 months. */
+export const ROUTINE_DAYS = 60;

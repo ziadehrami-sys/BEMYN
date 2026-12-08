@@ -2841,3 +2841,22 @@ html[dir='rtl'] .r-story-text .r-story-open {
   background: var(--a-ivory);
   border-inline-start: 3px solid var(--a-rose);
 }
+.c-plan-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--a-plum);
+  color: #fff;
+}
+.c-per-day {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+.r-conf small {
+  opacity: 0.6;
+  margin-inline-start: 4px;
+}

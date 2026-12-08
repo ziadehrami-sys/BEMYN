@@ -230,3 +230,12 @@ These would change the contract, so they are flagged instead of made:
 | `damage_breakage` | `no` | No | damage: 0=0.6, 1=0.35, 2=0.15 |
 | `damage_breakage` | `some` | Some | damage: 0=0.3, 1=0.45, 2=0.35 |
 | `damage_breakage` | `lots` | A lot | damage: 0=0.1, 1=0.2, 2=0.5 |
+
+## 2026-12-08 (afternoon): psychology review, approved by the founder
+
+- `damage_after_treatment`: kinder wording ("That's a lot of care for your hair…"); answers "Yes, that's my hair" / "A little" / "No, it's smooth and shiny". Same ids and rules: `all` still sets porosity 2 and severe damage.
+- `thickness_self`: adds "Not sure" (`unsure`, flat likelihoods).
+- `damage_breakage` is retired; `shed_pattern` now asks "On your brush or after washing, you mostly see…" (Full-length hairs / Short pieces that broke off / Both / Very little). Ids unchanged, so the Growth Serum rule still reads `full` and `mix`.
+- After an answer that describes a problem, the fitting replies with a thank-you (`journey.reactions_hard`), never "Lovely" or "Perfect".
+- Her Hair ID and its six readings are shown before she is asked for her mobile number.
+- Migration: `018_psychology_review.sql`.

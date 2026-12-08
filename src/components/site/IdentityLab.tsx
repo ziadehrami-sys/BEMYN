@@ -63,9 +63,16 @@ export default function IdentityLab({ locale, t, asPage = false }: { locale: str
           ))}
         </div>
         <div className="l-lab-foot">
-          {/* Quick order: she sets her own readings. Any "Not sure" sends her to the fitting instead. */}
-          <button type="button" className="l-btn l-btn--light" data-quick data-href={`/${locale}/hair-id`}>
-            {t['lab.quick_cta']} <span aria-hidden="true">↗</span>
+          {/* On the homepage the fitting stays the one main button and Quick order is the quieter
+              second path; on the Quick order page it is the main action. Any "Not sure" sends her
+              to the fitting instead. */}
+          {!asPage && (
+            <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
+              {t['at.hero_cta']} <span aria-hidden="true">↗</span>
+            </Link>
+          )}
+          <button type="button" className={asPage ? 'l-btn l-btn--light' : 'l-quick-link'} data-quick data-href={`/${locale}/hair-id`}>
+            {asPage ? t['lab.quick_cta'] : t['lab.quick_link']} <span aria-hidden="true">↗</span>
           </button>
           <p className="l-quick-note" data-quick-note>
             {t['lab.quick_note']}{' '}

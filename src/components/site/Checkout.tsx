@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { priceBasket } from '@/lib/bundles';
+import { priceBasket, ROUTINE_DAYS } from '@/lib/bundles';
 import { productArtHtml, realBottleHtml } from '@/lib/real-bottle';
 
 interface Props {
@@ -123,6 +123,7 @@ export default function Checkout(p: Props) {
             <b>
               {t['checkout.subscription']} · −{p.subDiscountPct}%
             </b>
+            <span className="c-plan-tag">{t['checkout.recommended']}</span>
             <small>
               {t['checkout.every']} {p.intervalWeeks} {t['checkout.weeks']}
             </small>
@@ -172,6 +173,7 @@ export default function Checkout(p: Props) {
             <dd dir="ltr">{fmt(totals.total)}</dd>
           </div>
         </dl>
+        {totals.total > 0 && <p className="c-per-day">{(t['result.per_day'] ?? '').replace('{n}', (totals.total / ROUTINE_DAYS).toFixed(2))}</p>}
         <p className="c-origin">{t['at.origin']}</p>
       </aside>
 

@@ -9,6 +9,14 @@ import { realBottleHtml, setRealBottle } from '@/lib/real-bottle';
 
 export type Dim = 'scalp' | 'hijab' | 'texture' | 'thickness' | 'porosity' | 'damage';
 const DIMS: Dim[] = ['scalp', 'hijab', 'texture', 'thickness', 'porosity', 'damage'];
+/** Answers that describe a problem: these get a thank-you, never "Lovely" or "Perfect". */
+const HARD = new Set([
+  'scalp_day_after:tight', 'scalp_flakes:oily', 'scalp_flakes:dry',
+  'damage_ends:some', 'damage_ends:thin', 'damage_breakage:some', 'damage_breakage:lots',
+  'shed_pattern:short', 'shed_pattern:mix', 'damage_after_treatment:all', 'damage_after_treatment:some',
+  'damage_heat:most', 'damage_heat:daily', 'porosity_drying:fast',
+  'damage_chemical:bleach', 'damage_chemical:relaxer', 'damage_chemical:straightening', 'damage_chemical:keratin',
+]);
 const CLASSES: Record<Dim, number> = { scalp: 3, hijab: 2, texture: 3, thickness: 3, porosity: 2, damage: 3 };
 const STAGE_OF: Record<Dim, 'root' | 'strand' | 'story'> = {
   scalp: 'root',
@@ -545,8 +553,15 @@ ${o.ages?.length ? `<p class="j-label">${esc(t['journey.age_label'] ?? '')}</p>$
 <p class="j-label">${esc(t['journey.goals_label'])}</p>${chips(o.goals, S.goals, 'goal')}
 <p class="j-label">${esc(t['journey.hormones_label'])}</p>${chips(o.hormones, S.hormones, 'hormone')}<p class="j-mute j-small">${esc(t['journey.hormones_note'])}</p>
 <div class="j-actions"><button class="a-btn" data-act="profile" ${S.name.trim() && !S.busy ? '' : 'disabled'}>${esc(t['journey.continue'])} <span aria-hidden="true">↗</span></button></div>`;
-      case 'verify':
-        return `<span class="a-eyebrow">${esc(t['journey.ready_fill'])}</span><h2 tabindex="-1">${esc(t['journey.verify_title'])}</h2><p class="j-lede">${esc(t['journey.verify_body'])}</p>${err}
+      case 'verify': {
+        // The reward comes first: her Hair ID and what it reads, then the number to save it.
+        const best = S.progress?.best;
+        const reads = best
+          ? DIMS.map((d) => o.classLabels?.[`${d}:${best[d]}`]).filter(Boolean).map((x) => `<li>${esc(x as string)}</li>`).join('')
+          : '';
+        return `<span class="a-eyebrow">${esc(t['journey.ready_fill'])}</span><h2 tabindex="-1">${esc(t['journey.verify_title'].replace('{name}', S.name.trim()))}</h2>
+<div class="j-reveal"><p class="j-reveal-code" dir="ltr">${esc(code())}</p>${reads ? `<ul class="j-reveal-list">${reads}</ul>` : ''}</div>
+<p class="j-lede">${esc(t['journey.verify_body'])}</p>${err}
 <label class="j-field"><span>${esc(t['journey.phone_label'])}</span><input type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07X XXX XXXX" data-field="phone" value="${esc(S.phone)}" ${S.sent ? 'disabled' : ''}></label>
 <label class="j-check"><input type="checkbox" data-consent="m" ${S.marketing ? 'checked' : ''}><span class="j-small">${esc(t['journey.marketing_consent'])}</span></label>
 ${
@@ -556,6 +571,7 @@ ${
 <label class="j-field"><span>${esc(t['journey.code_label'])}</span><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" data-field="code" value="${esc(S.code)}"></label>
 <div class="j-actions"><button class="a-btn" data-act="verify" ${S.busy ? 'disabled' : ''}>${esc(t['journey.verify'])} <span aria-hidden="true">↗</span></button></div>`
 }`;
+      }
     }
     return '';
   }
@@ -877,7 +893,8 @@ ${
       });
     const nextQ = S.progress.question;
     const after = nextQ ? STAGE_OF[nextQ.dimension] : before;
-    const pool = (t['journey.reactions'] ?? '').split('|').filter(Boolean);
+    const hard = oid.split(',').some((x) => HARD.has(`${qid}:${x}`));
+    const pool = ((hard ? t['journey.reactions_hard'] : null) ?? t['journey.reactions'] ?? '').split('|').filter(Boolean);
     S.reaction =
       after !== before && after === 'strand'
         ? t['journey.to_strand'] ?? ''

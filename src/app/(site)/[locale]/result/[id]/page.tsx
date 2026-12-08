@@ -5,13 +5,13 @@ import { productArtHtml, realBottleHtml } from '@/lib/real-bottle';
 import { getContent } from '@/lib/content';
 import { one, q } from '@/lib/db';
 import { effectiveHairId, ownedSession, REFINE_BELOW } from '@/lib/diagnosis';
+import { ROUTINE_DAYS } from '@/lib/bundles';
 import { parseHairId } from '@/lib/engine/engine';
 import { CLASS_LABELS, DIM_CLASSES, DIM_LABELS, DIMS, Dim, Evidence } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
 import { priceBasket } from '@/lib/bundles';
 import { identityStory } from '@/lib/identity-story';
 import { recommendRoutine } from '@/lib/routine';
-import { getSettings } from '@/lib/settings';
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -73,13 +73,12 @@ export default async function ResultPage({
   const ar = locale === 'ar';
   const L = ar ? 'ar' : 'en';
 
-  const [products, customer, settings] = await Promise.all([
+  const [products, customer] = await Promise.all([
     q<{ sku: string; kind: string; name_en: string; name_ar: string; description_en: string | null; description_ar: string | null; price_jod: string; image_url: string | null }>(
       `SELECT sku, kind, name_en, name_ar, description_en, description_ar, price_jod, image_url FROM products WHERE sku = ANY($1::text[]) AND active ORDER BY array_position(ARRAY['shampoo','conditioner','mask','leave_in','other','serum'], kind)`,
       [s.recommended_skus],
     ),
     one<{ referral_code: string | null }>('SELECT referral_code FROM customers WHERE id = $1', [s.customer_id]),
-    getSettings(),
   ]);
   // Why each product is in her routine, and the routine offer she gets (same rules as the cart).
   const goals = Array.isArray(s.profile?.goals) ? (s.profile.goals as string[]) : [];
@@ -205,7 +204,6 @@ export default async function ResultPage({
                           <span className="r-dim-label">{DIM_LABELS[d][L]}</span>
                           <strong>
                             {CLASS_LABELS[d][parts[d]][L]}
-                            {typeof conf === 'number' && conf < settings.confidence_threshold && <small className="r-likely">{t['result.likely']}</small>}
                           </strong>
                         </div>
                       </header>
@@ -215,7 +213,9 @@ export default async function ResultPage({
                             <b style={{ transform: `scaleX(${Math.min(1, conf).toFixed(3)})` }} />
                           </i>
                           <span>
-                            {Math.round(conf * 100)}% {t['result.confidence']}
+                            {/* words first: "74% confidence" reads as "26% wrong about me" */}
+                            {t[conf >= 0.95 ? 'result.conf_certain' : conf >= REFINE_BELOW ? 'result.conf_very' : 'result.conf_likely']}{' '}
+                            <small dir="ltr">{Math.round(conf * 100)}%</small>
                           </span>
                         </div>
                       )}
@@ -323,6 +323,9 @@ export default async function ResultPage({
                 <span className="r-save">
                   {(t['result.saving'] ?? '').replace('{n}', basket.saving.toFixed(0))}
                 </span>
+              )}
+              {basket.total > 0 && (
+                <span className="r-mute r-small">{(t['result.per_day'] ?? '').replace('{n}', (basket.total / ROUTINE_DAYS).toFixed(2))}</span>
               )}
               <span className="r-mute r-small">{t['result.free_delivery']}</span>
             </div>

@@ -538,6 +538,18 @@
             "3": 0.55
           }
         }
+      },
+      {
+        "id": "unsure",
+        "label_en": "Not sure",
+        "label_ar": "مش متأكدة",
+        "likelihoods": {
+          "thickness": {
+            "1": 0.05,
+            "2": 0.05,
+            "3": 0.05
+          }
+        }
       }
     ],
     "help_en": "One hair, not how much hair you have. Picture a sewing thread: thinner is fine, about the same is medium, thicker is thick.",
@@ -1159,7 +1171,8 @@
           }
         }
       }
-    ]
+    ],
+    "active": false
   },
   {
     "effort_seconds": 5,
@@ -1181,13 +1194,13 @@
         "straightening"
       ]
     },
-    "prompt_en": "Mm, OK. Hair that's been through that often gets dry and frizzy, and loses its shine. Sound familiar?",
-    "prompt_ar": "آه تمام. الشعر اللي مرّ بهيك إشي غالباً بصير ناشف ومنفوش وبيخسر لمعته. بتحسّي هيك؟",
+    "prompt_en": "That's a lot of care for your hair. Treatments like these often leave it drier, frizzier or less shiny. Does that sound like yours?",
+    "prompt_ar": "هاد اهتمام كبير بشعرك. علاجات زي هيك غالباً بتخلّيه أنشف، منفوش أكثر، أو أقل لمعة. هاد بيشبه شعرك؟",
     "options": [
       {
         "id": "all",
-        "label_en": "Yeah, I agree",
-        "label_ar": "آه، صح",
+        "label_en": "Yes, that's my hair",
+        "label_ar": "آه، هاد شعري",
         "likelihoods": {
           "damage": {
             "0": 0.001,
@@ -1201,8 +1214,8 @@
       },
       {
         "id": "some",
-        "label_en": "Yes, I have some of these",
-        "label_ar": "آه، عندي شوي من هدول",
+        "label_en": "A little",
+        "label_ar": "شوي",
         "likelihoods": {
           "damage": {
             "0": 0.001,
@@ -1213,8 +1226,8 @@
       },
       {
         "id": "none",
-        "label_en": "No, my hair is shiny with no frizz",
-        "label_ar": "لا، شعري لامع وما فيه نفشة",
+        "label_en": "No, it's smooth and shiny",
+        "label_ar": "لا، ناعم ولامع",
         "likelihoods": {
           "damage": {
             "0": 0.001,
@@ -1288,13 +1301,13 @@
     "dimension": "damage",
     "sort": 950,
     "requires": null,
-    "prompt_en": "When you wash or brush your hair, do you see full-length hairs or half hairs?",
-    "prompt_ar": "لما تغسلي أو تمشطي شعرك، بتشوفي شعرات كاملة الطول ولا أنصاص شعرات؟",
+    "prompt_en": "On your brush or after washing, you mostly see…",
+    "prompt_ar": "على الفرشاة أو بعد الغسيل، غالباً بتشوفي…",
     "options": [
       {
         "id": "full",
-        "label_en": "Mostly full-length hairs",
-        "label_ar": "غالباً شعرات كاملة الطول",
+        "label_en": "Full-length hairs",
+        "label_ar": "شعرات بطولها الكامل",
         "likelihoods": {
           "damage": {
             "0": 0.45,
@@ -1305,8 +1318,8 @@
       },
       {
         "id": "short",
-        "label_en": "Mostly half hairs that snapped",
-        "label_ar": "غالباً أنصاص شعرات مقصوفة",
+        "label_en": "Short pieces that broke off",
+        "label_ar": "قطع قصيرة انقصفت",
         "likelihoods": {
           "damage": {
             "0": 0.1,
@@ -1329,8 +1342,8 @@
       },
       {
         "id": "few",
-        "label_en": "Very few, nothing unusual",
-        "label_ar": "قليل كثير، ما في إشي غريب",
+        "label_en": "Very little, nothing unusual",
+        "label_ar": "إشي قليل، ما في إشي غريب",
         "likelihoods": {
           "damage": {
             "0": 0.5,

@@ -161,15 +161,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </ol>
           </div>
         </div>
-        <div className="l-wrap v-turn">
-          <p className="v-stat" data-reveal>
-            <b dir="ltr">{t['v.stat_n']}</b>
-            <span>
-              {t['v.stat']}
-              <small>{t['v.stat_src']}</small>
-            </span>
-          </p>
-        </div>
         <div className="l-wrap l-belief">
           <p className="l-belief-title" data-reveal>
             <span>{t['v.pt_title1']}</span> <em>{t['v.pt_title2']}</em>
@@ -380,6 +371,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <b>{t['v.t_origin_t']}</b>
               <span>{t['v.t_origin_b']}</span>
             </li>
+            <li data-reveal style={{ transitionDelay: '60ms' }}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 14h9" /></svg>
+              <b>{t['v.t_pharm_t']}</b>
+              <span>{t['v.t_pharm_b']}</span>
+            </li>
             {[3, 1, 2, 4].map((n, i) => (
               <li key={n} data-reveal style={{ transitionDelay: `${(i + 1) * 80}ms` }}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -402,6 +398,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Link className="l-btn l-btn--light" href={`/${locale}/hair-id`}>
             {t['at.hero_cta']} <span aria-hidden="true">↗</span>
           </Link>
+          <p className="l-close-note">{t['lab.cl_note']}</p>
           <p>{t['at.origin']}</p>
         </div>
       </section>

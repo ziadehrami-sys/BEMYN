@@ -296,12 +296,12 @@
     "ar": "بيشوفها فريق التركيب بس."
   },
   "journey.verify_title": {
-    "en": "Your Hair ID is ready",
-    "ar": "هويّة شعرك جاهزة"
+    "en": "Here's your Hair ID, {name}",
+    "ar": "هاي هويّة شعرك يا {name}"
   },
   "journey.verify_body": {
-    "en": "Enter your mobile number to see it. We will send a code to confirm it is you.",
-    "ar": "دخّلي رقم موبايلك عشان تشوفيها. رح نبعتلك كود للتأكيد."
+    "en": "Save it and see your full formula and routine. Enter your mobile and we'll send a code to confirm it's you.",
+    "ar": "احفظيها وشوفي تركيبتك وروتينك كاملين. دخّلي رقم موبايلك ورح نبعتلك كود للتأكيد."
   },
   "journey.phone_label": {
     "en": "Mobile number",
@@ -316,8 +316,8 @@
     "ar": "الكود (٦ أرقام)"
   },
   "journey.verify": {
-    "en": "Show my Hair ID",
-    "ar": "ورجيني هويّة شعري"
+    "en": "Save and see my formula",
+    "ar": "احفظي وورجيني تركيبتي"
   },
   "journey.marketing_consent": {
     "en": "Send me hair tips and offers on WhatsApp or SMS.",
@@ -624,8 +624,8 @@
     "ar": "خصوصيتك أولاً"
   },
   "home.promise_4_body": {
-    "en": "Photos are deleted after 90 days unless you allow otherwise. Every view is logged.",
-    "ar": "الصور بتنحذف بعد ٩٠ يوم إلا إذا سمحتِ غير هيك، وكل مشاهدة بتنسجّل."
+    "en": "Only our formulation team sees your photos, and they're deleted after 90 days unless you allow otherwise.",
+    "ar": "بس فريق التركيب عنا بيشوف صورك، وبتنمسح بعد ٩٠ يوم إلا إذا سمحتِ غير هيك."
   },
   "home.quote": {
     "en": "You do not have bad hair. You have been given the wrong product your entire life.",
@@ -1548,12 +1548,12 @@
     "ar": "مبني على أجوبتك."
   },
   "lab.mt1_t": {
-    "en": "Chat.",
-    "ar": "دردشي."
+    "en": "Answer.",
+    "ar": "جاوبي."
   },
   "lab.mt1_b": {
-    "en": "A short, friendly conversation about your hair. No wrong answers.",
-    "ar": "دردشة قصيرة وخفيفة عن شعرك. ما في جواب غلط."
+    "en": "One tap per question. No wrong answers.",
+    "ar": "كبسة وحدة لكل سؤال. ما في جواب غلط."
   },
   "lab.mt2_t": {
     "en": "Show or tell.",
@@ -1612,20 +1612,20 @@
     "ar": "كيف بتحبي نعرف هوية شعرك يا {name}؟"
   },
   "journey.choice_quiz": {
-    "en": "Quick Hair Quiz",
-    "ar": "اختبار الشعر السريع"
+    "en": "Tap through",
+    "ar": "جاوبي بكبسة"
   },
   "journey.choice_quiz_note": {
-    "en": "Answer a few simple questions.",
-    "ar": "جاوبي على كم سؤال بسيط."
+    "en": "One tap per question.",
+    "ar": "كبسة وحدة لكل سؤال."
   },
   "journey.choice_ai": {
-    "en": "Advanced AI Hair Analysis",
-    "ar": "تحليل الشعر المتقدّم بالذكاء الاصطناعي"
+    "en": "Talk and show",
+    "ar": "احكي وورجينا"
   },
   "journey.choice_ai_note": {
-    "en": "Use your voice and photos.",
-    "ar": "بصوتك وصورك."
+    "en": "Your voice and a few photos.",
+    "ar": "بصوتك وكم صورة."
   },
   "journey.ai_consent": {
     "en": "I agree that bemyn can analyse my photos and my voice note or typed words to create my Hair Identity. They stay private.",
@@ -1636,8 +1636,8 @@
     "ar": "ابدأي بالصور"
   },
   "journey.reactions": {
-    "en": "Got it.|Good to know.|That helps a lot.|Noted.|Lovely.|Makes sense.|Thanks, {name}.|Perfect, {name}.",
-    "ar": "تمام.|حلو نعرف هالإشي.|هاد بيساعدنا كثير.|ماشي.|حلو.|منطقي.|شكراً يا {name}.|ممتاز يا {name}."
+    "en": "Got it.|Good to know.|That helps a lot.|Noted.|Makes sense.|Thanks, {name}.",
+    "ar": "تمام.|حلو نعرف هالإشي.|هاد بيساعدنا كثير.|ماشي.|منطقي.|شكراً يا {name}."
   },
   "journey.to_strand": {
     "en": "Your roots are clear. Now, your strands.",
@@ -1768,12 +1768,12 @@
     "ar": "كل وحدة غير"
   },
   "v.g_title": {
-    "en": "Not a type. Not a category. An identity.",
-    "ar": "مش نوع. مش فئة. هويّة."
+    "en": "Curly and dry. Fine and frizzy. Oily under hijab, thirsty at the ends.",
+    "ar": "كيرلي وناشف. رفيع وبينفش. دهني تحت الحجاب وعطشان بالأطراف."
   },
   "v.g_body": {
-    "en": "Curly hair that is also dry. Fine hair that also frizzes. A scalp that gets oily under a hijab while the ends stay thirsty. No shelf product is built for the whole picture. Yours will be.",
-    "ar": "شعر كيرلي وكمان ناشف. شعرة رفيعة وكمان بتنفش. فروة بتدهّن تحت الحجاب والأطراف عطشانة. ولا منتج على الرف معمول للصورة كاملة. منتجك رح يكون."
+    "en": "No shelf product is built for the whole picture. Yours will be, because it starts from your answers.",
+    "ar": "ولا منتج على الرف معمول للصورة كاملة. منتجك رح يكون، لأنه بيبدأ من إجاباتك."
   },
   "v.g_code": {
     "en": "Hair ID",
@@ -1832,8 +1832,8 @@
     "ar": "حوالي ٤ دقايق"
   },
   "journey.choice_quiz_more": {
-    "en": "One tap per question. No camera or microphone needed.",
-    "ar": "كبسة وحدة لكل سؤال. ما بدك كاميرا ولا مايك."
+    "en": "No camera or microphone needed. Just as exact.",
+    "ar": "ما بدك كاميرا ولا مايك. ونفس الدقة."
   },
   "journey.choice_quiz_time": {
     "en": "About 3 minutes",
@@ -1860,8 +1860,8 @@
     "ar": "بس الأسئلة اللي لسا محتاجينها، وبعدها هوية شعرك"
   },
   "journey.consent_quiz": {
-    "en": "I'd rather take the Quick Hair Quiz",
-    "ar": "بفضّل اختبار الشعر السريع"
+    "en": "I'd rather tap through",
+    "ar": "بفضّل أجاوب بكبسة"
   },
   "journey.skip_photos": {
     "en": "Skip photos",
@@ -2028,8 +2028,8 @@
     "ar": "B W1 P2 D1"
   },
   "v.hid_rows": {
-    "en": "B|Balanced scalp, not oily and not dry. No hijab, so no second digit.\nW1|Wavy hair with fine strands.\nP2|Drinks water fast: medium to high porosity.\nD1|Some wear at the ends.",
-    "ar": "B|فروة متوازنة، لا دهنية ولا ناشفة. ما بتلبس حجاب، فما في رقم ثاني.\nW1|شعر مموّج وشعرته رفيعة.\nP2|بيشرب المي بسرعة: مسامية متوسطة لعالية.\nD1|تعب خفيف بالأطراف."
+    "en": "B|Balanced scalp, not oily and not dry. No hijab, so no second digit.\nW1|Wavy hair with fine strands.\nP2|Drinks water fast, then dries rough.\nD1|Some wear at the ends.",
+    "ar": "B|فروة متوازنة، لا دهنية ولا ناشفة. ما بتلبس حجاب، فما في رقم ثاني.\nW1|شعر مموّج وشعرته رفيعة.\nP2|بيشرب المي بسرعة وبينشف خشن.\nD1|تعب خفيف بالأطراف."
   },
   "v.hid_routine_t": {
     "en": "Her routine",
@@ -2250,5 +2250,45 @@
   "lab.quick_fitting": {
     "en": "Take the 3-minute fitting instead.",
     "ar": "اعملي الاختبار، ٣ دقايق بس."
+  },
+  "journey.reactions_hard": {
+    "en": "Thanks for telling us.|That helps us get it right.|Good to know. Your formula will account for it.|Noted. We'll build around that.",
+    "ar": "شكراً إنك حكيتيلنا.|هاد بيساعدنا نزبطها صح.|منيح إنّا عرفنا. تركيبتك رح تاخده بعين الاعتبار.|تمام. رح نبني تركيبتك على هالأساس."
+  },
+  "result.conf_certain": {
+    "en": "Certain",
+    "ar": "أكيد"
+  },
+  "result.conf_very": {
+    "en": "Very likely",
+    "ar": "على الأغلب"
+  },
+  "result.conf_likely": {
+    "en": "Likely",
+    "ar": "محتمل"
+  },
+  "result.per_day": {
+    "en": "On average a routine lasts about 2 months: about {n} JOD a day.",
+    "ar": "بالمعدّل الروتين بيكفي حوالي شهرين: يعني تقريباً {n} دينار باليوم."
+  },
+  "checkout.recommended": {
+    "en": "Recommended",
+    "ar": "ننصح فيه"
+  },
+  "v.t_pharm_t": {
+    "en": "Built by pharmacists",
+    "ar": "صمّمه صيادلة"
+  },
+  "v.t_pharm_b": {
+    "en": "We're new, so every formula is checked by our team before it's made.",
+    "ar": "إحنا جداد، عشان هيك كل تركيبة بيراجعها فريقنا قبل ما تنعمل."
+  },
+  "lab.cl_note": {
+    "en": "Pay when it arrives.",
+    "ar": "بتدفعي لما يوصلك."
+  },
+  "lab.quick_link": {
+    "en": "Already know your hair? Set it yourself",
+    "ar": "بتعرفي شعرك منيح؟ اختاري بنفسك"
   }
 }

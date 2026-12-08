@@ -34,7 +34,7 @@ export default async function CheckoutPage({
   ]);
   const ar = locale === 'ar';
   const providers = enabledProviders(settings.payment_providers).map((p) => ({ id: p.id, label: ar ? p.label_ar : p.label_en }));
-  const tt = Object.fromEntries(Object.entries(t).filter(([k]) => k.startsWith('checkout.') || k.startsWith('offer.') || k === 'result.for' || k === 'at.origin'));
+  const tt = Object.fromEntries(Object.entries(t).filter(([k]) => k.startsWith('checkout.') || k.startsWith('offer.') || k === 'result.for' || k === 'result.per_day' || k === 'at.origin'));
   const phoneLocal = customer?.phone?.startsWith('+962') ? '0' + customer.phone.slice(4) : customer?.phone ?? '';
   const bottleName = String(s.profile?.name ?? '');
 
