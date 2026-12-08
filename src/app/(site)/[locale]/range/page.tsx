@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const PRODUCTS: { key: string; named: boolean; x: number; y: number }[] = [
   { key: 'shampoo', named: true, x: 20.5, y: 27 },
   { key: 'conditioner', named: true, x: 37, y: 27 },
-  { key: 'mask', named: false, x: 56, y: 64 },
-  { key: 'leavein', named: false, x: 60.7, y: 22 },
+  { key: 'mask', named: true, x: 56, y: 64 },
+  { key: 'leavein', named: true, x: 60.7, y: 22 },
   { key: 'hijabi', named: false, x: 73.3, y: 22 },
   { key: 'tonic', named: false, x: 85.7, y: 30 },
 ];

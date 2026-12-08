@@ -11,7 +11,7 @@ import {
   nextQuestion,
   STAGES,
 } from './engine/engine';
-import { AnswerRecord, DIMS, Dim, EngineState, Evidence, Question } from './engine/types';
+import { AnswerRecord, DIM_CLASSES, DIMS, Dim, EngineState, Evidence, Question } from './engine/types';
 import { routineSkus } from './mapping';
 
 export const SESSION_COOKIE = 'bm_sid';
@@ -21,7 +21,7 @@ export interface SessionRow {
   customer_id: string | null;
   locale: string;
   status: string;
-  path: 'ai' | 'quiz';
+  path: 'ai' | 'quiz' | 'quick';
   consent_analysis: boolean;
   consent_training: boolean;
   evidence: Evidence[];
@@ -33,6 +33,8 @@ export interface SessionRow {
   transcript: string | null;
   voice_summary: unknown;
   profile: Record<string, unknown>;
+  /** "Make it even more exact": the readings being refined after the result. */
+  refine?: { dims: Dim[]; start: number; max: number; prev: string } | null;
   recommended_skus: string[];
   confidence: Record<Dim, number> | null;
   conflicts: Dim[];
@@ -104,11 +106,56 @@ export interface Progress {
   best: Record<Dim, string>;
 }
 
+/** Quick order: the readings she set herself, counted as plain statements (settled). */
+export function chosenReadings(r: Record<Dim, string>): Evidence[] {
+  const now = new Date().toISOString();
+  return DIMS.map((d) => ({
+    id: `quick:${d}`,
+    dim: d,
+    source: 'statement' as const,
+    likelihood: Object.fromEntries(DIM_CLASSES[d].map((c) => [c, c === r[d] ? 1 : 1e-6])),
+    reliability: 1,
+    confirmed: true,
+    note_en: 'You chose this yourself (Quick order)',
+    note_ar: 'اخترتِه بنفسك (طلب سريع)',
+    createdAt: now,
+  }));
+}
+
+/** Readings below this get a "Make it even more exact" button on the result page. */
+export const REFINE_BELOW = 0.8;
+const REFINE_TARGET = 0.95;
+const REFINE_MAX = 4;
+
+/** Starts refining the readings below 80%; returns them (none: nothing to refine). */
+export async function startRefine(s: SessionRow): Promise<SessionRow | null> {
+  const settings = await getSettings();
+  const state = stateFor(s.evidence, settings);
+  const dims = DIMS.filter((d) => state.confidence[d] < REFINE_BELOW);
+  if (!dims.length || !s.hair_id) return null;
+  return one<SessionRow>(`UPDATE diagnosis_sessions SET refine = $2, updated_at = now() WHERE id = $1 RETURNING *`, [
+    s.id,
+    JSON.stringify({ dims, start: s.answers.length, max: REFINE_MAX, prev: s.hair_id }),
+  ]);
+}
+
 export async function progressFor(s: SessionRow): Promise<Progress> {
   const settings = await getSettings();
   const state = stateFor(s.evidence, settings);
   const questions = await loadQuestions();
-  const sel = nextQuestion(questions, s.answers, state, { threshold: settings.confidence_threshold, stages: STAGES.map((x) => x.dims) }, s.evidence);
+  let sel;
+  if (s.refine) {
+    // Only the readings she chose to refine are asked about, to a higher standard, and at
+    // most a few questions; every other reading counts as settled.
+    const r = s.refine;
+    const view = { ...state, confidence: Object.fromEntries(DIMS.map((d) => [d, r.dims.includes(d) ? state.confidence[d] : 1])) as typeof state.confidence };
+    const room = s.answers.length - r.start < r.max;
+    const pick = room ? nextQuestion(questions.filter((q) => !q.always && r.dims.includes(q.dimension)), s.answers, view, { threshold: REFINE_TARGET, stages: STAGES.map((x) => x.dims) }, s.evidence) : null;
+    sel = pick;
+  } else if (s.path === 'quick') {
+    // Quick order: she set all six readings herself, so nothing is asked
+    sel = null;
+  } else sel = nextQuestion(questions, s.answers, state, { threshold: settings.confidence_threshold, stages: STAGES.map((x) => x.dims) }, s.evidence);
   const cap = settings.soft_cap_questions;
   return {
     done: !sel,
@@ -190,7 +237,7 @@ export async function finalizeDiagnosis(s: SessionRow): Promise<SessionRow> {
   const row = await one<SessionRow>(
     `UPDATE diagnosis_sessions
         SET hair_id = $2, posteriors = $3, confidence = $4, conflicts = $5,
-            needs_review = $6, review_reasons = $7, recommended_skus = $8,
+            needs_review = $6, review_reasons = $7, recommended_skus = $8, refine = NULL,
             status = CASE WHEN status IN ('verify','completed') THEN status ELSE 'personalize' END,
             updated_at = now()
       WHERE id = $1 RETURNING *`,

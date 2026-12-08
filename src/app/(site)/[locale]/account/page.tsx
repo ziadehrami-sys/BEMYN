@@ -50,7 +50,7 @@ export default async function Account({ params }: { params: Promise<{ locale: st
       name,
       hairId,
       tokens: hairId ? hairId.split(' ').map((tok, i) => ({ tok, label: labels[i] })) : [],
-      story: hairId ? identityStory(hairId, ar ? 'ar' : 'en', name) : [],
+      story: hairId ? identityStory(hairId, ar ? 'ar' : 'en', name, s?.answers ?? []) : [],
       resultHref: s && hairId ? `/${locale}/result/${s.id}` : null,
       routine: products.map((p) => (ar ? p.name_ar : p.name_en)),
       reorderHref: reorderSession ? `/${locale}/checkout/${reorderSession}` : null,

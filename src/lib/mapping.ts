@@ -35,7 +35,7 @@ export async function resolveSkus(hairId: string): Promise<string[]> {
 
 /**
  * The full routine for a Hair ID: the mapping's shampoo and conditioner, then the routine rules
- * (mask, leave-in, Hijabi Leave-In, Growth Serum) from what she told us and her goals.
+ * (mask, leave-in, Hijab Scalp Care, Growth Serum) from what she told us and her goals.
  */
 export async function routineSkus(hairId: string, answers: AnswerRecord[] = [], goals: string[] = []): Promise<string[]> {
   const mapped = (await resolveSkus(hairId))

@@ -59,6 +59,8 @@ export interface JourneyAdapter {
   resume(): Promise<{ id: string; name: string | null; answered: number } | null>;
   /** Continue an existing fitting instead of starting a new one. */
   use(id: string): void;
+  /** Reopen the readings below 80% of a finished fitting. */
+  refine?(): Promise<{ nothing?: boolean; name?: string | null; progress: Progress } | null>;
   photos(files: Record<string, Blob>): Promise<{ understood: Understood[] }>;
   next(): Promise<Progress>;
   answer(questionId: string, optionId: string): Promise<Progress>;
@@ -213,6 +215,13 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     hairId: '',
     name: '',
     goals: [] as string[],
+    // her story (goals) has been sent: the bottle may show 100%
+    profileDone: false,
+    peak: 0,
+    allowDrop: false,
+    path: '' as '' | 'ai' | 'quiz' | 'quick',
+    // "Make it even more exact" from the result page
+    refineId: '',
     scent: '',
     hormones: [] as string[],
     phone: '',
@@ -235,19 +244,46 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
     const base = 1 / CLASSES[d];
     return Math.max(0, Math.min(1, (c - base) / (o.threshold - base)));
   };
+  // Goals ticked (up to 5); the last 14% of the bottle fills with them.
+  const goalShare = () => (S.profileDone ? 1 : Math.min(S.goals.length, 5) / 5);
   const stagePct = () => {
     const avg = (ds: Dim[]) => ds.reduce((s, d) => s + dimProgress(d), 0) / ds.length;
-    const profile = S.name.trim() ? 1 : 0;
     return {
       root: avg(['scalp', 'hijab']),
       strand: avg(['texture', 'thickness', 'porosity']),
-      story: 0.6 * dimProgress('damage') + 0.4 * profile,
+      story: 0.6 * dimProgress('damage') + 0.4 * goalShare(),
     };
   };
+  // Her name fills 11%; the questions fill up to 86%; her goals take it to 100%.
   const level = () => {
-    if (S.step === 'hello' || S.step === 'choice') return 0.02 + (S.name.trim() ? 0.04 : 0);
+    if (!S.name.trim()) return 0.03;
+    if (!S.progress && !S.hairId) return 0.11;
     const p = stagePct();
-    return Math.min(1, 0.06 + 0.94 * (p.root * 0.32 + p.strand * 0.42 + p.story * 0.26));
+    const answered = p.root * 0.3 + p.strand * 0.45 + dimProgress('damage') * 0.25;
+    return Math.min(1, 0.11 + 0.75 * answered + 0.14 * goalShare());
+  };
+  /** What the bottle shows: it never drains as she answers (a new answer can lower a raw
+   *  estimate); it only goes down when she goes back or clears her name. */
+  const shown = () => {
+    const r = level();
+    if (S.allowDrop || !S.name.trim()) {
+      S.allowDrop = false;
+      S.peak = r;
+    } else S.peak = Math.max(S.peak, r);
+    return S.peak;
+  };
+  /** Shown percentages are never round tens (they read as invented) and 100 only at the end. */
+  const pct = (x: number) => {
+    let n = Math.round(x * 100);
+    if (x >= 0.999 && S.profileDone) return 100;
+    n = Math.min(n, 99);
+    if (n % 10 === 0) n = Math.max(3, n - 1);
+    return n;
+  };
+  /** The part of her Hair ID each stage reveals once it is done. */
+  const stageCode = (s: 'root' | 'strand' | 'story') => {
+    const tk = code().split(' · ');
+    return s === 'root' ? tk[0] : s === 'strand' ? `${tk[1]} ${tk[2]}` : tk[3];
   };
   const code = () => {
     if (S.hairId) return S.hairId.split(' ').join(' · ');
@@ -264,8 +300,10 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
   root.classList.add('a-journey');
   root.innerHTML = `<div class="j-shell">
   <aside class="j-aside" aria-label="${esc(t['journey.fitting'])}">
-    <div class="j-bottle" data-bottle>${realBottleHtml({ level: 0.02, name: '', code: '', product: 'SHAMPOO', base: o.bottleBase, ghost: t['journey.name_ghost'] ?? '' }).replace('class="rb"', 'class="rb rb--animate"')}</div>
-    <div class="j-fill" data-fill></div>
+    <div class="j-bottlewrap">
+      <div class="j-bottle" data-bottle>${realBottleHtml({ level: 0.02, name: '', code: '', product: 'SHAMPOO', base: o.bottleBase, ghost: t['journey.name_ghost'] ?? '' }).replace('class="rb"', 'class="rb rb--animate"')}</div>
+      <div class="j-fill" data-fill aria-live="polite"></div>
+    </div>
     <div class="j-dna" data-jdna aria-hidden="true"></div>
     <div class="j-code" data-code dir="ltr" aria-label="Hair ID"></div>
     <ol class="j-stages" data-stages></ol>
@@ -326,20 +364,20 @@ export function mountJourney(root: HTMLElement, o: JourneyOptions): () => void {
 
   function renderAside() {
     renderInsight();
-    const lv = level();
+    const lv = shown();
     setRealBottle($('[data-bottle]'), { level: lv, name: S.name, code: S.progress || S.hairId ? code() : '', ghost: t['journey.name_ghost'] ?? '' });
     // the name screen has its own big bottle, so she sees her name being written as she types
     setRealBottle(root.querySelector('[data-hello-bottle]'), { level: 0.06, name: S.name, ghost: t['journey.name_ghost'] ?? '' });
     // The Brand Bible DNA lights up rung by rung as the Hair ID develops.
     $('[data-jdna]').innerHTML = dnaSvg(dnaTarget(DNA_DEFAULT), { lit: lv, phase: 0.4 + lv * 3 });
-    $('[data-fill]').innerHTML = `<b>${Math.round(lv * 100)}%</b> <span>${esc(t['journey.full'])}</span>`;
+    $('[data-fill]').innerHTML = `<b>${pct(lv)}%</b> <span>${esc(t['journey.full'])}</span>`;
     const p = stagePct();
     const current = S.progress?.question ? STAGE_OF[S.progress.question.dimension] : S.step === 'story' || S.step === 'verify' ? 'story' : null;
     $('[data-stages]').innerHTML = (['root', 'strand', 'story'] as const)
       .map(
         (s, i) => `<li class="${current === s ? 'on' : ''} ${p[s] >= 0.999 ? 'done' : ''}">
   <span class="j-stage-n">0${i + 1}</span><span class="j-stage-name">${esc(t[`at.${s}_title`])}</span>
-  <span class="j-stage-pct">${Math.round(p[s] * 100)}%</span>
+  <span class="j-stage-pct">${p[s] >= 0.999 ? `<b class="j-stage-code" dir="ltr">${esc(stageCode(s))}</b>` : `${pct(p[s])}%`}</span>
   <i><b style="transform:scaleX(${p[s].toFixed(3)})"></b></i></li>`,
       )
       .join('');
@@ -528,11 +566,55 @@ ${
     root.dataset.step = S.step;
     renderAside();
     $('[data-panel]').innerHTML = panel();
+    remember();
     if (focus) {
       ($('[data-panel] [tabindex="-1"]') as HTMLElement | null)?.focus({ preventScroll: false });
       if (window.innerWidth < 860) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
+  // ── Browser and phone back button ─────────────────────
+  // Each new screen (or question) gets a history entry, so "back" steps back inside the
+  // fitting instead of leaving the page.
+  let depth = 0;
+  let lastKey = '';
+  const screenKey = () => `${S.step}:${S.progress?.question?.id ?? ''}:${S.resume ? 'r' : ''}`;
+  function remember() {
+    const k = screenKey();
+    if (k === lastKey || S.busy) return;
+    if (lastKey) {
+      depth++;
+      history.pushState({ bmj: depth }, '', location.href);
+    } else history.replaceState({ ...(history.state ?? {}), bmj: depth }, '', location.href);
+    lastKey = k;
+  }
+  const PREV: Partial<Record<Step, Step>> = { choice: 'hello', consent: 'choice', photos: 'consent', voice: 'photos', summary: 'voice', story: 'questions' };
+  async function onPop(e: PopStateEvent) {
+    if (disposed) return;
+    const to = (e.state as { bmj?: number } | null)?.bmj;
+    if (to === undefined || to >= depth) {
+      depth = to ?? 0;
+      return;
+    }
+    depth = to;
+    lastKey = ''; // the screen we land on replaces this entry
+    if (S.recording) stopRecording();
+    if (S.step === 'questions' && (S.history.length || (S.progress?.answered ?? 0) > 0) && !S.busy) {
+      try {
+        await undo();
+      } catch (err) {
+        fail(err, undo);
+      }
+      return;
+    }
+    if (S.step === 'questions') return go(S.path === 'ai' ? 'summary' : 'choice');
+    if (S.step === 'voice' && !o.ai?.photo) return go('consent');
+    const prev = PREV[S.step];
+    if (prev) go(prev);
+    else render();
+    lastKey = screenKey();
+  }
+  addEventListener('popstate', onPop);
+
   const go = (step: Step) => {
     S.step = step;
     clearError();
@@ -581,6 +663,11 @@ ${
   async function finish(best: boolean) {
     const r = await adapter.finish(best);
     S.hairId = r.hairId || S.progress?.hairId || '';
+    // refining an existing result: straight back to it, with the updated Hair ID
+    if (S.refineId) {
+      window.location.href = `/${o.locale}/result/${S.refineId}?refined=1`;
+      return;
+    }
     go('story');
   }
 
@@ -804,6 +891,7 @@ ${
     else render(true);
   }
   async function undo() {
+    S.allowDrop = true;
     clearError();
     busy(true);
     render();
@@ -816,6 +904,7 @@ ${
     render(true);
   }
   async function start(path: 'ai' | 'quiz') {
+    S.path = path;
     clearError();
     busy(true);
     render();
@@ -1006,6 +1095,7 @@ ${
           render();
           const r = await adapter.profile({ name: S.name.trim(), age: S.age || undefined, goals: S.goals, hormones: S.hormones });
           S.busy = false;
+          S.profileDone = true;
           if (r.verified && r.redirect) window.location.href = r.redirect;
           else go('verify');
           break;
@@ -1088,19 +1178,65 @@ ${
   root.addEventListener('input', onInput);
   root.addEventListener('change', onChange);
   render();
+  // Quick order: she set her own readings on the Quick order page; her Hair ID is ready,
+  // so she goes straight to her name and goals.
+  const quickId = new URLSearchParams(location.search).get('quick');
+  if (quickId) {
+    adapter.use(quickId);
+    S.path = 'quick';
+    busy(true);
+    render();
+    adapter
+      .next()
+      .then(async (p) => {
+        S.progress = p;
+        busy(false);
+        if (p.done) await finish(false);
+        else go('questions');
+      })
+      .catch((e) => fail(e));
+  }
+
+  // "Make it even more exact": open her result's fitting on the readings that need it.
+  const refineId = quickId ? null : new URLSearchParams(location.search).get('refine');
+  if (refineId && adapter.refine) {
+    adapter.use(refineId);
+    S.refineId = refineId;
+    busy(true);
+    render();
+    adapter
+      .refine()
+      .then(async (r) => {
+        busy(false);
+        if (!r || r.nothing) {
+          window.location.href = `/${o.locale}/result/${refineId}`;
+          return;
+        }
+        if (r.name) S.name = r.name;
+        S.progress = r.progress;
+        S.reaction = t['journey.refine_intro'] ?? '';
+        if (S.progress.done) await finish(false);
+        else go('questions');
+      })
+      .catch((e) => fail(e));
+  }
+
   // A fitting she was in the middle of (another tab, or before switching language) is offered back.
-  adapter
+  if (!refineId && !quickId) adapter
     .resume()
     .then((r) => {
       if (r && !disposed && S.step === 'hello' && !S.name.trim()) {
         S.resume = r;
         render();
+        // she came from "Continue your Hair ID discovery": take her straight back in
+        if (/[?&]resume=1/.test(location.search)) ($('[data-act="resume"]') as HTMLButtonElement | null)?.click();
       }
     })
     .catch(() => undefined);
 
   return () => {
     disposed = true;
+    removeEventListener('popstate', onPop);
     root.removeEventListener('click', onClick);
     root.removeEventListener('keydown', onKey);
     root.removeEventListener('input', onInput);

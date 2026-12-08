@@ -81,7 +81,7 @@ for (const t of ['S', 'W', 'C']) {
 products.push(
   { sku: 'MK-01', kind: 'mask', name_en: 'Hair Mask', name_ar: 'ماسك الشعر', size_ml: 250 },
   { sku: 'LI-01', kind: 'leave_in', name_en: 'Leave-in', name_ar: 'ليف إن', size_ml: 150 },
-  { sku: 'HJ-01', kind: 'other', name_en: 'Hijabi Leave-In', name_ar: 'ليف إن للمحجبات', size_ml: 150 },
+  { sku: 'HJ-01', kind: 'other', name_en: 'Hijab Scalp Care', name_ar: 'عناية فروة المحجبات', size_ml: 150 },
   { sku: 'GT-01', kind: 'serum', name_en: 'Growth Serum', name_ar: 'سيروم النمو', size_ml: 100 },
 );
 rules.push(

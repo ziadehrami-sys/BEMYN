@@ -94,6 +94,17 @@ const DAMAGE: Record<string, L> = {
   },
 };
 
+/** Her heat habit, in her own terms, when it matters. */
+function heatLine(answers: { questionId: string; optionId: string }[]): L | null {
+  const often = answers.find((a) => a.questionId === 'damage_heat')?.optionId;
+  if (often === 'daily' || often === 'most')
+    return {
+      en: `You style with heat ${often === 'daily' ? 'every day' : 'most days'}, which is part of why your lengths need that extra care.`,
+      ar: `بتستعملي الحرارة ${often === 'daily' ? 'كل يوم' : 'أغلب الأيام'}، وهاد جزء من سبب إنّ أطوالك بدها هالعناية الإضافية.`,
+    };
+  return null;
+}
+
 /** When her roots and her lengths want opposite things, say so: it is the "that's me" moment. */
 function tension(scalp: string, texture: string, thickness: string, porosity: string, damage: string): L | null {
   const thirsty = texture === 'C' || porosity === '2' || damage === '2';
@@ -114,7 +125,12 @@ function tension(scalp: string, texture: string, thickness: string, porosity: st
  * The paragraphs shown with her Hair Identity: an opening, her scalp, her strands, how her
  * hair holds water, her lengths, any tension between them, and a reassuring close.
  */
-export function identityStory(hairId: string, locale: 'en' | 'ar', name?: string | null): string[] {
+export function identityStory(
+  hairId: string,
+  locale: 'en' | 'ar',
+  name?: string | null,
+  answers: { questionId: string; optionId: string }[] = [],
+): string[] {
   const p = parseHairId(hairId);
   if (!p) return [];
   const k = locale;
@@ -138,7 +154,7 @@ export function identityStory(hairId: string, locale: 'en' | 'ar', name?: string
   return [
     open[k],
     [scalp[k], strand[k]].join(' '),
-    [POROSITY[p.porosity][k], DAMAGE[p.damage][k], t?.[k]].filter(Boolean).join(' '),
+    [POROSITY[p.porosity][k], DAMAGE[p.damage][k], heatLine(answers)?.[k], t?.[k]].filter(Boolean).join(' '),
     close[k],
   ];
 }

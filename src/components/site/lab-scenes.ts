@@ -162,6 +162,37 @@ export function mountLab(root: HTMLElement, o: LabOptions): () => void {
       renderCode(true);
     }),
   );
+  // ── Quick order: "I'm sure of my answers, reveal my identity" ──────────
+  const quick = $<HTMLButtonElement>('[data-quick]');
+  const quickNote = $<HTMLElement>('[data-quick-note]');
+  const syncQuick = () => {
+    const unsure = Object.values(sketch).includes('?');
+    quickNote?.classList.toggle('warn', unsure);
+  };
+  $$<HTMLButtonElement>('[data-dim]').forEach((b) => b.addEventListener('click', syncQuick));
+  quick?.addEventListener('click', async () => {
+    // Not sure about something? The fitting will find it.
+    if (Object.values(sketch).includes('?')) {
+      location.href = quick.dataset.href!;
+      return;
+    }
+    quick.disabled = true;
+    try {
+      const res = await fetch('/api/hair-id/session', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ locale: o.locale, path: 'quick', consentAnalysis: true, consentTraining: false, readings: sketch }),
+      });
+      const d = await res.json();
+      if (!res.ok || !d.id) throw new Error(d.error || 'failed');
+      location.href = `${quick.dataset.href}?quick=${d.id}`;
+    } catch {
+      quick.disabled = false;
+      location.href = quick.dataset.href!;
+    }
+  });
+
   const vio = new IntersectionObserver(
     (es) => es.forEach((e) => (e.target.classList.contains('l-labsec') ? (labVisible = e.isIntersecting) : (fxVisible = e.isIntersecting))),
     { threshold: 0.02 },

@@ -58,6 +58,17 @@ for (const [opt, want] of [['all', '2'], ['some', '12'], ['none', '12']] as cons
   check('henna alone is not treated as harsh', henna.state.best.damage === '0' && !henna.asked.includes('damage_after_treatment'));
 }
 
+{
+  const r = walk({});
+  check('everyone is asked which heat tools she uses', r.asked.includes('heat_tools'));
+  check('"I don\'t use heat": no how-often question', !walk({ heat_tools: 'nothing' }).asked.includes('damage_heat'));
+  const daily = walk({ heat_tools: 'straightener,dryer', damage_heat: 'daily', damage_chemical: 'nothing', damage_ends: 'healthy' });
+  const none = walk({ heat_tools: 'nothing', damage_chemical: 'nothing', damage_ends: 'healthy' });
+  check('straightener + dryer: asked how often; daily heat raises the damage reading',
+    daily.asked.includes('damage_heat') && daily.state.posteriors.damage['0'] < none.state.posteriors.damage['0'],
+    `${none.state.posteriors.damage['0'].toFixed(2)} → ${daily.state.posteriors.damage['0'].toFixed(2)}`);
+}
+
 // ── 1b. Founder review (2026-12-07): plainer questions ──────────────────────────────
 {
   const r = walk({});

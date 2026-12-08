@@ -136,6 +136,13 @@ Fixture: `scripts/fixtures/question-bank.approved-2026-12-07-review.json` (migra
 - Every routine includes the leave-in; with hijab the scalp care comes as well.
 - Prices (`src/lib/bundles.ts`): the hijab scalp care is a free gift with 3 or more other products and is not counted; 4 products cost 70 JOD; 5 or more cost 80 JOD (the full haircare journey); with 3 products she is offered one more for 70 JOD in total. Her order can hold only her own shampoo and conditioner plus the add-ons (mask, leave-in, serum).
 
+## Founder review (2026-12-08)
+
+- Heat: everyone is asked which heat tools she uses (choose all), then how often (migration 014). Daily or most-days heat is named in her identity paragraph.
+- "Make it even more exact": on the result page, any reading below 80% offers up to four more questions on just those readings (target 95%); the Hair ID and routine are then recomputed (migration 015, `refine`).
+- Quick order: she sets the six readings herself; they count as plain statements, so no questions are asked; she then gives her name and goals (migration 016).
+- The hijab product is renamed Hijab Scalp Care (migration 017); the mask and leave-in are made to her Hair ID; scalp care and Growth Serum are the same for everyone.
+
 ## Proposals for review (not implemented)
 
 These would change the contract, so they are flagged instead of made:

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
-import MenuCloser from './MenuCloser';
+import SiteMenu from './SiteMenu';
 
 // The registered lockup: bemyn with LONDON beneath, as on the bottles.
 export function Wordmark({ locale, light = false, height = 40, dual = false }: { locale: Locale; light?: boolean; height?: number; dual?: boolean }) {
@@ -21,10 +21,9 @@ export function Wordmark({ locale, light = false, height = 40, dual = false }: {
 function NavLinks({ locale, t }: { locale: Locale; t: Record<string, string> }) {
   return (
     <>
-      <Link href={`/${locale}#method`}>{t['nav.method']}</Link>
-      <Link href={`/${locale}#identity`}>{t['nav.identity']}</Link>
       <Link href={`/${locale}/range`}>{t['nav.range']}</Link>
-      <Link href={`/${locale}#story`}>{t['nav.story']}</Link>
+      <Link href={`/${locale}/quick-order`}>{t['nav.quick']}</Link>
+      <Link href={`/${locale}/thinking`}>{t['nav.thinking']}</Link>
     </>
   );
 }
@@ -51,16 +50,19 @@ export function Header({ locale, t }: { locale: Locale; t: Record<string, string
           <Link className="a-navcta" href={`/${locale}/hair-id`}>
             {t['nav.start']} <span aria-hidden>↗</span>
           </Link>
-          <details className="a-menu">
-            <summary>{t['nav.menu']}</summary>
-            <nav aria-label="Mobile">
-              <NavLinks locale={locale} t={t} />
-              <Link href={`/${locale}/science`}>{t['nav.science']}</Link>
-              <Link href={`/${locale}/faq`}>{t['nav.faq']}</Link>
-              <Link href={`/${locale}/account`}>{t['nav.account']}</Link>
-            </nav>
-          </details>
-          <MenuCloser />
+          <SiteMenu
+            label={t['nav.menu']}
+            closeLabel={t['nav.close']}
+            items={[
+              { href: `/${locale}/hair-id`, label: t['nav.start'] },
+              { href: `/${locale}/quick-order`, label: t['nav.quick'] },
+              { href: `/${locale}/range`, label: t['nav.range'] },
+              { href: `/${locale}/thinking`, label: t['nav.thinking'] },
+              { href: `/${locale}/science`, label: t['nav.science'] },
+              { href: `/${locale}/faq`, label: t['nav.faq'] },
+              { href: `/${locale}/account`, label: t['nav.account'] },
+            ]}
+          />
         </div>
       </header>
     </>

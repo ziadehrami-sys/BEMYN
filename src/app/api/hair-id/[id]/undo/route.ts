@@ -7,7 +7,9 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   const { id } = await params;
   const s = await ownedSession(id);
   if (!s) return bad('Session not found', 404);
-  if (s.status === 'completed' || s.customer_id) return bad('This Hair ID is already complete', 409);
+  // while refining, she can step back through the new questions only
+  const refining = s.refine && s.answers.length > s.refine.start;
+  if (!refining && (s.status === 'completed' || s.customer_id)) return bad('This Hair ID is already complete', 409);
   const { row, previous } = await undoLastAnswer(s);
   return json({ ...(await progressFor(row)), previous: previous ? { questionId: previous.questionId, optionId: previous.optionId } : null });
 }

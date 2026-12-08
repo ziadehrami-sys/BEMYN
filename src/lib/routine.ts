@@ -2,10 +2,9 @@
 //
 //   Shampoo and conditioner: from the Hair ID mapping (scalp + hijab + damage; texture + thickness + porosity).
 //   Hair mask: fine strands (thickness 1), curly hair (C) or a lot of damage (D2).
-//   Leave-in: everyone gets one. If she wears hijab and needs no mask, the Hijabi Leave-In takes
-//     the leave-in's place, so hijab alone never adds a second leave-in.
-//   Hijabi Leave-In as a fifth product: she wears hijab and her routine already has the mask,
-//     so her lengths keep the regular leave-in and the hair under her hijab gets its own.
+//   Leave-in: in every routine.
+//   Hijab Scalp Care: she wears hijab. Scalp care (not hair care), the same formula for
+//     everyone, free with three or more other products (see bundles.ts).
 //   Growth Serum: she sees more full-length strands than usual (or a mix), or chose Length or
 //     Volume as a goal. It is a cosmetic scalp serum, never presented as treating hair loss.
 // Pure: no database. The mapping supplies the shampoo and conditioner SKUs.

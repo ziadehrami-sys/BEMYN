@@ -1,13 +1,24 @@
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 import { one } from '@/lib/db';
-import { ownedIds, SESSION_COOKIE, withOwned } from '@/lib/diagnosis';
+import { addEvidence, chosenReadings, ownedIds, SESSION_COOKIE, withOwned } from '@/lib/diagnosis';
 import { bad, clientInfo, json } from '@/lib/http';
 import { rateLimit } from '@/lib/ratelimit';
 
 const Body = z.object({
   locale: z.enum(['en', 'ar']),
-  path: z.enum(['ai', 'quiz']),
+  path: z.enum(['ai', 'quiz', 'quick']),
+  // Quick order: the six readings she set herself
+  readings: z
+    .object({
+      scalp: z.enum(['O', 'B', 'D']),
+      hijab: z.enum(['0', '1']),
+      texture: z.enum(['S', 'W', 'C']),
+      thickness: z.enum(['1', '2', '3']),
+      porosity: z.enum(['1', '2']),
+      damage: z.enum(['0', '1', '2']),
+    })
+    .optional(),
   consentAnalysis: z.literal(true),
   consentTraining: z.boolean().default(false),
   utm: z.record(z.string(), z.string().max(200)).optional(),
@@ -26,6 +37,10 @@ export async function POST(req: Request) {
      VALUES ($1,$2,true,$3,$4,$5,'inputs', CASE WHEN $6::text <> '' THEN jsonb_build_object('name', $6::text) ELSE '{}'::jsonb END) RETURNING id`,
     [b.locale, b.path, b.consentTraining, b.utm ? JSON.stringify(b.utm) : null, userAgent, b.name ?? ''],
   );
+  if (b.path === 'quick') {
+    if (!b.readings) return bad('Please choose all six readings.');
+    await addEvidence(row!.id, chosenReadings(b.readings));
+  }
   const jar = await cookies();
   jar.set(SESSION_COOKIE, withOwned(jar.get(SESSION_COOKIE)?.value, row!.id), {
     httpOnly: true,

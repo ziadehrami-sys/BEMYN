@@ -81,6 +81,7 @@ export function apiAdapter(locale: 'en' | 'ar'): JourneyAdapter {
     use(existing) {
       id = existing;
     },
+    refine: () => call<{ nothing?: boolean; name?: string | null; progress: Progress }>(`/api/hair-id/${id}/refine`, { method: 'POST' }),
     undo: () => call<Progress & { previous: { questionId: string; optionId: string } | null }>(`/api/hair-id/${id}/undo`, post({})),
     finish: (bestEstimate) => call<{ hairId?: string }>(`/api/hair-id/${id}/finish`, post({ bestEstimate })),
     async profile(p) {

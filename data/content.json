@@ -16,8 +16,8 @@
     "ar": "أسئلة شائعة"
   },
   "nav.start": {
-    "en": "Find your formula",
-    "ar": "اكتشفي تركيبتك"
+    "en": "Find my Hair Identity",
+    "ar": "اكتشفي هويّة شعرك"
   },
   "nav.switch": {
     "en": "عربي",
@@ -152,8 +152,8 @@
     "ar": "هويّة شعرك"
   },
   "journey.intro": {
-    "en": "Three stages: Root, Strand and Story. Speak, show, then tap. Your bottle fills as we learn your hair.",
-    "ar": "ثلاث مراحل: الجذر، الشعرة، والحكاية. احكي، صوّري، وبعدين اختاري. علبتك بتتعبّى كل ما نعرف شعرك أكثر."
+    "en": "Three stages: Roots, Strands and Story. Your bottle fills as we learn your hair.",
+    "ar": "ثلاث مراحل: الجذور، الشعرة، والحكاية. قنينتك بتتعبّى كل ما نعرف شعرك أكثر."
   },
   "journey.consent_analysis": {
     "en": "I agree that my voice note, photos and answers are analysed to create my Hair ID. They stay private and are deleted after 90 days.",
@@ -692,7 +692,7 @@
     "ar": "عناية بالشعر مبنية على شعرك وجوّك وحياتك، مش على حدا ثاني."
   },
   "at.hero_cta": {
-    "en": "Discover your Hair Identity",
+    "en": "Find my Hair Identity",
     "ar": "اكتشفي هويّة شعرك"
   },
   "at.hero_note": {
@@ -848,12 +848,12 @@
     "ar": "ليف إن"
   },
   "at.p_leavein_d": {
-    "en": "A light spray for between washes.",
-    "ar": "سبراي خفيف بين الغسلات."
+    "en": "A light spray for your lengths between washes, made to your Hair ID.",
+    "ar": "سبراي خفيف لأطوالك بين الغسلات، معمول على هويّة شعرك."
   },
   "at.p_hijabi": {
-    "en": "Hijabi Leave-In",
-    "ar": "ليف إن للمحجبات"
+    "en": "Hijab Scalp Care",
+    "ar": "عناية فروة المحجبات"
   },
   "at.p_hijabi_d": {
     "en": "Care for a scalp that spends the day under hijab.",
@@ -940,8 +940,8 @@
     "ar": "من"
   },
   "journey.full": {
-    "en": "full",
-    "ar": "معبّاية"
+    "en": "of your formula",
+    "ar": "من تركيبتك"
   },
   "journey.name_hint": {
     "en": "This is printed on your bottle.",
@@ -984,8 +984,8 @@
     "ar": "معمولة على كودك"
   },
   "result.formula_body": {
-    "en": "Shampoo and conditioner made to your Hair Identity, with your name on both bottles, plus only the extras your answers call for. Each one says why it is here.",
-    "ar": "شامبو وبلسم معمولين على هويّة شعرك واسمك على القنينتين، ومعهم بس الإضافات اللي إجاباتك بتطلبها. كل منتج مكتوب جنبه ليش موجود."
+    "en": "Your shampoo, conditioner, mask and leave-in are made to your Hair Identity, each with your name on it. The Hijab Scalp Care and the Growth Serum are the same formula for everyone, added only when your answers call for them. Each product says why it is here.",
+    "ar": "الشامبو والبلسم والماسك والليف إن معمولين على هويّة شعرك، وعلى كل وحدة اسمك. عناية فروة المحجبات وسيروم النمو نفس التركيبة للكل، وبنضيفهم بس إذا إجاباتك بتطلبهم. جنب كل منتج مكتوب ليش موجود."
   },
   "result.for": {
     "en": "Made for",
@@ -1176,16 +1176,16 @@
     "ar": "كل تفصيلة إلها معنى."
   },
   "lab.lab_body": {
-    "en": "Answer a few and watch your strand change. Not sure? Say so.",
-    "ar": "جاوبي على كم سؤال وشوفي شعرتك كيف بتتغيّر. مش متأكدة؟ عادي، احكيلنا."
+    "en": "Set your six readings and watch your Hair ID build. Not sure about one? Choose Not sure.",
+    "ar": "اختاري قراءاتك الست وشوفي هويّة شعرك وهي تنبني. مش متأكدة من وحدة؟ اختاري مش متأكدة."
   },
   "lab.lab_code": {
-    "en": "Your sketch",
-    "ar": "مسودتك"
+    "en": "Your Hair ID",
+    "ar": "هويّة شعرك"
   },
   "lab.lab_cta": {
-    "en": "Find my real Hair ID",
-    "ar": "بدي هويّة شعري الحقيقية"
+    "en": "Find my Hair Identity",
+    "ar": "اكتشفي هويّة شعرك"
   },
   "lab.yes": {
     "en": "Yes",
@@ -1208,12 +1208,12 @@
     "ar": "فروتك، وإذا بتلبسي حجاب، بيحدّدوا أساس الشامبو تبعك."
   },
   "lab.fx_strand": {
-    "en": "Texture, thickness and porosity shape your conditioner, and how light it should be.",
-    "ar": "شكل شعرتك وسماكتها ومساميتها بيشكّلوا البلسم تبعك، وقدّيش لازم يكون خفيف."
+    "en": "Texture, thickness and porosity shape your shampoo and conditioner, and how light they should be.",
+    "ar": "شكل شعرك وسماكته ومساميته بيشكّلوا الشامبو والبلسم، وقديش لازم يكونوا خفاف."
   },
   "lab.fx_story": {
-    "en": "Colour, heat and damage decide how much repair your shampoo carries.",
-    "ar": "الصبغة والحرارة والتلف بيقرّروا قدّيش ترميم بيحمل الشامبو تبعك."
+    "en": "Colour, heat and damage decide how much repair your conditioner and mask carry.",
+    "ar": "الصبغة والحرارة والتعب بيقرّروا قديش ترميم بيحمل البلسم والماسك تبعك."
   },
   "lab.fx_done_t": {
     "en": "Yours.",
@@ -1356,8 +1356,8 @@
     "ar": "الصور اختيارية. فيكِ تتخطّيها وتجاوبي على أسئلة بدالها."
   },
   "lab.h_p3": {
-    "en": "A light mist for hair that spends the day under hijab. Added to your routine when you wear hijab.",
-    "ar": "رذاذ خفيف للشعر اللي بيقضي يومه تحت الحجاب. بينضاف لروتينك إذا بتلبسي حجاب."
+    "en": "Hijab Scalp Care: made for the scalp under your hijab, and free with your routine.",
+    "ar": "عناية فروة المحجبات: للفروة اللي تحت حجابك، ومجانية مع روتينك."
   },
   "lab.c_eyebrow": {
     "en": "The range",
@@ -1372,11 +1372,11 @@
     "ar": "الشامبو والبلسم بتركيبة على هويّة شعرك ومعمولين باسمك، وهويّة شعرك بتدلّنا على الخطوة الجاية."
   },
   "lab.c_named": {
-    "en": "Your formula · your name",
-    "ar": "تركيبتك · باسمك"
+    "en": "Made to your Hair ID, with your name",
+    "ar": "معمول على هويّة شعرك، وعليه اسمك"
   },
   "lab.sticky": {
-    "en": "Discover your Hair Identity",
+    "en": "Find my Hair Identity",
     "ar": "اكتشفي هويّة شعرك"
   },
   "lab.sticky_note": {
@@ -1516,8 +1516,8 @@
     "ar": "تحت الدوش، المي على شعرك…"
   },
   "lab.q_damage": {
-    "en": "Colour, bleach or heat lately?",
-    "ar": "صبغة أو أكسجين أو حرارة مؤخراً؟"
+    "en": "Damage at your ends",
+    "ar": "التعب بأطراف شعرك"
   },
   "lab.unsure": {
     "en": "Not sure",
@@ -1536,8 +1536,8 @@
     "ar": "اكتبي اسمك"
   },
   "lab.mt_eyebrow": {
-    "en": "Be / understand · Myn / own",
-    "ar": "Be / نفهم · Myn / نملك"
+    "en": "How it works",
+    "ar": "كيف بتمشي"
   },
   "lab.mt_title1": {
     "en": "Made for you.",
@@ -1588,7 +1588,7 @@
     "ar": "عناية شخصية أكثر"
   },
   "lab.cl_title": {
-    "en": "Mine Not Yours.",
+    "en": "Mine, not yours.",
     "ar": "إلي، مش إلك."
   },
   "journey.hello_title": {
@@ -1600,8 +1600,8 @@
     "ar": "كم سؤال سهل، حوالي ثلاث دقايق. أول إشي، شو بنناديكِ؟"
   },
   "journey.hello_cta": {
-    "en": "Nice to meet you",
-    "ar": "تشرّفنا"
+    "en": "Let's formulate your first shampoo made for your hair",
+    "ar": "يلا نركّب أول شامبو معمول لشعرك"
   },
   "journey.hello_privacy": {
     "en": "By continuing you agree to our privacy policy.",
@@ -1672,8 +1672,8 @@
     "ar": "شعرك هويّة."
   },
   "v.hero_body": {
-    "en": "Tell us about your scalp, your strands and your routine. bemyn turns your answers into your Hair Identity, then makes your shampoo and conditioner to match it, with your name on the bottle.",
-    "ar": "احكيلنا عن فروتك وشعرك وروتينك. bemyn بتحوّل إجاباتك لهويّة شعرك، وبتعمل الشامبو والبلسم تبعك عليها، واسمك على القنينة."
+    "en": "Tell us about your scalp, your strands and your routine. bemyn turns your answers into your Hair Identity, then makes your shampoo, conditioner, mask and leave-in to match it, each with your name on the bottle.",
+    "ar": "احكيلنا عن فروتك وشعرك وروتينك. bemyn بتحوّل إجاباتك لهويّة شعرك، وبتعمل الشامبو والبلسم والماسك والليف إن عليها، وعلى كل قنينة اسمك."
   },
   "v.hero_note": {
     "en": "About 3 minutes · Free delivery · Cash on delivery",
@@ -1804,12 +1804,12 @@
     "ar": "بكل روتين"
   },
   "v.who_hijabi": {
-    "en": "For your scalp, when you wear hijab",
-    "ar": "لفروتك، إذا بتلبسي حجاب"
+    "en": "The same formula for everyone, for your scalp under hijab",
+    "ar": "نفس التركيبة للكل، لفروتك تحت الحجاب"
   },
   "v.who_tonic": {
-    "en": "Add it if you'd like",
-    "ar": "ضيفيه إذا حابّة"
+    "en": "The same formula for everyone",
+    "ar": "نفس التركيبة للكل"
   },
   "v.jod": {
     "en": "JOD",
@@ -2168,7 +2168,7 @@
     "ar": "تسجيل الخروج"
   },
   "offer.gift": {
-    "en": "Hijab scalp care · our gift",
+    "en": "Hijab Scalp Care · our gift",
     "ar": "عناية فروة المحجبات · هدية منّا"
   },
   "result.gift": {
@@ -2182,5 +2182,73 @@
   "checkout.add_for": {
     "en": "Add the {name}: {total} JOD in total",
     "ar": "ضيفي {name}: المجموع {total} دينار"
+  },
+  "resume.title": {
+    "en": "Continue your Hair ID discovery",
+    "ar": "كمّلي اكتشاف هويّة شعرك"
+  },
+  "resume.title_name": {
+    "en": "{name}, continue your Hair ID discovery",
+    "ar": "{name}، كمّلي اكتشاف هويّة شعرك"
+  },
+  "resume.body": {
+    "en": "You've answered {n} questions. Your answers are saved.",
+    "ar": "جاوبتِ على {n} أسئلة، وإجاباتك محفوظة."
+  },
+  "resume.go": {
+    "en": "Continue",
+    "ar": "كمّلي"
+  },
+  "resume.close": {
+    "en": "Close",
+    "ar": "إغلاق"
+  },
+  "result.refine_title": {
+    "en": "Make it even more exact",
+    "ar": "خلّيها أدق كمان"
+  },
+  "result.refine_body": {
+    "en": "Your {dims} reading could be sharper. Answer up to four quick questions and we'll update your Hair ID and formula if anything changes.",
+    "ar": "قراءة {dims} ممكن تكون أدق. جاوبي على ٤ أسئلة سريعة كحد أقصى، ومنحدّث هويّة شعرك وتركيبتك إذا تغيّر إشي."
+  },
+  "result.refine_go": {
+    "en": "Increase confidence",
+    "ar": "زيدي الدقة"
+  },
+  "result.refined": {
+    "en": "Updated with your extra answers.",
+    "ar": "تحدّثت بإجاباتك الإضافية."
+  },
+  "journey.refine_intro": {
+    "en": "A few quick questions to make your formula even more exact.",
+    "ar": "كم سؤال سريع لنخلّي تركيبتك أدق كمان."
+  },
+  "nav.quick": {
+    "en": "Quick order",
+    "ar": "طلب سريع"
+  },
+  "nav.thinking": {
+    "en": "The thinking",
+    "ar": "الفكرة"
+  },
+  "nav.close": {
+    "en": "Close",
+    "ar": "إغلاق"
+  },
+  "quick.title": {
+    "en": "Already know your hair? Order in a minute.",
+    "ar": "بتعرفي شعرك؟ اطلبي بدقيقة."
+  },
+  "lab.quick_cta": {
+    "en": "I'm sure of my answers, reveal my identity",
+    "ar": "أنا متأكدة من إجاباتي، اكشفي هويّتي"
+  },
+  "lab.quick_note": {
+    "en": "Not sure about any of these?",
+    "ar": "مش متأكدة من وحدة منهم؟"
+  },
+  "lab.quick_fitting": {
+    "en": "Take the 3-minute fitting instead.",
+    "ar": "اعملي الاختبار، ٣ دقايق بس."
   }
 }

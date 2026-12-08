@@ -28,7 +28,7 @@ ${codes}
 - [Privacy](${base}/en/privacy)
 
 ## Facts
-- Range: shampoo and conditioner made to each Hair ID, plus hair mask, leave-in, Hijabi Leave-In and Growth Serum, with a routine price of 70 JOD for four products or 80 JOD for five.
+- Range: shampoo and conditioner made to each Hair ID, plus a hair mask and leave-in made to it, and two standard extras: Hijab Scalp Care (free with three or more products) and Growth Serum. Four products cost 70 JOD; five or more cost 80 JOD.
 - Market: Jordan first; Saudi Arabia, the GCC and Iraq next.
 - Languages: English and Arabic.
 - Delivery: across Jordan, cash on delivery available.

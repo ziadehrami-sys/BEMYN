@@ -910,31 +910,76 @@
     "multi": true
   },
   {
-    "id": "damage_heat",
+    "id": "heat_tools",
     "dimension": "damage",
-    "prompt_en": "Dryer, straightener or curling iron: how often?",
-    "prompt_ar": "سشوار، مكواة أو بيبي ليس: كل قدّيش؟",
+    "prompt_en": "Which heat tools do you use on your hair? Choose all that apply.",
+    "prompt_ar": "شو أدوات الحرارة اللي بتستعمليها على شعرك؟ اختاري كل اللي بينطبق.",
+    "help_en": "Pick as many as you like.",
+    "help_ar": "فيكي تختاري أكثر من وحدة.",
     "effort_seconds": 5,
     "decisive": false,
     "is_microtest": false,
-    "sort": 170,
+    "sort": 165,
+    "active": true,
+    "requires": null,
+    "always": true,
+    "settles": false,
+    "multi": true,
+    "after": null,
+    "data_only": false,
     "options": [
       {
-        "id": "rarely",
-        "label_en": "Rarely or never",
-        "label_ar": "نادراً أو أبداً",
+        "id": "nothing",
+        "label_en": "I don't use heat",
+        "label_ar": "ما بستعمل حرارة",
         "likelihoods": {
           "damage": {
-            "0": 0.55,
+            "0": 0.6,
             "1": 0.3,
-            "2": 0.2
+            "2": 0.1
           }
         }
       },
       {
-        "id": "weekly",
-        "label_en": "Once or twice a week",
-        "label_ar": "مرة أو مرتين بالأسبوع",
+        "id": "dryer",
+        "label_en": "Blow-dryer",
+        "label_ar": "سشوار",
+        "likelihoods": {
+          "damage": {
+            "0": 0.35,
+            "1": 0.4,
+            "2": 0.25
+          }
+        }
+      },
+      {
+        "id": "straightener",
+        "label_en": "Straightener (flat iron)",
+        "label_ar": "مكواة فرد",
+        "likelihoods": {
+          "damage": {
+            "0": 0.2,
+            "1": 0.4,
+            "2": 0.4
+          }
+        }
+      },
+      {
+        "id": "curler",
+        "label_en": "Curling iron or wand",
+        "label_ar": "مكواة كيرلي أو ويفي",
+        "likelihoods": {
+          "damage": {
+            "0": 0.2,
+            "1": 0.4,
+            "2": 0.4
+          }
+        }
+      },
+      {
+        "id": "hotbrush",
+        "label_en": "Hot-air brush or styler",
+        "label_ar": "فرشاة حرارية أو ستايلر",
         "likelihoods": {
           "damage": {
             "0": 0.3,
@@ -942,20 +987,81 @@
             "2": 0.3
           }
         }
+      }
+    ]
+  },
+  {
+    "id": "damage_heat",
+    "dimension": "damage",
+    "prompt_en": "How often do you use them?",
+    "prompt_ar": "قديش بتستعمليهم؟",
+    "effort_seconds": 5,
+    "decisive": false,
+    "is_microtest": false,
+    "sort": 166,
+    "options": [
+      {
+        "id": "rarely",
+        "label_en": "Once a week or less",
+        "label_ar": "مرة بالأسبوع أو أقل",
+        "likelihoods": {
+          "damage": {
+            "0": 0.5,
+            "1": 0.35,
+            "2": 0.15
+          }
+        }
       },
       {
-        "id": "daily",
-        "label_en": "Most days",
-        "label_ar": "معظم الأيام",
+        "id": "weekly",
+        "label_en": "2 to 3 times a week",
+        "label_ar": "٢ لـ ٣ مرات بالأسبوع",
+        "likelihoods": {
+          "damage": {
+            "0": 0.3,
+            "1": 0.45,
+            "2": 0.25
+          }
+        }
+      },
+      {
+        "id": "most",
+        "label_en": "4 to 6 times a week",
+        "label_ar": "٤ لـ ٦ مرات بالأسبوع",
         "likelihoods": {
           "damage": {
             "0": 0.15,
+            "1": 0.4,
+            "2": 0.45
+          }
+        }
+      },
+      {
+        "id": "daily",
+        "label_en": "Every day",
+        "label_ar": "كل يوم",
+        "likelihoods": {
+          "damage": {
+            "0": 0.08,
             "1": 0.3,
-            "2": 0.5
+            "2": 0.62
           }
         }
       }
-    ]
+    ],
+    "help_en": null,
+    "help_ar": null,
+    "requires": {
+      "questionId": "heat_tools",
+      "optionIds": [
+        "dryer",
+        "straightener",
+        "curler",
+        "hotbrush"
+      ]
+    },
+    "always": false,
+    "multi": false
   },
   {
     "id": "damage_ends",

@@ -4,9 +4,9 @@ import ShareCard from '@/components/site/ShareCard';
 import { productArtHtml, realBottleHtml } from '@/lib/real-bottle';
 import { getContent } from '@/lib/content';
 import { one, q } from '@/lib/db';
-import { effectiveHairId, ownedSession } from '@/lib/diagnosis';
+import { effectiveHairId, ownedSession, REFINE_BELOW } from '@/lib/diagnosis';
 import { parseHairId } from '@/lib/engine/engine';
-import { CLASS_LABELS, DIM_CLASSES, DIM_LABELS, Dim, Evidence } from '@/lib/engine/types';
+import { CLASS_LABELS, DIM_CLASSES, DIM_LABELS, DIMS, Dim, Evidence } from '@/lib/engine/types';
 import { Locale } from '@/lib/i18n';
 import { priceBasket } from '@/lib/bundles';
 import { identityStory } from '@/lib/identity-story';
@@ -54,7 +54,14 @@ function tokenFor(dim: Dim, parts: Record<Dim, string>): string {
   }
 }
 
-export default async function ResultPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
+export default async function ResultPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams?: Promise<{ refined?: string }>;
+}) {
+  const refined = (await searchParams)?.refined === '1';
   const { id } = await params;
   const locale = (await params).locale as Locale;
   const s = await ownedSession(id);
@@ -148,7 +155,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
             {t['result.story_eyebrow']}
           </span>
           <div className="r-story-text">
-            {identityStory(hairId, ar ? 'ar' : 'en', name).map((para, i) => (
+            {identityStory(hairId, ar ? 'ar' : 'en', name, s.answers).map((para, i) => (
               <p key={i} className={i === 0 ? 'r-story-open' : undefined}>
                 {para}
               </p>
@@ -162,6 +169,22 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
           <span className="a-eyebrow">{t['result.why_eyebrow']}</span>
           <h2>{t['result.why']}</h2>
           <p className="r-lede">{t['result.why_body']}</p>
+          {refined && <p className="r-refined" role="status">{t['result.refined']}</p>}
+          {(() => {
+            // Readings below 80%: offer a few more questions (worded as precision, not doubt)
+            const low = DIMS.filter((d) => typeof s.confidence?.[d] === 'number' && s.confidence[d] < REFINE_BELOW);
+            return low.length ? (
+              <div className="r-refine">
+                <div>
+                  <b>{t['result.refine_title']}</b>
+                  <span>{(t['result.refine_body'] ?? '').replace('{dims}', low.map((d) => DIM_LABELS[d][L]).join(ar ? ' و' : ' & '))}</span>
+                </div>
+                <Link className="a-btn" href={`/${locale}/hair-id?refine=${s.id}`}>
+                  {t['result.refine_go']} <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            ) : null;
+          })()}
           {STAGES.map((st, si) => (
             <div className="r-stage" key={st.key}>
               <div className="r-stage-head">

@@ -44,7 +44,7 @@ body {
 .lab-live .a-header.is-over .wordmark .wm-light {
   display: block;
 }
-.lab-live .a-header.is-over :is(.a-nav a, .a-lang, .a-navcta, .a-menu summary) {
+.lab-live .a-header.is-over :is(.a-nav a, .a-lang, .a-navcta, .a-menu-btn) {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.7);
 }
@@ -3039,11 +3039,18 @@ html[dir='rtl'] .v-hid-price b {
   }
 }
 
-/* On phones the bottle band waits until the questions begin, so both ways in fit on screen. */
+/* The bottle band stays from the name screen on, so she sees her name and the bottle fill.
+   Before the questions, the stage pieces are not shown yet. */
 @media (max-width: 860px) {
-  .a-journey:is([data-step='hello'], [data-step='choice'], [data-step='consent'], [data-step='photos'], [data-step='voice'], [data-step='summary']) .j-aside {
+  .a-journey:is([data-step='hello'], [data-step='choice'], [data-step='consent'], [data-step='photos'], [data-step='voice'], [data-step='summary']) .j-stages {
     display: none;
   }
+}
+.j-hello-bottle {
+  display: none !important;
+}
+.j-hello-grid {
+  grid-template-columns: 1fr !important;
 }
 /* Touch targets: every control in the fitting is at least 44px tall. */
 .j-back {
@@ -3132,4 +3139,135 @@ html[dir='rtl'] .v-hid-price b {
   border: solid #fff;
   border-width: 0 2px 2px 0;
   transform: translateY(-1px) rotate(45deg);
+}
+
+/* ── The bottle fills with her: bigger, with the percentage beside it ─────── */
+.j-bottlewrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 0;
+}
+.a-journey .j-bottlewrap .j-bottle {
+  flex: 0 1 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.a-journey .j-bottle .rb,
+.a-journey .j-bottle .bottle {
+  max-height: 60vh;
+  height: 60vh;
+  width: auto;
+}
+.a-journey .j-fill {
+  display: grid;
+  gap: 2px;
+  text-align: start;
+}
+.a-journey .j-fill b {
+  font-family: var(--a-head);
+  font-size: clamp(40px, 4vw, 60px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.a-journey .j-fill span {
+  font-size: 14px;
+  max-width: 7em;
+}
+.j-stage-code {
+  font-family: var(--a-head);
+  font-size: 15px;
+  color: var(--a-rose);
+  letter-spacing: 0.04em;
+}
+@media (max-width: 860px) {
+  .a-journey .j-aside {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding: 12px 18px 10px;
+    gap: 8px;
+  }
+  .a-journey .j-bottlewrap {
+    justify-content: flex-start;
+    gap: 16px;
+  }
+  .a-journey .j-bottle {
+    grid-row: auto;
+  }
+  .a-journey .j-bottle .rb,
+  .a-journey .j-bottle .bottle {
+    height: 210px;
+    max-height: none;
+  }
+  .a-journey .j-fill b {
+    font-size: 46px;
+  }
+  .a-journey .j-dna,
+  .a-journey .j-code {
+    display: none;
+  }
+  /* each stage's piece of her Hair ID appears as soon as the stage is done */
+  .a-journey .j-stages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 0;
+  }
+  .a-journey .j-stages li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 6px 8px;
+    min-width: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 12px;
+  }
+  .a-journey .j-stages li.done {
+    border-color: var(--a-rose);
+    background: rgba(230, 198, 203, 0.12);
+  }
+  .a-journey .j-stages .j-stage-n,
+  .a-journey .j-stages i {
+    display: none;
+  }
+  .a-journey .j-stages .j-stage-name {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .a-journey .j-stages .j-stage-pct {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .a-journey .j-stages .j-stage-code {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+.l-quick-note {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.l-quick-note a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.l-quick-note.warn {
+  color: var(--a-rose);
+}
+.l-lab-foot {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.lab--page {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+.l-page-foot {
+  display: flex;
+  justify-content: center;
+  padding-block: 32px 80px;
 }
